@@ -1,0 +1,4145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>万相录 · 一城千面，一人一生</title>
+    <style>
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #213d3a;
+  --thin: #756b57;
+  --line: #9d895c67;
+  --gold: #a88548;
+  --red: #a63c26;
+  --paper: #f6efdd;
+  --kai: 'STKaiti', 'KaiTi', 'Kaiti SC', 'FangSong', serif;
+  --brush: 'STXingkai', 'Xingkai SC', 'KaiTi', serif;
+  --song: 'STSong', 'SimSun', serif;
+  --head: 84px;
+  --foot: 237px;
+}
+html {
+  color: var(--ink);
+  background: #eae5d8;
+  font-family: var(--kai);
+  font-size: 18px;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  padding: 0;
+  border: none;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.43em;
+  white-space: nowrap;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+button:hover {
+  color: var(--red);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #9f562b;
+  outline-offset: 3px;
+}
+button svg {
+  flex: none;
+  width: 1.16em;
+  height: 1.16em;
+}
+button[hidden],
+[hidden] {
+  display: none !important;
+}
+#hills {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+body {
+  overflow-x: clip;
+}
+.sheet {
+  isolation: isolate;
+  position: relative;
+  width: min(96%, 1600px);
+  margin: auto;
+  padding: 0 clamp(8px, 1.6vw, 34px);
+}
+.between,
+.checks,
+.actions,
+header,
+.brand,
+nav,
+.pagination,
+.biobuttons,
+.segments {
+  display: flex;
+  align-items: center;
+}
+.between,
+header {
+  justify-content: space-between;
+}
+header {
+  height: var(--head);
+  position: relative;
+  gap: 12px;
+  border-bottom: 1px solid #8a795d77;
+}
+header:before,
+header:after,
+.rule:after,
+.rule:before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  bottom: -3.5px;
+  background: var(--gold);
+}
+header:after,
+.rule:after {
+  right: 0;
+}
+.brand {
+  gap: 9px;
+}
+h1 {
+  font: clamp(36px, 3.2vw, 52px) / 1 var(--brush);
+  letter-spacing: 3px;
+  color: #172c29;
+}
+.seal {
+  font: 15px/1 var(--kai);
+  writing-mode: vertical-rl;
+  color: #fff1cf;
+  padding: 4px 2px;
+  letter-spacing: 1px;
+  background: var(--red);
+  outline: 1px solid var(--red);
+  border: 1px solid #e2b49c;
+  transform: rotate(3deg);
+  border-radius: 3px;
+}
+nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 100%;
+  gap: clamp(18px, 4vw, 64px);
+}
+nav button {
+  height: 100%;
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  position: relative;
+  color: #5d5b50;
+}
+nav button.active {
+  font-weight: bold;
+  color: var(--red);
+}
+nav button.active:after {
+  content: '';
+  height: 4px;
+  width: 140%;
+  bottom: -2px;
+  background: var(--red);
+  position: absolute;
+  clip-path: polygon(0 30%, 42% 13%, 55% 0, 100% 44%, 83% 79%, 60% 70%, 33% 99%, 12% 72%);
+}
+nav button.active:before {
+  content: '';
+  height: 8px;
+  width: 8px;
+  bottom: -5px;
+  background: var(--red);
+  transform: rotate(45deg);
+  position: absolute;
+}
+.actions {
+  gap: 23px;
+  font-size: 17px;
+}
+.solid,
+.all,
+.biobuttons button,
+.pagination button,
+.answer button,
+.threeWays button,
+.export button,
+.editor button {
+  border: 1px solid #806e4c88;
+  padding: 9px 16px;
+  letter-spacing: 0.04em;
+  border-radius: 3px;
+  background: #fdf8e975;
+}
+.solid,
+.answer button.solid,
+.export button.solid,
+.editor button.solid {
+  background: #244642;
+  color: #fff1d5;
+  box-shadow:
+    inset 0 0 0 2px #244642,
+    inset 0 0 0 3px #c7ad744f;
+  border-color: #213c38;
+}
+.solid:hover,
+.all:hover,
+.biobuttons button:hover,
+.pagination button:hover,
+.answer button:hover,
+.export button:hover,
+.editor button:hover {
+  background: #365d57;
+  color: white;
+}
+#star.on {
+  color: var(--red);
+}
+#star.on svg {
+  fill: var(--red);
+}
+.stage {
+  height: clamp(476px, calc(100svh - var(--foot) - var(--head) - 16px), 812px);
+  display: grid;
+  grid-template-columns: clamp(197px, 16.5vw, 266px) minmax(0, 1fr) clamp(284px, 23.5vw, 368px);
+  gap: 12px;
+}
+.rail,
+.bio {
+  align-self: center;
+  height: min(90%, 628px);
+  position: relative;
+}
+.rail {
+  display: flex;
+  flex-direction: column;
+  padding-right: clamp(13px, 1.5vw, 24px);
+}
+.rail:after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -3%;
+  width: 1px;
+  height: 106%;
+  background: linear-gradient(transparent, #aa9b7888 18% 82%, transparent);
+}
+h3 {
+  font: 26px/1.2 var(--brush);
+  letter-spacing: 0.045em;
+}
+small,
+#more,
+#past,
+#spanText,
+.trackTitle button {
+  font-size: 16px;
+  color: var(--thin);
+}
+#more:hover,
+#past:hover,
+.trackTitle button:hover {
+  color: var(--red);
+}
+#nearby {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  margin: 10px 0;
+  min-height: 0;
+  flex: 1;
+}
+.neighbor {
+  isolation: isolate;
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+  position: relative;
+  gap: clamp(10px, 1.1vw, 21px);
+  padding: 0 9px;
+  border-bottom: 1px solid #9586652d;
+  min-height: 0;
+}
+.neighbor:last-child {
+  border: none;
+}
+.neighbor.selected:before {
+  content: '';
+  position: absolute;
+  background: linear-gradient(98deg, #193c3a, #34544be8 83%, #406652a9);
+  inset: 3% -3% 3% -2%;
+  z-index: -1;
+  clip-path: polygon(
+    0 8%,
+    28% 3%,
+    72% 3%,
+    98% 1%,
+    95% 6%,
+    100% 18%,
+    97% 24%,
+    100% 51%,
+    97% 76%,
+    99% 87%,
+    91% 88%,
+    96% 95%,
+    76% 94%,
+    66% 99%,
+    13% 96%,
+    1% 99%,
+    2% 73%,
+    0 63%,
+    2% 29%
+  );
+}
+.neighbor.selected {
+  color: #fff3d8;
+}
+.neighbor.selected canvas {
+  outline: 1px solid #d1ae65;
+}
+.neighbor.selected small {
+  color: #e2cb99;
+}
+.neighbor canvas {
+  width: clamp(46px, min(6.95vh, 4.65vw), 76px);
+  border: 1px solid #a48354;
+  background: #e7dfc6;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff3d566;
+}
+.neighbor span {
+  font-size: 21px;
+  letter-spacing: 0.06em;
+}
+.neighbor small {
+  display: block;
+  margin-top: 0.15em;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+}
+.all {
+  padding: 8px;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+}
+.picture {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+#disc,
+#hero,
+#hero canvas,
+#dust {
+  position: absolute;
+  pointer-events: none;
+}
+#disc,
+#hero {
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  object-fit: contain;
+}
+#disc {
+  transform: translateX(2%);
+}
+#hero canvas {
+  height: 100%;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  left: 52%;
+  transform: translateX(-50%);
+  transform-origin: 50% 88%;
+  animation: breathe 6.6s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    transform: translateX(-50%) scaleY(1.006) rotate(0.14deg);
+  }
+}
+.titlecol {
+  position: absolute;
+  z-index: 2;
+  left: 6.2%;
+  top: 10%;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.22em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  filter: drop-shadow(0 0 5px #f9f0d9);
+}
+.titlecol strong {
+  font: clamp(45px, 4.3vw, 66px) / 1 var(--brush);
+  letter-spacing: 0.06em;
+  color: #1a302e;
+}
+.titlecol em {
+  font: 19px var(--kai);
+  color: #4c503e;
+  position: absolute;
+  right: 100%;
+  top: 8px;
+  letter-spacing: 0.28em;
+}
+.titlecol .seal {
+  font-size: 16px;
+}
+#dust {
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+#dust i {
+  position: absolute;
+  border-radius: 90% 0;
+  color: #a57938;
+  background: currentColor;
+  animation: drift 13s infinite ease-in-out;
+  opacity: 0.46;
+}
+@keyframes drift {
+  0% {
+    transform: translate(0, -70px) rotate(0);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-130px, 198px) rotate(460deg);
+    opacity: 0;
+  }
+}
+.circle {
+  height: 38px;
+  width: 38px;
+  border-radius: 50%;
+  border: 1px solid #a69571;
+  background: #f4efdf91;
+}
+#expand {
+  position: absolute;
+  right: 3%;
+  bottom: 7%;
+}
+.bio {
+  height: auto;
+  background:
+    linear-gradient(105deg, #faf5e9c4, #f9f4e6a3), linear-gradient(0deg, #7c7a5818, transparent 35%);
+  border: 1px solid #ad966b8c;
+  outline: 1px solid #b29c715e;
+  outline-offset: -6px;
+  padding: clamp(19px, 1.77vw, 30px);
+  box-shadow: 0 10px 30px #5b51320c;
+}
+.bio h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 28px;
+}
+.bio h3 i {
+  display: block;
+  background: var(--red);
+  width: 6px;
+  height: 19px;
+  transform: skew(-8deg);
+}
+.rule {
+  height: 1px;
+  background: var(--line);
+  position: relative;
+  margin: 12px 0 15px;
+}
+.ages {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  text-align: center;
+  font-size: 15px;
+  align-items: center;
+  margin: 0 -7px;
+}
+.ages > div + div {
+  border-left: 1px solid var(--line);
+}
+.ages span {
+  font-size: 16px;
+  color: var(--thin);
+  letter-spacing: 0.08em;
+}
+.ages strong {
+  font:
+    clamp(31px, 2.6vw, 44px) / 1.15 Georgia,
+    serif;
+  color: #213a35;
+}
+#age {
+  color: var(--red);
+}
+.segments {
+  margin: 17px 0 0;
+  border: 1px solid #89755580;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.segments button {
+  height: 35px;
+  flex: 1;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+.segments button + button {
+  border-left: 1px solid #89755566;
+}
+.segments .active {
+  color: #fbefd1;
+  background: #294e48;
+}
+#ruleText {
+  font-size: 15px;
+  min-height: 2.9em;
+  line-height: 1.5;
+  margin: 9px 0 10px;
+  color: #736348;
+}
+#tags {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+#tags span {
+  background: #886d3612;
+  border: 1px solid #79613736;
+  padding: 3px 7px;
+  color: #634625;
+}
+.chapter {
+  margin: 18px 0 16px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+h4 {
+  font: bold 20px var(--kai);
+  color: #873b29;
+}
+#story {
+  margin-top: 9px;
+  line-height: 1.56;
+  min-height: 4.65em;
+  font-size: 17px;
+  color: #3f392f;
+}
+.biobuttons {
+  gap: 10px;
+}
+.biobuttons button {
+  flex: 1;
+  padding: 9px 5px;
+  font-size: 16px;
+}
+.timeline {
+  isolation: isolate;
+  height: var(--foot);
+  position: relative;
+  border-top: 1px solid #978052a6;
+  padding-top: 13px;
+}
+.timeline:before {
+  content: '';
+  position: absolute;
+  inset: 0 -2.2vw -16px;
+  background: linear-gradient(90deg, #f2ecd9a3, #f8f2e3d9, #f2ecd9ad);
+  z-index: -1;
+}
+.trackTitle {
+  justify-content: flex-start;
+  gap: 19px;
+}
+#play {
+  margin-left: auto;
+  color: var(--ink);
+  font-size: 18px;
+}
+#play svg {
+  width: 24px;
+  height: 24px;
+}
+#strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  margin: 4px 0 7px;
+  height: calc(100% - 94px);
+}
+#strip button {
+  flex-direction: column;
+  gap: 1px;
+  position: relative;
+  min-width: 0;
+  color: #494135;
+}
+#strip button + button:after {
+  content: '';
+  width: 1px;
+  background: linear-gradient(transparent, #b6a8897d, transparent);
+  height: 70%;
+  position: absolute;
+  left: -6px;
+}
+#strip canvas {
+  position: absolute;
+  height: calc(100% - 23px);
+  width: 100%;
+  object-fit: contain;
+  top: 0;
+  transition: transform 0.2s;
+  transform-origin: 50% 95%;
+}
+#strip button:hover canvas {
+  transform: scale(1.07);
+}
+#strip button span {
+  margin-top: auto;
+  font-size: 17px;
+  position: relative;
+}
+#strip button.now span {
+  color: #fff5dc;
+  background: var(--red);
+  padding: 1px 10px;
+  border-radius: 2px;
+}
+#strip button.now {
+  background: radial-gradient(ellipse at bottom, #bc90453c, transparent 76%);
+}
+.track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+  margin: 0 calc(100% / 14 - 13px);
+}
+#year {
+  width: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  height: 25px;
+  position: relative;
+  z-index: 1;
+}
+#year::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(90deg, #8d3627 var(--at), #b4a380 var(--at));
+}
+#year::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--red);
+  border: 2px solid #fff1c9;
+  outline: 1px solid #8d422a;
+  width: 16px;
+  height: 16px;
+  box-shadow: 2px 2px 0 #65381d20;
+  margin-top: -6.5px;
+  transform: rotate(45deg);
+}
+#year::-moz-range-track {
+  height: 3px;
+  background: #b4a380;
+}
+#year::-moz-range-thumb {
+  background: var(--red);
+  border: 2px solid #fff1c9;
+}
+#ticks {
+  position: absolute;
+  inset: 8px 8px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+#ticks b {
+  height: 8px;
+  width: 1px;
+  background: #90764c90;
+}
+#ticks b:nth-child(5n + 1) {
+  background: #876438;
+  width: 3px;
+  height: 16px;
+  margin: -3px -1px 0;
+}
+#toast {
+  position: fixed;
+  z-index: 12;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff6df;
+  background: #183f39;
+  padding: 10px 18px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+#toast.show {
+  opacity: 1;
+}
+
+h2 {
+  font: 36px var(--brush);
+  letter-spacing: 0.05em;
+}
+#crowd,
+#quiz {
+  padding: 2.5vh 0;
+}
+.filters,
+.checks {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filters h2 {
+  display: inline;
+  margin-right: 21px;
+}
+.filters span,
+.checks {
+  font-size: 16px;
+}
+select,
+input[type='search'] {
+  background: #faf6e8ad;
+  border: 1px solid #8877548f;
+  border-radius: 3px;
+  padding: 8px 10px;
+}
+input[type='search'] {
+  width: 190px;
+}
+input[type='checkbox'],
+dialog input {
+  accent-color: var(--ink);
+}
+#grid {
+  margin: 15px 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+#grid button {
+  padding: 7px 5px 10px;
+  border: 1px solid var(--line);
+  background: linear-gradient(156deg, #faf6e99c, #fcf7e2c9);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+#grid button:hover,
+#elders button:hover {
+  border-color: var(--gold);
+  box-shadow: 0 4px 15px #664b2c27;
+  transform: translateY(-2px);
+}
+#grid canvas {
+  height: clamp(120px, 16vh, 183px);
+}
+#grid b {
+  font-size: 20px;
+  margin-right: 10px;
+}
+#grid small {
+  font-size: 15px;
+}
+.pagination,
+.answer {
+  text-align: center;
+  justify-content: center;
+  gap: 22px;
+}
+#quiz {
+  min-height: 78vh;
+}
+#quiz .lead {
+  font-size: 24px;
+  text-align: center;
+  margin: 7vh 0 4vh;
+}
+.challenge {
+  display: grid;
+  grid-template-columns: 1fr 0.3fr 4fr;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.arrow {
+  font-size: 42px;
+  color: var(--red);
+}
+#elders {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+#elders button,
+#child {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 0;
+  background: #fff9e8a1;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.challenge canvas {
+  width: 100%;
+}
+#elders .right {
+  background: #c0d5b8;
+  border-color: var(--ink);
+}
+#elders .wrong {
+  background: #eab199;
+}
+.answer {
+  margin: 4vh 0;
+}
+.answer p {
+  margin-bottom: 3vh;
+  font-size: 20px;
+}
+.answer button,
+dialog button {
+  margin: 4px;
+}
+dialog {
+  padding: 0;
+  max-width: min(1000px, 94%);
+  max-height: 92vh;
+  border: 1px solid #7c6b44;
+  color: var(--ink);
+  background: linear-gradient(125deg, #fbf6e8, #ebe3cd);
+  box-shadow: 0 12px 60px #152a2780;
+}
+dialog::backdrop {
+  background: #102523a1;
+  backdrop-filter: blur(5px);
+}
+.close {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  background: #f7efd9;
+}
+#contents {
+  padding: 30px;
+  text-align: center;
+}
+dialog h2 {
+  margin: 4px 0 15px;
+}
+.large canvas,
+.export canvas {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: min(75vh, 80vw);
+  object-fit: contain;
+  margin: auto;
+}
+.export canvas {
+  height: min(44vh, 70vw);
+}
+.large p {
+  font: 30px var(--brush);
+}
+.chronicle {
+  width: min(570px, 90vw);
+}
+.chronicle button {
+  display: flex;
+  white-space: normal;
+  text-align: left;
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 4px;
+  align-items: start;
+  font-size: 18px;
+}
+.chronicle p {
+  font-size: 16px;
+  color: #665b49;
+  margin: 5px 0;
+}
+.chronicle b {
+  min-width: 75px;
+  color: var(--red);
+}
+.future {
+  opacity: 0.66;
+}
+.triptych {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 15px auto;
+}
+.triptych button {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  white-space: normal;
+  font-size: 16px;
+  min-width: 0;
+}
+.triptych canvas,
+.editstage canvas {
+  width: 100%;
+}
+.gone canvas {
+  filter: grayscale(0.95);
+  opacity: 0.65;
+}
+.threeWays input[type='range'] {
+  width: 95%;
+}
+.editstage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.knobs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 12px;
+}
+.knobs label {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 4px;
+  font-size: 16px;
+}
+.knobs input,
+.knobs select {
+  width: 100%;
+  min-width: 70px;
+}
+.knobs select {
+  padding: 6px;
+}
+.editor p,
+.export p {
+  font-size: 16px;
+  margin: 12px auto 17px;
+}
+@media (max-height: 860px) {
+  :root {
+    --head: 72px;
+    --foot: 195px;
+  }
+  .rule {
+    margin: 8px 0;
+  }
+  .bio {
+    padding: 19px;
+  }
+  .chapter {
+    margin: 11px 0;
+    padding-top: 11px;
+  }
+  .segments {
+    margin-top: 9px;
+  }
+  #story {
+    font-size: 16px;
+    margin-top: 6px;
+    min-height: 4.5em;
+  }
+  #ruleText {
+    margin: 7px 0;
+    font-size: 14px;
+  }
+  .timeline {
+    padding-top: 9px;
+  }
+  #strip {
+    height: calc(100% - 81px);
+  }
+}
+@media (max-height: 775px) and (min-width: 961px) {
+  :root {
+    --head: 62px;
+    --foot: 168px;
+  }
+  .stage {
+    height: clamp(454px, calc(100svh - 238px), 550px);
+  }
+  #strip {
+    height: calc(100% - 72px);
+    margin: 0;
+  }
+  h3 {
+    font-size: 24px;
+  }
+  .segments button {
+    height: 30px;
+  }
+  .bio {
+    padding: 16px;
+  }
+  .chapter {
+    margin: 8px 0;
+    padding-top: 8px;
+  }
+  .biobuttons button {
+    padding: 7px 5px;
+  }
+  .ages strong {
+    font-size: 30px;
+  }
+  .neighbor canvas {
+    width: 46px;
+  }
+  #nearby {
+    margin: 5px 0;
+  }
+  .rail {
+    height: 93%;
+  }
+  .timeline {
+    padding-top: 7px;
+  }
+  .timeline:before {
+    bottom: -8px;
+  }
+  .brand svg {
+    width: 36px;
+    height: 36px;
+  }
+  .actions .solid {
+    padding: 7px 11px;
+  }
+  .titlecol {
+    left: 10%;
+  }
+}
+@media (max-width: 1150px) {
+  #grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sheet {
+    width: 98%;
+  }
+  .timeline:before {
+    inset: 0 -1vw;
+  }
+  .stage {
+    gap: 4px;
+    grid-template-columns: 175px 1fr 260px;
+  }
+  .neighbor {
+    padding: 0 4px;
+  }
+  .neighbor span {
+    font-size: 19px;
+  }
+  .rail {
+    padding-right: 10px;
+  }
+  .bio {
+    padding: 18px;
+  }
+  .titlecol {
+    left: 5%;
+  }
+  .titlecol em {
+    font-size: 16px;
+  }
+  .titlecol strong {
+    font-size: 40px;
+  }
+  #tags {
+    gap: 3px;
+  }
+  #tags span {
+    padding: 2px 6px;
+  }
+  .actions {
+    gap: 10px;
+  }
+  .brand svg {
+    width: 34px;
+  }
+  .brand {
+    gap: 5px;
+  }
+  .brand h1 {
+    font-size: 34px;
+  }
+  nav button {
+    font-size: 20px;
+  }
+}
+@media (max-width: 960px) {
+  .sheet {
+    padding: 0 12px;
+  }
+  .stage {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) 269px;
+  }
+  .rail {
+    grid-column: span 2;
+    grid-row: 2;
+    height: auto;
+    padding: 0;
+    display: block;
+  }
+  .rail .between {
+    display: flex;
+    margin: 10px 0 0;
+  }
+  .all,
+  .rail:after {
+    display: none;
+  }
+  #nearby {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: 1fr;
+  }
+  .neighbor {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 0;
+  }
+  .neighbor small {
+    display: none;
+  }
+  .neighbor span {
+    font-size: 16px;
+  }
+  .picture {
+    height: 478px;
+    align-self: center;
+  }
+  .bio {
+    margin: 10px 0;
+  }
+  .titlecol {
+    left: 6%;
+  }
+  .titlecol strong {
+    font-size: 35px;
+  }
+  .actions button {
+    font-size: 0;
+    padding: 6px;
+  }
+  .actions button svg {
+    width: 22px;
+    height: 22px;
+  }
+  #grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #grid small {
+    display: block;
+  }
+  .knobs {
+    gap: 9px;
+  }
+  #strip {
+    gap: 3px;
+    height: 115px;
+  }
+  .timeline {
+    height: auto;
+  }
+  .timeline:before {
+    bottom: 0;
+  }
+  .editor .editstage {
+    grid-template-columns: 1fr;
+  }
+  .editstage canvas {
+    height: 26vh;
+    object-fit: contain;
+  }
+}
+@media (max-width: 720px) {
+  header {
+    height: 99px;
+    align-items: flex-start;
+    padding-top: 9px;
+  }
+  .sheet {
+    padding: 0 8px;
+  }
+  .stage {
+    display: flex;
+    flex-direction: column;
+  }
+  nav {
+    height: 46px;
+    bottom: 0;
+    gap: 34px;
+  }
+  #book {
+    display: flex;
+    flex-direction: column;
+  }
+  #book .stage {
+    display: contents;
+  }
+  #book .timeline {
+    order: 2;
+    padding: 8px 0 4px;
+  }
+  #book .bio {
+    order: 3;
+  }
+  #book .rail {
+    order: 4;
+  }
+  #book .rail .between {
+    padding: 0 6px;
+  }
+  #book #year {
+    touch-action: pan-y;
+    height: 31px;
+  }
+  .picture {
+    width: 100%;
+    height: clamp(340px, 108vw, 480px);
+    order: 1;
+  }
+  .titlecol {
+    left: 7%;
+    top: 10%;
+  }
+  .titlecol strong {
+    font-size: 32px;
+  }
+  .titlecol em {
+    font-size: 14px;
+  }
+  .titlecol .seal {
+    font-size: 12px;
+  }
+  .rail {
+    order: 3;
+    width: 100%;
+    margin: 0;
+  }
+  .bio {
+    order: 2;
+    width: 100%;
+    padding: 18px 20px;
+    margin: 0;
+  }
+  .neighbor canvas {
+    width: min(13vw, 61px);
+  }
+  .neighbor span {
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+  .ages strong {
+    font-size: 30px;
+  }
+  .bio h3 {
+    font-size: 24px;
+  }
+  .bio .rule {
+    margin: 6px 0;
+  }
+  .chapter {
+    margin: 8px 0;
+    padding-top: 8px;
+  }
+  #story,
+  #ruleText {
+    min-height: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 5px 0;
+  }
+  .segments {
+    margin-top: 8px;
+  }
+  #tags {
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .biobuttons {
+    margin-top: 10px;
+  }
+  #grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  #grid canvas {
+    width: 100%;
+    object-fit: contain;
+  }
+  .track {
+    margin: 0 calc(100% / 14 - 8px);
+  }
+  .trackTitle {
+    gap: 5px;
+  }
+  #spanText {
+    font-size: 13px;
+  }
+  #play {
+    font-size: 16px;
+  }
+  #strip {
+    height: 86px;
+  }
+  #strip button span {
+    font-size: 13px;
+  }
+  #strip button.now span {
+    padding: 1px 2px;
+  }
+  #contents {
+    padding: 28px 12px 16px;
+  }
+  .triptych {
+    gap: 0;
+  }
+  .triptych button {
+    padding: 2px 0;
+    margin: 1px;
+    font-size: 13px;
+  }
+  .challenge {
+    display: block;
+  }
+  .arrow {
+    display: none;
+  }
+  #child {
+    width: 40%;
+    margin: 0 auto 12px;
+  }
+  #elders {
+    grid-template-columns: 1fr 1fr;
+  }
+  #elders canvas {
+    height: 138px;
+    object-fit: contain;
+  }
+  #quiz .lead {
+    font-size: 18px;
+    margin: 12px 0;
+  }
+  .answer {
+    margin-top: 12px;
+  }
+  .chronicle b {
+    min-width: 62px;
+  }
+  .knobs label {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <canvas id="hills" width="1600" height="890" aria-hidden="true"></canvas>
+    <div class="sheet">
+      <header>
+        <div class="brand">
+          <svg width="46" height="46" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="26" cy="26" r="23" stroke="currentColor" stroke-width="1.6" fill="none" />
+            <circle cx="35" cy="15" r="6" fill="#ae492f" />
+            <path
+              fill="currentColor"
+              d="M3 33L13 21L16 24L24 10L35 32L39 25L49 36Q28 54 5 36Q18 32 28 37L19 27L14 31L22 20L24 24L24 16L13 33L12 28Z"
+            />
+          </svg>
+          <h1>万相录</h1>
+          <b class="seal">人间</b>
+        </div>
+        <nav id="tabs">
+          <button data-tab="book" class="active">观一生</button><button data-tab="crowd">千人谱</button
+          ><button data-tab="quiz">认故人</button>
+        </nav>
+        <div class="actions">
+          <button id="star" data-icon="star" title="收藏此人">收藏</button
+          ><button id="save" class="solid" data-icon="down">导出立绘</button>
+        </div>
+      </header>
+      <main id="book">
+        <div class="stage">
+          <aside class="rail">
+            <div class="between">
+              <h3>同城众生</h3>
+              <button id="more" data-icon="shuffle">换一批</button>
+            </div>
+            <div id="nearby"></div>
+            <button class="all" id="showAll">翻阅千人谱 <span>›</span></button>
+          </aside>
+          <div class="picture">
+            <canvas id="disc" width="1368" height="1280"></canvas>
+            <div class="titlecol">
+              <strong id="person"></strong><b id="site" class="seal"></b><em id="job"></em>
+            </div>
+            <div id="hero"></div>
+            <div id="dust" aria-hidden="true"></div>
+            <button
+              id="expand"
+              class="circle"
+              data-icon="zoom"
+              title="放大立绘"
+              aria-label="放大立绘"
+            ></button>
+          </div>
+          <aside class="bio">
+            <div class="between">
+              <h3><i></i>命簿</h3>
+              <small id="record"></small>
+            </div>
+            <div class="rule"></div>
+            <div class="ages">
+              <div>
+                <span>实龄</span>
+                <div><strong id="age"></strong> 岁</div>
+              </div>
+              <div>
+                <span>容貌约</span>
+                <div><strong id="look"></strong> 岁</div>
+              </div>
+              <div>
+                <span>余寿</span>
+                <div><strong id="remain"></strong> 年</div>
+              </div>
+            </div>
+            <div id="paths" class="segments"></div>
+            <p id="ruleText"></p>
+            <div id="tags"></div>
+            <div class="chapter">
+              <div class="between">
+                <h4 id="event"></h4>
+                <button id="past">年谱 〉</button>
+              </div>
+              <p id="story"></p>
+            </div>
+            <div class="biobuttons">
+              <button data-icon="tune" id="edit">调骨相</button
+              ><button id="compare" data-icon="layers">三途对照</button>
+            </div>
+          </aside>
+        </div>
+        <div class="timeline">
+          <div class="between trackTitle">
+            <h3>岁月留影</h3>
+            <span id="spanText"></span><button data-icon="play" id="play">演一生</button>
+          </div>
+          <div id="strip"></div>
+          <div class="track">
+            <input
+              id="year"
+              aria-label="拖动查看一生"
+              type="range"
+              min="0"
+              max="6000"
+              value="4000"
+              step="1"
+            /><span id="ticks"></span>
+          </div>
+        </div>
+      </main>
+      <main id="crowd" hidden>
+        <div class="between filters">
+          <div>
+            <h2>千人谱</h2>
+            <span id="total"></span>
+          </div>
+          <div class="checks">
+            <input type="search" id="find" placeholder="姓名、行当、相貌…" aria-label="搜索人物" /><select
+              id="group"
+              aria-label="人物分类"
+            >
+              <option>全城</option>
+              <option>已收藏</option>
+              <option>孩童</option>
+              <option>青壮</option>
+              <option>中年</option>
+              <option>老者</option>
+              <option>奇人异相</option>
+            </select>
+            <select id="same" aria-label="统一年龄">
+              <option value="0">各自年纪</option>
+              <option value="7">同看 7 岁</option>
+              <option value="28">同看 28 岁</option>
+              <option value="50">同看 50 岁</option>
+              <option value="75">同看 75 岁</option>
+            </select>
+            <label><input type="checkbox" id="plain" /> 素面同冠</label>
+          </div>
+        </div>
+        <div id="grid"></div>
+        <div class="pagination">
+          <button id="back">‹　上页</button><span id="page"></span><button id="next">下页　›</button>
+        </div>
+      </main>
+      <main id="quiz" hidden>
+        <div class="between">
+          <h2>认故人</h2>
+          <span id="score"></span>
+        </div>
+        <p class="lead">阔别六十年，孩提时的玩伴如今是哪一位？</p>
+        <div class="challenge">
+          <div id="child"></div>
+          <div class="arrow">→</div>
+          <div id="elders"></div>
+        </div>
+        <div class="answer">
+          <p id="result" role="status"></p>
+          <button id="review">翻看此人一生</button><button id="again" class="solid">再认一位</button>
+        </div>
+      </main>
+    </div>
+    <dialog id="modal">
+      <div id="contents"></div>
+      <button class="circle close" aria-label="关闭" data-icon="close" id="dismiss"></button>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script>
+// 万相录 · 人物档案。所有随机数由编号派生，岁数不会重掷五官。
+const TAU = Math.PI * 2,
+  clamp = (n, l = 0, h = 1) => Math.min(h, Math.max(l, n)),
+  lerp = (a, b, x) => a + (b - a) * x
+function smooth(a, b, x) {
+  let q = clamp((x - a) / (b - a))
+  return q * q * (3 - 2 * q)
+}
+function random(seed) {
+  let n = seed | 0
+  return () => {
+    n = (Math.imul(n, 1664525) + 1013904223) >>> 0
+    return n / 4294967296
+  }
+}
+const pick = (r, arr) => arr[Math.floor(r() * arr.length)]
+const families = Array.from(
+  '徐罗石秦宁白韩柳顾柏崔马张沈江赵吴林夏池风陈霍金刘卫姜谢纪王钟唐侯熊温蒋吕程裴花何易朱高任陶田曹左穆杨常文岳傅闻范季周彭许萧苏宋陆尹孙薛姚郝邱莫梁冯童段俞袁黄叶李魏章祝洪辛牛梅丁孔邓严葛邵齐方韦胡',
+)
+const first = Array.from(
+  '大阿长逢春小砚归问见千正怀照初三守青安孟铁江秋木九来南伯石如望小一七云荣长景水从应落巧采临月双',
+)
+const last = [
+  '山林槐川生舟明尘灯牛谷平木钟樵风松泉安福路武雄河根水春书桥虎甲禾青岩竹全钧宝喜远海晖炉',
+  '云月棠娘花溪英玉兰桃晴莲铃枝姑雪莺鱼芝竹秀霜红娥霞禾梅锦荷香珠雨岚燕瑶菱柔杏枣青',
+]
+const palettes = [
+  ['#244d4a', '#55867a', '#d9ac66'],
+  ['#773a2b', '#b4543e', '#fad293'],
+  ['#343946', '#606478', '#c59b57'],
+  ['#755331', '#bd8942', '#f0c784'],
+  ['#223f53', '#577995', '#c2b296'],
+  ['#58404e', '#925a70', '#efb689'],
+  ['#40513c', '#748461', '#cec283'],
+  ['#49423b', '#8d7862', '#d08047'],
+]
+// 业行、物件、成年旧事、晚景、星象。故事按实际年龄发生。
+const trades = [
+  [
+    '渡江客',
+    '铜渡钱',
+    '在沉船的桅杆上捡回一条命。自此，每逢起雾便多等一炷香。',
+    '把渡钱穿成一串，挂在最后一班船的篷顶。',
+    '潮',
+  ],
+  [
+    '茶肆掌柜',
+    '银叶簪',
+    '盘下街角那间茶铺，专替南来北往的人存信。',
+    '把铺面分给三个伙计，自己独占了临窗的茶座。',
+    '茗',
+  ],
+  [
+    '抄经人',
+    '乌纱巾',
+    '抄到第七卷，发现夹页里留着失传的山道图。',
+    '归还了经卷，却把那幅图默画在了窗纸上。',
+    '卷',
+  ],
+  [
+    '采药人',
+    '一枝草药',
+    '进山采药，认出一株只在雷雨后开花的灵草。',
+    '把药田留给徒弟，亲自去了传闻中的无春谷。',
+    '草',
+  ],
+  [
+    '铸钟匠',
+    '黄铜环',
+    '为破庙铸了一口新钟，半夜听到山腹里的回声。',
+    '把一生用旧的铜器，熔成了一串小风铃。',
+    '钟',
+  ],
+  [
+    '巡山使',
+    '绛色束带',
+    '追着山火进了北岭，驮出一名熟睡的婴孩。',
+    '卸下腰牌，却仍旧记得每道山口的风声。',
+    '岭',
+  ],
+  ['灯笼匠', '彩线结', '一夜扎了百盏纸灯，送迷路的魂灵过了长街。', '年年元夕都在门前留一盏素灯。', '灯'],
+  ['行脚僧', '木念珠', '一路化缘到海边，才知潮起潮落也像诵经。', '留在古寺里补经，亲手栽下一株苦楝。', '禅'],
+  [
+    '驭蜂人',
+    '蜜蜡珠',
+    '循着蜂群找到一座废弃的仙人洞府。',
+    '将蜂箱留在花坞，闲时给孩子们讲山里的鬼故事。',
+    '蜜',
+  ],
+  [
+    '走镖人',
+    '缠刀绳',
+    '第一次独自押镖，送的是一封写给百年后人的信。',
+    '镖局早已关门，那封信终于有了回音。',
+    '镖',
+  ],
+  [
+    '画符师',
+    '朱砂印',
+    '为闹鬼的旧宅画了道安魂符。屋里人终于睡了个好觉。',
+    '在院墙上画满旧友的样子，雨淋不掉。',
+    '符',
+  ],
+  ['说书人', '檀木簪', '从一名断剑客口中听到了沉城的往事。', '说罢最后一回，坐到了台下第一排。', '书'],
+]
+const settlements = [
+  '芦花渡',
+  '石鼓巷',
+  '听雨楼',
+  '栖霞坞',
+  '赤砂坊',
+  '烟岚关',
+  '柳桥镇',
+  '寒钟寺',
+  '花田里',
+  '长亭驿',
+  '照影观',
+  '槐树坡',
+]
+const homes = [
+  '生在一条窄窄的船上。识得水色，比识字还早。',
+  '常躲到灶间偷吃糖渣，听满座客人讲天下事。',
+  '家中无纸，拿枯枝在晒谷场练字。',
+  '第一次跟着祖母上山，在背篓里睡到了天黑。',
+  '自小就爱听金石相碰的声音。',
+  '常在雪天跟着大人认脚印。',
+  '幼时最怕黑，睡前总要留一盏小灯。',
+  '在寺门口长大，和檐下的麻雀分米饭。',
+  '小时候不爱说话，却能在林中坐上一整日。',
+  '在驿站门外长大，一听马蹄便知道来的是谁。',
+  '总把旧门上的褪色花纹描了一遍又一遍。',
+  '记性好得出奇，听一遍便能整段背下来。',
+]
+const legends = [
+  {
+    name: '罗九川',
+    job: 0,
+    sex: 0,
+    age: 53,
+    skin: 3,
+    wide: 1.04,
+    tall: 1.04,
+    jaw: 1.09,
+    fat: 0.29,
+    eye: 0.69,
+    slant: 0.34,
+    space: 1.03,
+    brow: 1.44,
+    nose: 1.2,
+    bridge: 1.15,
+    mouth: 1.15,
+    smile: 0.73,
+    ear: 1.16,
+    turn: 0.94,
+    hair: 0,
+    beard: 3,
+    cloth: 0,
+    mark: 0,
+    wear: 1,
+    gray: 0.41,
+    tilt: -0.053,
+  },
+  {
+    name: '何满枝',
+    job: 1,
+    sex: 1,
+    age: 47,
+    skin: 1,
+    wide: 1.15,
+    tall: 0.91,
+    fat: 0.99,
+    jaw: 1.06,
+    eye: 0.64,
+    slant: 0.09,
+    space: 0.93,
+    nose: 1.1,
+    smile: 0.95,
+    turn: -0.79,
+    hair: 1,
+    cloth: 1,
+    mark: 1,
+    wear: 2,
+    tilt: 0.045,
+  },
+  {
+    name: '严守墨',
+    job: 2,
+    sex: 0,
+    age: 68,
+    skin: 2,
+    wide: 0.89,
+    tall: 1.1,
+    fat: 0.07,
+    jaw: 0.85,
+    eye: 0.72,
+    brow: 1.26,
+    nose: 0.94,
+    bridge: 1.18,
+    slant: -0.74,
+    smile: -0.66,
+    turn: 0.75,
+    hair: 2,
+    beard: 2,
+    cloth: 2,
+    mark: 2,
+    wear: 0,
+  },
+  {
+    name: '辛小蓟',
+    job: 3,
+    sex: 1,
+    age: 23,
+    skin: 2,
+    wide: 1.02,
+    tall: 0.97,
+    jaw: 0.93,
+    fat: 0.39,
+    eye: 1.14,
+    nose: 0.79,
+    smile: 0.21,
+    turn: -0.59,
+    hair: 3,
+    cloth: 6,
+    mark: 3,
+    wear: 3,
+  },
+  {
+    name: '石抱山',
+    job: 4,
+    sex: 0,
+    age: 44,
+    skin: 4,
+    wide: 1.1,
+    tall: 1,
+    jaw: 1.24,
+    fat: 0.76,
+    eye: 0.75,
+    slant: 0.45,
+    brow: 1.63,
+    ear: 1.34,
+    bridge: 0.84,
+    nose: 1.39,
+    smile: -0.17,
+    turn: -0.6,
+    hair: 4,
+    beard: 1,
+    cloth: 3,
+    mark: 4,
+    wear: 1,
+  },
+  {
+    name: '穆霜',
+    job: 5,
+    sex: 1,
+    age: 34,
+    skin: 0,
+    wide: 0.94,
+    tall: 1.05,
+    fat: 0.1,
+    jaw: 0.94,
+    eye: 0.82,
+    slant: 0.93,
+    smile: -0.43,
+    nose: 0.82,
+    turn: 0.74,
+    hair: 5,
+    cloth: 4,
+    mark: 0,
+    wear: 4,
+  },
+  {
+    name: '童七',
+    job: 6,
+    sex: 0,
+    age: 9,
+    skin: 2,
+    fat: 0.85,
+    eye: 1.17,
+    turn: 0.51,
+    smile: 0.86,
+    hair: 3,
+    beard: 0,
+    cloth: 1,
+    mark: 3,
+    wear: 1,
+  },
+  {
+    name: '慧尘',
+    job: 7,
+    sex: 0,
+    age: 76,
+    skin: 3,
+    fat: 0.59,
+    eye: 0.59,
+    turn: -0.74,
+    smile: 0.31,
+    hair: 4,
+    beard: 4,
+    cloth: 3,
+    mark: 2,
+    wear: 0,
+    gray: 0.95,
+  },
+  {
+    name: '唐春蜂',
+    job: 8,
+    sex: 1,
+    age: 81,
+    skin: 3,
+    wide: 0.95,
+    fat: 0.23,
+    eye: 0.59,
+    ear: 1.3,
+    turn: 0.5,
+    hair: 1,
+    cloth: 5,
+    mark: 2,
+    wear: 2,
+    gray: 1,
+  },
+  {
+    name: '裴照野',
+    job: 9,
+    sex: 0,
+    age: 27,
+    skin: 3,
+    wide: 0.98,
+    jaw: 1.16,
+    eye: 0.92,
+    turn: 0.7,
+    hair: 5,
+    beard: 0,
+    cloth: 1,
+    mark: 4,
+    wear: 1,
+  },
+  {
+    name: '池无月',
+    job: 10,
+    sex: 1,
+    age: 37,
+    skin: 0,
+    wide: 0.91,
+    fat: 0.1,
+    eye: 1.2,
+    turn: -0.49,
+    hair: 6,
+    cloth: 5,
+    mark: 5,
+    wear: 4,
+  },
+  {
+    name: '王三喜',
+    job: 11,
+    sex: 0,
+    age: 61,
+    skin: 2,
+    wide: 1.02,
+    fat: 0.8,
+    smile: 1,
+    turn: 0.47,
+    hair: 2,
+    beard: 1,
+    cloth: 0,
+    mark: 1,
+    wear: 0,
+    odd: 5,
+  },
+  {
+    name: '桑见鹿',
+    job: 3,
+    sex: 1,
+    age: 67,
+    skin: 2,
+    wide: 0.87,
+    tall: 1.1,
+    ear: 1.2,
+    eye: 0.68,
+    slant: -0.37,
+    turn: 0.36,
+    hair: 6,
+    cloth: 6,
+    mark: 3,
+    wear: 2,
+    odd: 1,
+  },
+  {
+    name: '涂半城',
+    job: 9,
+    sex: 0,
+    age: 43,
+    skin: 4,
+    tall: 1.06,
+    jaw: 1.19,
+    slant: 0.4,
+    brow: 1.45,
+    smile: -0.6,
+    turn: -0.78,
+    hair: 4,
+    cloth: 1,
+    beard: 3,
+    mark: 4,
+    wear: 1,
+    odd: 2,
+  },
+  {
+    name: '江照鲤',
+    job: 0,
+    sex: 1,
+    age: 21,
+    skin: 0,
+    wide: 1.02,
+    fat: 0.31,
+    nose: 0.81,
+    eye: 1.17,
+    slant: 0.83,
+    turn: 0.9,
+    hair: 6,
+    cloth: 4,
+    mark: 6,
+    wear: 3,
+    odd: 3,
+  },
+  {
+    name: '胡烈',
+    job: 4,
+    sex: 0,
+    age: 48,
+    skin: 3,
+    wide: 1.14,
+    jaw: 1.16,
+    nose: 1.32,
+    lip: 1.3,
+    smile: 0.68,
+    brow: 1.61,
+    eye: 0.64,
+    turn: 0.75,
+    hair: 0,
+    cloth: 3,
+    beard: 4,
+    mark: 7,
+    wear: 1,
+    odd: 4,
+  },
+  {
+    name: '曲得闲',
+    job: 2,
+    sex: 0,
+    age: 68,
+    skin: 1,
+    wide: 0.86,
+    tall: 1.11,
+    eye: 0.65,
+    slant: -0.52,
+    bridge: 1.14,
+    turn: -0.42,
+    hair: 2,
+    cloth: 0,
+    mark: 1,
+    beard: 2,
+    wear: 0,
+    odd: 5,
+  },
+  {
+    name: '满金铃',
+    job: 8,
+    sex: 1,
+    age: 55,
+    skin: 4,
+    fat: 0.88,
+    smile: 0.97,
+    turn: 0.71,
+    hair: 1,
+    cloth: 3,
+    mark: 2,
+    wear: 2,
+    odd: 6,
+  },
+  {
+    name: '宫拂尘',
+    job: 10,
+    sex: 0,
+    age: 28,
+    skin: 0,
+    wide: 0.97,
+    tall: 1.07,
+    nose: 0.78,
+    smile: -0.61,
+    eye: 0.68,
+    hair: 6,
+    cloth: 2,
+    mark: 5,
+    beard: 0,
+    wear: 0,
+    odd: 7,
+  },
+  {
+    name: '秋照水',
+    job: 5,
+    sex: 1,
+    age: 46,
+    skin: 1,
+    slant: 0.49,
+    jaw: 1.16,
+    smile: -0.28,
+    eye: 0.79,
+    turn: -0.69,
+    hair: 5,
+    cloth: 4,
+    mark: 4,
+    wear: 1,
+    odd: 8,
+  },
+]
+const oddities = [
+  null,
+  [5, '木灵角', '出生那天，门前的枯桑开了花。一对茸角也会随着年岁分出新枝。'],
+  [26, '独眼', '替同伴挡下一支冷箭，从此戴上了皮眼罩。'],
+  [5, '鲛人鳞', '天生一双鳍耳。年岁越长，颊边的青鳞就越密。'],
+  [17, '赤髯', '火窟里过了三年，新生的须发一日比一日赤红。'],
+  [36, '铜镜架', '替一位西域商旅修好了车轮，换来一副磨得透亮的叆叇。'],
+  [16, '虎牙', '换牙时竟生出了一对弯长的白牙。市集的孩子都想摸一摸。'],
+  [23, '霜瞳', '在雪山顶睁眼望了一次日出。自此瞳中生霜，长发也白了。'],
+  [32, '金缮面', '山崩时以身挡石，医师用金线缝合了半张脸。'],
+]
+const marks = ['眉间旧伤', '唇旁小痣', '眼下泪痣', '雀斑', '颊上刀痕', '额心朱印', '异色瞳', '颧侧胎记']
+const routes = [
+  ['凡身', 0],
+  ['长生', 1],
+  ['燃寿', 2],
+]
+const people = [],
+  used = new Set(legends.map((x) => x.name))
+for (let id = 0; id < 1000; id++) {
+  const seed = Math.imul(id + 107, 15843097) >>> 0,
+    r = random(seed),
+    v = (a, b) => lerp(a, b, r())
+  const sex = legends[id]?.sex ?? +(r() < 0.5),
+    job = legends[id]?.job ?? Math.floor(r() * 12)
+  let name = legends[id]?.name
+  if (!name) {
+    do {
+      name = pick(r, families) + (r() < 0.82 ? pick(r, first) : '') + pick(r, last[sex])
+    } while (used.has(name))
+    used.add(name)
+  }
+  const p = {
+    id,
+    seed,
+    name,
+    sex,
+    job,
+    age: Math.round(v(5, 85)),
+    life: Math.round(v(77, 101)),
+    skin: Math.floor(r() * 5),
+    wide: v(0.85, 1.15),
+    tall: v(0.89, 1.09),
+    jaw: v(0.78, 1.23),
+    fat: r(),
+    eye: v(0.57, 1.24),
+    brow: v(0.58, 1.52),
+    slant: v(-1, 1),
+    space: v(0.86, 1.12),
+    bridge: v(0.84, 1.16),
+    nose: v(0.76, 1.36),
+    mouth: v(0.78, 1.19),
+    smile: v(-0.87, 0.96),
+    ear: v(0.78, 1.29),
+    turn: v(0.25, 1) * pick(r, [1, -1]),
+    tilt: v(-0.093, 0.093),
+    gray: r(),
+    hair: pick(r, sex ? [0, 1, 1, 3, 5, 6, 6] : [0, 0, 2, 3, 4, 5, 6]),
+    beard: sex ? 0 : Math.floor(r() * 5),
+    cloth: Math.floor(r() * 8),
+    mark: Math.floor(r() * 8),
+    wear: pick(r, [0, 1, 2, 3, 4, 0]),
+    asym: v(-1, 1),
+    lid: r(),
+    lip: v(0.6, 1.4),
+    ...legends[id],
+  }
+  if (p.odd === undefined)
+    p.odd = id > 19 && r() < 0.205 ? pick(r, sex ? [1, 2, 3, 5, 6, 7, 8] : [1, 2, 3, 4, 5, 6, 7, 8]) : 0
+
+  p.life = Math.max(p.age + 5, p.life)
+  if (job === 7) {
+    p.hair = 4
+    p.wear = 0
+  }
+  if (job === 2) p.hair = 2
+  people.push(p)
+}
+const toCode = (p) => String(p.id + 1).padStart(4, '0')
+const endAge = (p, route) => (route === 1 ? p.life + 210 : route === 2 ? p.life - 24 : p.life)
+function faceAge(p, age, route) {
+  if (route === 1) {
+    if (age < 24) return age
+    const end = endAge(p, route)
+    const mids = end - 55
+    return age <= mids
+      ? 24 + (age - 24) * 0.105
+      : lerp(24 + (mids - 24) * 0.105, 96, ((age - mids) / 55) ** 1.4)
+  }
+  if (route === 2) return age + 24 * smooth(31, 41, age)
+  return age
+}
+function milestones(p, route) {
+  const max = endAge(p, route)
+  return route === 1
+    ? [5, 16, 26, 65, 140, max - 42, max]
+    : route === 2
+      ? [5, 13, 21, 31, 40, Math.round((40 + max) / 2), max]
+      : [5, 14, 23, 36, 51, Math.round((51 + max) / 2), max]
+}
+function notes(p, age, route) {
+  const job = trades[p.job],
+    site = settlements[p.job]
+  const ev = [
+    [5, '初识人间', homes[p.job]],
+    [13, '初入行当', '在' + site + '做学徒，最盼的是赶集那天。师父说，行里人要认得一双手。'],
+    [19, '自立门户', '从师父手中接过' + job[1] + '，一个人走上了谋生的路。'],
+    [28, '人世沉浮', job[2]],
+    [46, '故地重游', '回到' + site + '，旧识已散了大半。檐下的木牌还认得出来。'],
+    [64, route === 1 ? '归来旧地' : '来日可数', job[3]],
+  ]
+  if ([0, 4].includes(p.mark))
+    ev.push([22, '负伤归来', '那年护送邻人穿过山隘，留下了' + marks[p.mark] + '。后来再也没有褪去。'])
+  if (p.odd) ev.push(oddities[p.odd])
+  if (route === 1)
+    ev.push(
+      [24, '筑基延年', '在古井边筑基，寿限添了二百一十年。自此，镜中人老得很慢。'],
+      [68, '再遇故人', '留在村里的旧友已是白发。酒过三巡，他们还说你像当年。'],
+      [88, '金丹初结', '丹成那夜，故乡的最后一个玩伴也走了。'],
+      [160, '百年一梦', '重过' + site + '，旧宅上立了新庙。庙里供着一尊很像自己的泥像。'],
+      [endAge(p, route) - 55, '丹气渐散', '金丹生出细纹，数百年的风霜开始追上这张面孔。'],
+    )
+  if (route === 2)
+    ev.push(
+      [31, '借命点灯', '为救一城人，以命燃灯。寿限折去二十四年，代价将在十年间显现。'],
+      [41, '灯尽霜生', '一夜之间鬓发如霜。灯火照过的人们，每岁都送来一盏新灯。'],
+    )
+  ev.push([endAge(p, route) - 5, '暮年回望', '取出那件旧物，才知一路走了这么远。院里的树又抽了新芽。'])
+  return ev
+    .filter((e) => e[0] <= age)
+    .reverse()
+    .sort((a, b) => b[0] - a[0])
+}
+function tags(p, age) {
+  return [
+    p.fat > 0.7
+      ? '丰颊'
+      : p.jaw > 1.1
+        ? '方颌'
+        : p.tall / p.wide > 1.1
+          ? '长面'
+          : p.jaw < 0.91
+            ? '尖颏'
+            : '高颧',
+    p.slant > 0.54 ? '挑眼' : p.slant < -0.48 ? '垂眼' : p.brow > 1.23 ? '浓眉' : p.eye > 1 ? '圆眼' : '细目',
+    p.odd && age >= oddities[p.odd][0]
+      ? oddities[p.odd][1]
+      : ([0, 4].includes(p.mark) && age < 22) || (p.mark === 5 && age < 19)
+        ? p.ear > 1
+          ? '招风耳'
+          : '小耳'
+        : marks[p.mark],
+  ]
+}
+
+// 画纸、墨色与线。每一笔都生成于本地，绘制中没有图片依赖。
+function mix(one, two, t) {
+  const a = parseInt(one.slice(1), 16),
+    b = parseInt(two.slice(1), 16)
+  return (
+    '#' +
+    [16, 8, 0]
+      .map((s) =>
+        Math.round(lerp((a >> s) & 255, (b >> s) & 255, clamp(t)))
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('')
+  )
+}
+function pigment(c) {
+  function shape(d, col, edge, size = 1) {
+    const p = typeof d === 'string' ? new Path2D(d) : d
+    if (col) {
+      c.fillStyle = col
+      c.fill(p)
+    }
+    if (edge) {
+      c.strokeStyle = edge
+      c.lineWidth = size
+      c.stroke(p)
+    }
+  }
+  function line(d, col, w = 1) {
+    shape(d, null, col, w)
+  }
+  function ellipse(x, y, w, h, col, a = 0, edge, sw = 1) {
+    const p = new Path2D()
+    p.ellipse(x, y, Math.max(0.06, w), Math.max(0.06, h), a, 0, TAU)
+    shape(p, col, edge, sw)
+  }
+  function grad(x, y, a, b, ...cols) {
+    const g = c.createLinearGradient(x, y, a, b)
+    cols.forEach((v, i) => g.addColorStop(i / (cols.length - 1), v))
+    return g
+  }
+  function haze(x, y, w, h, color) {
+    c.save()
+    c.translate(x, y)
+    c.scale(w, h)
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, 1)
+    g.addColorStop(0, color)
+    g.addColorStop(1, color.slice(0, 7) + '00')
+    c.fillStyle = g
+    c.fillRect(-1, -1, 2, 2)
+    c.restore()
+  }
+  function clip(d, fn) {
+    c.save()
+    c.clip(typeof d === 'string' ? new Path2D(d) : d)
+    fn()
+    c.restore()
+  }
+  // 单笔起收的弧线，最宽处在中段。
+  function brush(x0, y0, x1, y1, x2, y2, w, col) {
+    const d = Math.hypot(y2 - y0, x2 - x0) || 1,
+      dx = (-(y2 - y0) / d) * w,
+      dy = ((x2 - x0) / d) * w
+    c.beginPath()
+    c.moveTo(x0, y0)
+    c.quadraticCurveTo(x1 + dx, y1 + dy, x2, y2)
+    c.quadraticCurveTo(x1 - dx, y1 - dy, x0, y0)
+    c.fillStyle = col
+    c.fill()
+  }
+  c.lineJoin = 'round'
+  c.lineCap = 'round'
+  return { shape, line, ellipse, grad, haze, clip, brush }
+}
+// 上百幅画布频繁切换。优先使用内存绘图，避免显存紧张时整页的画布一同丢失。
+function inkContext(canvas) {
+  return canvas.getContext('2d', { willReadFrequently: true })
+}
+function canvasNode(w, h) {
+  const v = document.createElement('canvas')
+  v.width = w
+  v.height = h
+  return v
+}
+let paperPattern
+function texture(c, power = 0.13) {
+  if (!paperPattern) {
+    paperPattern = canvasNode(260, 260)
+    const t = inkContext(paperPattern),
+      r = random(6634),
+      img = t.createImageData(260, 260)
+    for (let n = 0; n < img.data.length; n += 4) {
+      const z = 255 * r()
+      img.data.set([z, z * 0.96, z * 0.87, 240], n)
+    }
+    t.putImageData(img, 0, 0)
+    for (let i = 0; i < 1000; i++) {
+      t.fillStyle = i % 2 ? '#f4e3bd66' : '#453a3255'
+      t.fillRect(r() * 260, r() * 260, r() * 12, 0.55)
+    }
+  }
+  c.save()
+  c.resetTransform()
+  c.globalCompositeOperation = 'source-atop'
+  c.globalAlpha = power
+  c.fillStyle = c.createPattern(paperPattern, 'repeat')
+  c.fillRect(0, 0, c.canvas.width, c.canvas.height)
+  c.restore()
+}
+// 远山以多重山脊和短皴叠成，浓墨只在两侧。
+function landscape(canvas) {
+  const c = inkContext(canvas),
+    { shape, ellipse, line, grad, haze, brush } = pigment(c),
+    r = random(3571)
+  const W = 1600,
+    H = 890
+  c.fillStyle = grad(0, 0, 0, H, '#eee9db', '#f6f0df', '#dadcd0', '#f6eddb')
+  c.fillRect(0, 0, W, H)
+  for (let i = 0; i < 95; i++)
+    haze(r() * W, r() * H, r() * 295 + 17, r() * 125 + 25, i % 3 ? '#fffef132' : '#ac8d5915')
+  for (const dir of [1, -1]) {
+    c.save()
+    if (dir < 0) {
+      c.translate(W, 0)
+      c.scale(-1, 1)
+    }
+    for (let j = 0; j < 5; j++) {
+      const height = (x) =>
+        H * (0.43 + j * 0.098) +
+        0.15 * x -
+        100 * Math.sin(x * 0.009 + j * 3.73) -
+        50 * Math.sin(x * 0.031 + j * 1.7) -
+        23 * Math.sin(x * 0.07 + j)
+      const p = new Path2D()
+      p.moveTo(0, H)
+      let jitter = 0
+      for (let i = 0; i <= 780; i += 2) {
+        jitter = jitter * 0.87 + (r() - 0.5) * 11
+        const y = height(i) + jitter
+        p.lineTo(i, y)
+        c.globalAlpha = (1 - i / 830) * 0.17
+        brush(i, y, i - 8 + r() * 20, y + 20, i + r() * 48 - 3, y + 30 + r() * 110, r() * 6, '#476260')
+        if (j > 1 && r() < 0.32) {
+          let h = 10 + r() * 42
+          for (let k = 0; k < 8; k++)
+            ellipse(
+              i + (r() - 0.5) * h * 0.32,
+              y - (k * h) / 8,
+              2 + r() * (9 - k),
+              r() * 7,
+              '#48615c',
+              r() * 0.9,
+            )
+        }
+      }
+      p.lineTo(780, H)
+      p.closePath()
+      c.globalAlpha = 0.12 + j * 0.035
+      shape(p, grad(0, 0, 750, 0, '#203f3c', '#59776d', '#78958a00'))
+      c.globalAlpha = 1
+      haze(240, H * (0.48 + j * 0.1), 510, 98, '#faf5e7c2')
+    }
+    c.restore()
+  }
+  haze(780, 440, 687, 498, '#fff8eab9')
+  texture(c, 0.084)
+}
+function halo(canvas) {
+  const c = inkContext(canvas),
+    { brush, ellipse, haze } = pigment(c),
+    r = random(562)
+  c.scale(2, 2)
+  c.translate(342, 286)
+  ellipse(0, 0, 233, 233, '#bd924a13')
+  for (let n = 0; n < 380; n++) {
+    let a = r() * TAU,
+      d = 232 + (r() - 0.5) * 10
+    c.beginPath()
+    c.arc(0, 0, d, a, a + 0.008 + r() ** 4 * 0.42)
+    c.strokeStyle = n % 4 ? '#9670342e' : '#c893404e'
+    c.lineWidth = 0.35 + r() ** 4 * 2.5
+    c.stroke()
+  }
+  for (let j = 0; j < 3; j++) {
+    c.beginPath()
+    c.arc(0, 0, [222, 240, 235][j], -0.27 + j * 0.8, 2.2 + j * 1.8)
+    c.strokeStyle = '#a97a3990'
+    c.lineWidth = 0.9
+    c.stroke()
+  }
+  for (let i = 0; i < 420; i++) {
+    let d = 224 + r() ** 2 * 62,
+      a = r() * TAU
+    ellipse(Math.cos(a) * d, Math.sin(a) * d, 0.3 + r() ** 4 * 2, 0.45 + r() ** 3 * 1.8, '#b08b4a71')
+  }
+  for (let i = 0; i < 7; i++) {
+    const x = 195 + r() * 114,
+      y = -173 + r() * 77,
+      w = 5 + r() * 11
+    brush(x - w, y - w * 0.35, x, y - 2, x, y + 3, 1.9, '#2b3f3cb5')
+    brush(x, y + 3, x + w * 0.4, y - w * 0.8, x + w * 1.15, y - w * 0.54, 1.4, '#2b3f3cb5')
+  }
+}
+
+// 所有面部坐标以双眼连线为横轴。3/4 侧转时远眼变窄，鼻尖比下颌偏移更多。
+function paintPortrait(c, p, years, mode, opt = {}) {
+  const age = faceAge(p, years, mode),
+    r = random(p.seed),
+    sign = p.turn < 0 ? -1 : 1
+  const { shape: P, line: L, ellipse: E, grad: G, haze: H, clip, brush: B } = pigment(c)
+  const grown = smooth(5, 21, age),
+    kid = 1 - grown,
+    old = smooth(42, 92, age),
+    adult = smooth(13, 30, age),
+    late = smooth(61, 96, age)
+  const male = 1 - p.sex,
+    fat = p.fat,
+    side = Math.abs(p.turn),
+    turn = side * 24,
+    lean = p.asym
+  const W = 104 * p.wide * (0.948 + 0.052 * grown),
+    h = (106 + 40 * grown + 9 * old - 3 * late) * lerp(1, p.tall, 0.58 + 0.42 * grown)
+  const jaw = W * clamp(0.715 * p.jaw + 0.065 * fat - 0.043 * p.sex + 0.05 * old, 0.56, 0.9)
+  const chin = (0.27 + p.jaw * 0.086 + 0.063 * male + 0.042 * fat) * W,
+    neck = lerp(35, 45 + male * 14 + fat * 8, grown)
+  const waist = turn * 0.69
+  const skin = ['#f4d8bf', '#e9bd9b', '#dba47e', '#c8875e', '#ab6747'][p.skin]
+  const flesh = mix(skin, '#ead1b4', 0.2 * kid + 0.12 * old),
+    bone = mix(flesh, '#fff0ce', 0.39),
+    lit = mix(flesh, '#ffedcd', 0.62)
+  const shadow = mix(flesh, '#682f2a', 0.41),
+    deep = mix(flesh, '#421e20', 0.73),
+    red = mix(flesh, '#ab4134', 0.61)
+  const dark = '#321f20',
+    charcoal = '#1b1919',
+    brown = '#573732'
+  const odd = !opt.plain && p.odd && years >= oddities[p.odd][0] ? p.odd : 0
+  const gray = odd === 7 ? 1 : clamp(smooth(34, 83, age) * (0.6 + p.gray * 0.65) + late * 0.4)
+  const ink = mix(
+    odd === 4 ? '#842f18' : odd === 3 ? '#18363c' : ['#201d1e', '#29211e', '#252329', '#241e1e'][p.id % 4],
+    '#d2cbb9',
+    gray,
+  )
+  const inkL = mix(ink, '#fff5d9', 0.17 + 0.22 * gray),
+    inkD = mix(ink, '#16141a', 0.35)
+  const hairEdge = mix(inkD, '#47382c', 0.28),
+    browInk = mix('#251b19', '#979489', gray * 0.83)
+  const [base, contrast, gilt] = palettes[opt.plain ? 7 : p.cloth]
+  const hair = opt.plain
+    ? 5
+    : years < 13
+      ? p.sex
+        ? 3
+        : 7
+      : p.hair === 4 && p.job !== 7 && age < 27
+        ? 0
+        : p.hair === 2 && age < 16
+          ? 3
+          : p.hair
+  const brd = opt.plain ? 0 : odd === 4 && male ? 4 : p.beard
+  const neckY = h * 0.86,
+    shoulder = h + 50 + old * 11
+  const features = {
+    P,
+    L,
+    E,
+    G,
+    H,
+    B,
+    clip,
+    odd,
+    age,
+    years,
+    p,
+    old,
+    kid,
+    late,
+    grown,
+    adult,
+    turn,
+    side,
+    W,
+    h,
+    jaw,
+    waist,
+    neck,
+    neckY,
+    shoulder,
+    male,
+    fat,
+    ink,
+    inkD,
+    inkL,
+    browInk,
+    gray,
+    hairEdge,
+    hair,
+    brd,
+    base,
+    contrast,
+    gilt,
+    flesh,
+    bone,
+    lit,
+    shadow,
+    deep,
+    red,
+    dark,
+    charcoal,
+    brown,
+    lean,
+    plain: opt.plain,
+  }
+  const shift = opt.cut ? 0 : opt.move || 0
+  c.save()
+  c.translate(292 - sign * 8, 267 + kid * 43 + old * 15 + shift)
+  c.scale(sign, 1)
+  if (opt.plain) c.translate(0, -kid * 19)
+  const tilt = opt.plain ? 0 : p.tilt + old * 0.047
+  c.save()
+  c.rotate(tilt)
+  coiffure(c, features, 0)
+  if (odd) oddBack(c, features)
+  c.restore()
+  // 颈侧、胸锁肌和衣领的遮挡先于头部绘制。
+  const neckPath = `M${-neck} 50 L${-neck * 1.03} ${h + 18} Q${-neck - 6} ${h + 42} -124 ${h + 73} L18 ${h + 155} L117 ${h + 61} Q${neck} ${h + 30} ${neck + 3} ${h + 6} L${neck + 3} 59Z`
+  P(neckPath, G(-neck, 0, neck, 7, shadow, deep, shadow, flesh), brown, 2)
+  clip(neckPath, () => {
+    P(`M-99 83 L117 59 L63 ${h + 19} L-31 ${h + 46}Z`, deep + 'c0')
+    B(-48, h - 3, -35, h + 36, 12, h + 94, 5, deep + '95')
+    B(58, h - 17, 39, h + 26, 13, h + 89, 4, bone + '7b')
+    for (let i = 0; i < 13; i++)
+      B(-63, h - 4 + i * 3, -18, h + 18 + i * 3, 39, h + 11 + i * 3, 0.82, brown + '49')
+  })
+  garment(c, features)
+  c.rotate(tilt)
+  for (const s of [1, -1]) {
+    c.save()
+    c.translate(s * (W - 5) + turn * 0.16, 6 + s * lean * 4)
+    c.scale(s * p.ear * (1 + 0.1 * old) * (s === 1 ? 1 - side * 0.39 : 1), 1 + old * 0.21 - kid * 0.07)
+    P(
+      'M-6 -16 C4 -42 32 -44 35 -24 Q39 -7 23 20 C16 37 23 53 7 55 Q-7 58 -8 34Z',
+      G(0, -33, 21, 62, flesh, red, flesh),
+      deep,
+      1.9,
+    )
+    P('M4 -17Q21 -42 28 -21 Q32 -11 15 6Q23 -16 8 -2 L2 24Z', shadow)
+    B(5, -15, 24, -45, 29, -17, 2.4, deep)
+    B(2, 27, 26, 32, 11, 7, 2, deep)
+    E(8, 11, 5, 11, deep + 'a9', 0.38)
+    B(9, 38, 20, 42, 10, 48, 3, bone)
+    if (!opt.plain && s === -1 && years >= 17 && p.wear) {
+      E(10, 46, 3.6, 4, '#d8b273', 0, '#593724')
+      if (p.wear === 1 || p.wear === 3) {
+        E(14, 58, 8.4, 14, null, -0.14, '#533320', 4.3)
+        E(14, 58, 8.4, 14, null, -0.14, '#e7be70', 2.4)
+        E(17, 70, 3, 2, '#fff0b9')
+      } else {
+        L('M10 47L14 85', '#a57d3c', 2.4)
+        E(13, 61, 4, 5, '#e3c183')
+        E(15, 86, 5, 11, '#396762', 0, '#311f1f')
+        E(14, 82, 1.5, 4, '#9dd4aa')
+      }
+    }
+    c.restore()
+  }
+  const jawY = h * (0.585 + fat * 0.051 - kid * 0.077),
+    f = turn * 0.36,
+    hang = old * 3 + fat * 4
+  const face = `M${-W} -20 C${-W * 1.16} -110 ${-W * 0.72} -148 5 -148 Q${W * 1.13} -154 ${W - 0.5} -24 L${W + 1} 4
+ Q${W + 6} 21 ${W + 1} 37 C${W - 3} 59 ${f + jaw - 1} ${jawY - 22} ${Math.min(W - 2, jaw + f)} ${jawY + hang}
+ C${jaw * 0.96 + f} ${jawY + hang + 18} ${waist + chin * 1.05} ${h - 7} ${waist + chin * 0.58} ${h - 3}
+ Q${waist} ${h + 6} ${waist - chin * 0.85} ${h - 3}
+ C${-jaw * 0.71} ${h - 13 + hang} ${-jaw - 1} ${jawY + 18} ${-jaw + 1} ${jawY - 2}
+ Q${-W - 1} 48 ${-W} 26 Z`
+  P(face, G(-W, 0, W, 0, shadow, flesh, bone, flesh, shadow), deep, 2.1)
+  clip(face, () => {
+    H(-30, -55, 112, 128, lit + 'cf')
+    H(0, h * 0.77, 102, 72, flesh + 'cc')
+    // 大明暗、颧弓、松弛的下颊。
+    P(
+      `M${-W - 8} -73L${-W * 0.69} -25L${-W * 0.72} -4L${-W * 0.51} 25 L${-W * 0.71} 53Q${-jaw * 0.65} ${jawY + 18} ${waist - 14} ${h + 1}L-141 ${h}Z`,
+      shadow + '64',
+    )
+    P(
+      `M${W + 6} -80L${W * 0.91} -15L${W * 0.89} 40L${jaw + turn * 0.1} ${jawY}Q${jaw * 0.67} ${h - 7} ${waist} ${h + 4}L131 ${h + 8}Z`,
+      deep + '46',
+    )
+    H(turn + 2, h - 19, 32, 15, bone + 'ce')
+    for (let s of [-1, 1]) {
+      const x = turn * 0.66 + s * W * 0.62
+      H(x, 31, 46, 33, red + (p.sex || kid > 0.5 ? '98' : '80'))
+      B(x - 17, 30, x, 25, x + 12, 30, 3.2, lit + '6c')
+      if (fat < 0.48) B(x + s * 27, 31, x + s * 1, 45, x - s * 8, h * 0.57, (1 - fat) * 10, shadow + '68')
+      for (let i = 0; i < 12; i++)
+        B(x - 16 + i * 2, 33 + i * 0.3, x - 15 + i * 2, 38, x - 11 + i * 2, 43, 0.65, red + '65')
+    }
+    if (p.mark === 7) P(`M-105 -23Q-72 -13 -59 25T-86 68L-123 33Z`, '#89382d66')
+    // 年轻时可见的雀斑和逐渐出现的老年斑共用稳定分布。
+    for (let i = 0; i < 110; i++) {
+      const x = (i % 2 ? -1 : 1) * (24 + r() * 69),
+        y = 18 + r() ** 1.6 * 68
+      const a = r(),
+        b = r()
+      if (a < old * 0.64 || (p.mark === 3 && i < 77 && y < 51))
+        E(x, y, 0.6 + b * 1.72, 0.65 + 2 * b, deep + (p.mark === 3 ? '78' : '43'), b)
+    }
+    if (age > 29) {
+      c.save()
+      c.globalAlpha = smooth(29, 72, age)
+      for (let i = 0; i < 4; i++) {
+        const y = -44 - i * 9 + lean * 2
+        B(-58 + i * 5, y, turn - 16, y + 7, 67 - i * 7, y + 0.7, 1 + i * 0.22, shadow + 'bc')
+        B(-48 + i * 4, y + 1.6, turn - 18, y + 9, 46 - i * 2, y + 2, 0.9, lit + 'b0')
+      }
+      B(turn - 13, -41, turn - 5, -29, turn - 8, -13, 1.45, shadow)
+      B(turn + 10, -42, turn + 3, -29, turn + 7, -18, 1, deep + 'ad')
+      c.restore()
+    }
+    const noseY = h * (0.352 + 0.037 * male) * p.bridge
+    const noseX = turn * 1.36 + lean * 2
+    const noseW = (13.6 + 4.2 * male + fat * 2.8) * p.nose * (1 + old * 0.11 - 0.23 * kid)
+    const mouthY = noseY + (h - noseY) * (0.389 - 0.039 * late)
+    const mouthX = turn * 0.946 + lean * 2.4,
+      mouthW = 32 * p.mouth * (0.87 + 0.13 * grown)
+    // 鼻梁随转面投向远侧，保留暖色鼻翼。
+    H(noseX, noseY - 4, 29, 22, red + 'aa')
+    const root = turn + 1
+    P(
+      `M${root - 16} -17Q${root - 6} -8 ${noseX - 11} ${noseY - 18}L${noseX - noseW} ${noseY}L${noseX - 5} ${noseY + 2}L${noseX + 6} ${noseY - 8}L${root} -17Z`,
+      G(root - 12, 0, noseX + 6, noseY, shadow + '28', deep + '13', shadow + 'd7'),
+    )
+    P(
+      `M${root + 8} -6Q${noseX + 6} ${noseY * 0.5} ${noseX + 12} ${noseY - 10}L${noseX + 8} ${noseY + 1}L${noseX - 6} ${noseY}Q${noseX + 6} ${noseY - 19} ${root + 8} -6`,
+      bone + 'bd',
+    )
+    B(root + 7, -5, root + 4, noseY * 0.55, noseX + 12, noseY - 10, 1.55 + male, deep + 'ab')
+    B(noseX - 6, noseY - 14, noseX + 3, noseY - 20, noseX + 9, noseY - 12, 5, lit)
+    P(
+      `M${noseX - noseW - 2} ${noseY - 3}Q${noseX - 8} ${noseY + 6} ${noseX + noseW} ${noseY - 3}Q${noseX + 5} ${noseY + 14} ${noseX - noseW - 2} ${noseY - 3}`,
+      deep + '85',
+    )
+    for (const s of [-1, 1]) {
+      const a = noseX + s * noseW,
+        b = noseY - 2
+      B(a - s * 4, b - 11, a + s * 5, b - 1, a - s * 2, b + 3, 1.3 + male * 0.52, deep)
+      B(a - s * 1, b + 3, a - s * 5, b - 2, noseX + s * 3, b + 7, 2.9 + male * 0.7, dark)
+      if (grown > 0.4) {
+        c.save()
+        c.globalAlpha = clamp((old * 0.7 + male * 0.25 + 0.11 + 0.3 * Math.abs(p.smile)) * adult)
+        const q = mouthX + s * (mouthW + 8)
+        B(a, b + 3, q + s * 3, mouthY - 17, q + s * 6, mouthY + 17, 2.1 + old * 6, shadow)
+        B(a, b + 4, q + s * 5, mouthY - 12, q + s * 6, mouthY + 9, 1.5, deep)
+        B(a + s * 3, b + 6, q + s * 10, mouthY - 11, q + s * 9, mouthY + 12, 2.1, lit)
+        if (old > 0.18) {
+          B(q, mouthY + 1, q + s * 1, mouthY + 20, q - s * 4, h - 11, 2.8, shadow)
+          B(q + s * 21, mouthY - 23, q + s * 10, mouthY - 2, q + s * 12, mouthY + 10, 1.3, shadow)
+        }
+        c.restore()
+      }
+    }
+    B(noseX - 5, noseY + 7, mouthX - 7, mouthY - 9, mouthX - 10, mouthY - 6, 2, shadow + '91')
+    // 唇峰、嘴角、唇下阴影
+    c.save()
+    c.translate(mouthX, mouthY)
+    c.rotate(0.028 * lean - 0.018 * side)
+    const up = -p.smile * 8 + old * 2,
+      lip = p.lip * (1.2 - 0.57 * old)
+    const start = `M${-mouthW} ${up + lean * 3}`,
+      seam = ` Q-12 ${1 - up * 0.14} 0 1 Q12 ${1 - up * 0.14} ${mouthW} ${up}`
+    P(
+      start + seam + `Q12 ${-4 * lip} 6 ${-6 * lip}L0 ${-4 * lip}L-7 ${-6 * lip}Z`,
+      mix(deep, red, p.sex * 0.55),
+    )
+    P(
+      start + seam + `Q10 ${16 * lip} -8 ${11 * lip}Q-13 ${11 * lip} ${-mouthW} ${up + lean * 3}`,
+      G(0, 2, 0, 13 * lip, red, mix(flesh, red, 0.3)),
+    )
+    L(start + seam, dark, 1.9)
+    B(-mouthW, up + lean * 3, -mouthW - 3, up + 3, -mouthW + 3, up + 6, 1.35, deep)
+    B(-11, 6 * lip, 2, 8 * lip, 9, 5 * lip, 2.2, lit + 'ac')
+    B(-16, 11 * lip, -4, 17 * lip, 16, 12 * lip, 3.1, deep + '9a')
+    if (p.mark === 1) E(-mouthW - 6, 8, 2.5, 2.4, dark)
+    c.restore()
+    if (p.mark === 4 && years >= 22) {
+      B(-89, 33, -72, 49, -46, 81, 4.7, deep + 'c0')
+      B(-88, 30, -70, 49, -44, 80, 2.2, lit)
+      for (let j = 0; j < 3; j++)
+        B(-82 + j * 7, 48 + j * 8, -77 + j * 7, 47 + j * 8, -72 + j * 7, 43 + j * 8, 1.4, deep)
+    }
+    for (const s of [1, -1]) paintEye(c, features, s)
+    if (odd) oddCheek(c, features, mouthX, mouthY, mouthW)
+    if (p.mark === 5 && years >= 19) {
+      c.save()
+      c.translate(turn, -47)
+      P('M-12 -9Q-7 -2 0 2 Q7 -2 12 -9Q6 3 0 10Z', '#972d21')
+      E(0, -6, 2.9, 6, '#b02c1c')
+      c.restore()
+    }
+    if (p.mark === 0 && years >= 22) {
+      const x = turn - 54
+      B(x - 16, -56, x, -25, x + 16, 18, 3.7, deep)
+      B(x - 14, -55, x + 2, -26, x + 18, 18, 2.6, lit)
+      B(x - 8, -16, x, -18, x + 8, -23, 1.6, deep)
+    }
+    features.mouth = [mouthX, mouthY, mouthW]
+    features.noseY = noseY
+  })
+  L(face, deep + 'a0', 1.2)
+  whiskers(c, features)
+  if (odd) oddFront(c, features)
+  coiffure(c, features, 1)
+  c.restore()
+}
+
+function paintEye(c, f, s) {
+  const {
+    P,
+    L,
+    B,
+    E,
+    G,
+    H,
+    clip,
+    age,
+    p,
+    turn,
+    W,
+    kid,
+    male,
+    late,
+    old,
+    side,
+    lean,
+    deep,
+    shadow,
+    bone,
+    lit,
+    dark,
+    browInk,
+    years,
+    flesh,
+  } = f
+  const x = turn * 0.78 + s * W * 0.433 * p.space,
+    y = s * lean * 1.9 - 1.6
+  c.save()
+  c.translate(x, y)
+  c.scale(s * (1 - s * side * 0.095), 1)
+  c.rotate(-0.22 * p.slant - 0.026 * lean * s + 0.086 * old)
+  const w = ((21.5 + kid * 1.8 + p.sex * 1.3) * W) / 105,
+    h = (10.2 - 0.6 * male) * p.eye * (1 + 0.33 * kid) * (1 - 0.31 * old) * (1 + s * lean * 0.068)
+  H(2, -6, 44, 24, deep + '65')
+  const socket = `M${-w - 6} 0 Q-8 ${-h - 23} ${w + 13} -9L${w} 6 Q6 ${h + 9} ${-w - 6} 0Z`
+  P(socket, G(0, -21, 0, 7, deep + '57', shadow + '74', shadow + '18'))
+  const lid = `M${-w} 1Q${w * -0.22} ${-1.61 * h} ${w} ${-h * 0.28}`
+  const eye = lid + `Q${w * 0.25} ${h * 1.47} ${-w} 1Z`
+  P(eye, G(0, -h, 0, h, '#9f7e69', '#f8edda', '#e5ccb2'))
+  const ix = side * s * 2.3 + 1.21,
+    iy = -h * 0.15,
+    rad = (8.2 + 1.1 * p.sex + kid * 2.5) * (1 - 0.12 * old)
+  clip(eye, () => {
+    E(
+      ix,
+      iy,
+      rad,
+      rad,
+      G(
+        0,
+        -7,
+        0,
+        7,
+        '#17161a',
+        '#342626',
+        p.mark === 6 && s === -1 ? '#439c94' : p.skin === 0 ? '#aa7549' : '#875939',
+      ),
+      0,
+      '#342728',
+      1.35,
+    )
+    E(ix, iy, rad * 0.55, rad * 0.74, mix('#14131a', '#898883', late * 0.5))
+    E(ix - 3.4 * s, iy - 2, 1.85, 1.55, '#fff9ed')
+    E(ix + 2.7 * s, iy + 2.2, 0.95, 0.91, '#ffefd8af')
+    if (old > 0.58) E(ix, iy, rad, rad, '#dac4a832')
+    if (f.odd === 7) E(ix, iy, rad, rad, '#d8f7fbd8', 0, '#659399', 1.25)
+  })
+  P(lid + `L${w + 6 + p.sex * 3} ${-h * 0.59 - 1} Q-2 ${-h * 1.68 - 6} ${-w} 1`, dark)
+  L(lid, '#2b181c', 1.24 + 1.2 * p.sex)
+  B(-w, 1, 5, h * 1.39, w, -h * 0.3, 1.38, deep)
+  B(-w - 1, -1, -4, -1.85 * h - 7, w + 3, -h - 3, 1.4, deep + 'cb')
+  B(-w + 5, 9, 2, h * 1.71, w - 4, h * 0.45, 1.5, shadow)
+  B(-w + 8, 9, 4, h * 1.77 + 1, w - 5, h * 0.53, 1.2, lit)
+  if (p.sex)
+    for (let i = 0; i < 4; i++)
+      B(w - 10 + i * 3, -h * 0.59, w + i, -h * 0.65, w + 1 + i * 2, -h - 1, 1.15, dark)
+  if (p.mark === 2 && s === -1) E(w - 2, h + 4, 2.2, 2.5, dark)
+  if (age > 30) {
+    c.save()
+    c.globalAlpha = smooth(30, 62, age)
+    B(-w, 6, -3, h * 2.7, w + 7, 6, 5.6, shadow + 'a0')
+    B(-w + 3, 7, 7, h * 2.91, w + 3, 8, 1.28, deep + 'b7')
+    for (let j = 0; j < 4; j++)
+      B(w - 1, -1 + j, w + 9, -4 + j * 5, w + 16 + j * 2, -10 + j * 8, 0.94 + j * 0.12, deep + 'ab')
+    B(-w, 0, -4, -h - 27, w, -h - 3, 2.2, shadow)
+    c.restore()
+  }
+  c.translate(1, -h * 0.94 - 14 - p.lid * 3 - lean * s * 3)
+  c.rotate(p.slant * 0.14 + lean * s * 0.045)
+  const thick = (5 + 4 * male) * p.brow * (1 - 0.29 * kid) + old * 2
+  const dy = lean * s * 3 + p.smile * 2
+  P(
+    `M-28 ${6 + dy}L-23 ${5 - thick + dy}Q-6 ${-thick - 1} 11 ${-thick - 2}Q23 ${-thick - 3} 36 -1Q22 -9 7 -2Q-6 -1 -19 ${4 + dy}Z`,
+    browInk,
+  )
+  for (let i = 0; i < 16; i++) {
+    let x0 = i * 3.6 - 28
+    B(
+      x0,
+      5 - Math.sin(i * 0.16) * 6,
+      x0 + 2,
+      -thick / 2,
+      x0 + 8 - i * 0.17,
+      -thick + 2 * Math.sin(i * 8),
+      0.8 + male * 0.39,
+      i % 3 ? browInk : mix(browInk, flesh, 0.32),
+    )
+  }
+  if (old > 0.22)
+    for (let n = 0; n < 6; n++)
+      B(n * 4 - 11, 1, 13, -thick - 6, 34 + n, -4 + 2 * n, 1.1, mix(browInk, '#ffffff', old * 0.85))
+  c.restore()
+}
+function whiskers(c, f) {
+  const { P, B, age, p, h, waist, W, male, brd, ink, inkL, inkD, old, mouth, noseY, gray } = f
+  if (!male || age < 14 || !brd) return
+  const r = random(5725 + p.seed),
+    [x, y, w] = mouth
+  const vol = smooth(14, 34, age)
+  c.save()
+  c.globalAlpha = vol
+  if (brd === 1 || brd === 3 || brd === 4) {
+    for (let k = 0; k < 820; k++) {
+      const u = r() * 2 - 1,
+        yy = r(),
+        xx = u * W * 0.87
+      const y0 = h - yy * (26 + 63 * u * u) - u * u * h * 0.26
+      if (y0 < y + 18 && Math.abs(xx - x) < w + 10) continue
+      if (y0 > h + 1 - (xx - waist) ** 2 * 0.0056) continue
+      B(xx, y0, xx - 1, y0 + 2, xx - 1 + r() * 3, y0 + 3 + r() * 4, 1, ink + '8c')
+    }
+  }
+  const len = vol * ([0, 0, 79, 53, 121][brd] + old * 26)
+  if (brd !== 1) {
+    c.save()
+    c.translate(waist, h - 24)
+    const hw = [0, 0, 21, 40, 49][brd]
+    c.scale(1, Math.max(0.04, vol))
+    P(
+      `M${-hw} -7Q-14 10 0 -1Q25 8 ${hw} -11 Q${hw * 0.86} ${len * 0.86} -10 ${len + 13}Q-42 ${len * 0.84} ${-hw} -7`,
+      inkD,
+    )
+    for (let j = 0; j < 92; j++) {
+      const xx = (r() - 0.5) * hw * 2,
+        yy = (1 - Math.abs(xx / hw) * 0.32) * len * (0.88 + r() * 0.49)
+      const sway = Math.sin(xx) * 8
+      const edge = xx * 0.59 - yy * 0.12 + sway
+      B(xx, -12 + r() * 15, xx + 4, yy * 0.68, edge, yy, 3 + r() * 6, ink)
+      B(xx, -11 + r() * 18, xx + 4, yy * 0.68, edge + r() * 4, yy + 3, r() * 1.36, j % 4 ? inkD : inkL)
+    }
+    c.restore()
+  }
+  if (brd !== 4 || p.id % 2) {
+    for (const s of [-1, 1]) {
+      c.save()
+      c.translate(x, y - 9)
+      c.scale(s, 1)
+      const km = brd === 1 ? 0.72 : 1
+      c.scale(km, km)
+      const dy = brd === 2 ? 32 : brd === 1 ? 5 : 14
+      P(`M1 -4 Q11 -11 29 -2Q48 ${dy} 58 ${dy - 3}Q41 ${dy + 5} 21 3L3 2Z`, inkD)
+      for (let j = 0; j < 35; j++) {
+        const dx = 37 + r() * 26
+        B(2 + r() * 10, -6 + r() * 8, 19 + r() * 10, -7 + r() * 7, dx, dy + 7 * r(), 5.2, ink)
+        B(
+          1 + r() * 11,
+          -6 + r() * 6,
+          21 + r() * 10,
+          -9 + r() * 9,
+          dx,
+          dy + r() * 13,
+          1.1,
+          j % 5 ? inkD : inkL,
+        )
+      }
+      c.restore()
+    }
+  }
+  c.restore()
+}
+
+function coiffure(c, f, front) {
+  const {
+    P,
+    L,
+    E,
+    G,
+    H,
+    clip,
+    B,
+    p,
+    age,
+    years,
+    ink,
+    inkL,
+    inkD,
+    gray,
+    hairEdge,
+    old,
+    grown,
+    hair,
+    W,
+    kid,
+    turn,
+    lean,
+    base,
+    contrast,
+    gilt,
+    dark,
+    plain,
+  } = f
+  const r = random(p.seed + 871)
+  const sheen = mix(ink, inkL, 0.66),
+    gold = G(-80, -209, 99, -168, '#8c552e', '#f8d894', '#93582c', '#fbdf96')
+  c.save()
+  c.scale(W / 104, 1 - kid * 0.086)
+  // 发髻、鬓发与冠帽使用同一组发色。
+  function bun(x, y, w, h) {
+    c.save()
+    c.translate(x, y)
+    c.rotate(-0.15)
+    E(0, 0, w, h, G(-w, 0, w, 0, inkD, ink, inkL, inkD), 0, hairEdge, 2.5)
+    for (let i = 0; i < 34; i++) {
+      const a = (i / 33) * 1.94 - 0.97,
+        xx = w * a,
+        hh = Math.sqrt(1 - a * a) * h
+      B(xx, -hh - 3, xx + w * 0.39, 5, xx - 6, hh + 4, 1.25 + r() * 3.1, i % 6 ? ink : inkD)
+      B(xx + 1, -hh - 5, xx + w * 0.4, 8, xx - 3, hh + 3, 0.5 + r() * 0.87, i % 4 ? inkD : inkL)
+    }
+    L(`M${-w * 0.89} ${h * 0.5} Q-6 ${h * 0.71} ${w * 0.86} ${h * 0.38}`, gold, 3)
+    c.restore()
+  }
+  function tail(x, y, s, len) {
+    c.save()
+    c.translate(x, y)
+    c.scale(s, 1)
+    P(
+      `M-36 -35Q31 -32 32 70T63 ${len * 0.81}Q36 ${len - 42} 82 ${len + 28}L2 ${len - 12}Q-26 119 -36 -35`,
+      inkD,
+    )
+    for (let i = 0; i < 48; i++) {
+      let t = i * 1.3 - 35
+      const endY = len - 24 + r() * 67
+      const d = `M${t} -25 Q${t + 30} 95 ${t + 12} ${len * 0.58} T${t + 55} ${endY}`
+      L(d, i % 3 ? ink : sheen, 1 + r() * 3)
+      B(t, 12, t + 37, 136, t + 39, endY, 1.2, inkD)
+    }
+    for (let i = 0; i < 6; i++)
+      L(`M${24 + i} 31 Q${78 + i} 106 ${61 + r() * 22} 174 T${104 + i * 6} ${len * 0.87}`, inkD + 'bf', 0.9)
+    c.restore()
+  }
+  if (!front) {
+    E(1, -58, 108, 102, f.flesh, 0, f.deep, 2)
+    H(-28, -111, 76, 48, f.bone + 'cc')
+    if (hair !== 4) {
+      E(0, -72, 117, 108, ink, 0, hairEdge, 2)
+      if ([1, 3, 5, 6].includes(hair)) {
+        tail(-83, -118, -1, 362)
+        if (hair === 6 || hair === 3) tail(70, -106, 1, 379)
+      }
+      if (hair === 0 && p.job !== 0) tail(-77, -117, -1, 308)
+      if (hair === 7) {
+        bun(-6, -178, 32, 28)
+        L('M-37 -173Q-9 -167 23 -176', '#a3452f', 7)
+      }
+      if (hair === 1) {
+        bun(-87, -138, 67, 50)
+        bun(-38, -176, 76, 55)
+        bun(51, -151, 58, 49)
+      }
+      if (hair === 3) {
+        for (const s of [-1, 1]) bun(s * 91, -139, 44 - 11 * kid, 48 - 11 * kid)
+      }
+      if (hair === 0 || hair === 5 || hair === 6) {
+        if (hair === 0)
+          for (let j = 0; j < 20; j++)
+            B(-39, -172, -83 - r() * 56, -233, -145 + r() * 26, -195 - r() * 33, r() * 6, ink)
+        bun(-38, -190, 54, 50)
+        P('M-80 -178L6 -182L16 -161L-85 -155Z', contrast, dark, 2)
+        L('M-79 -171L11 -177', gold, 3)
+        L('M-132 -171L52 -222', '#43251c', 7)
+        L('M-133 -172L52 -223', gold, 3.4)
+        E(-124, -173, 9, 7, '#366353', -0.2, '#c2954c', 2)
+      }
+    }
+    c.restore()
+    return
+  }
+  if (hair === 4) {
+    c.save()
+    if (p.job === 7)
+      for (let j = 0; j < 6; j++)
+        E(turn + ((j % 3) - 1) * 17, -115 + Math.floor(j / 3) * 17, 3.9, 3.4, f.shadow, 0, f.deep + '7a')
+    for (let s of [-1, 1]) {
+      c.save()
+      c.scale(s, 1)
+      for (let i = 0; i < 63; i++) {
+        const x = 89 + r() * 14,
+          y = -94 + r() * 77
+        B(x, y, x + 9, y + 7, 104 + r() * 5, y + 21, r() * 2, ink + '86')
+      }
+      c.restore()
+    }
+    B(-58, -123, -32, -157, 12, -149, 7, f.lit + 'a5')
+    c.restore()
+    c.restore()
+    return
+  }
+  const z = hair === 6 ? 13 : hair === 3 ? 8 : -old * 14
+  const cap = `M-100 -2 Q-142 -106 -78 -152 C-34 -195 62 -178 93 -137 Q132 -98 100 -3 L92 -43 Q74 ${-97 + z} 55 ${-106 + z} Q${turn + 21} ${-119 + z} ${turn} ${-106 + z} Q-36 ${-136 + z} -80 ${-64 + z} L-95 -2Z`
+  P(cap, G(-36, -183, 8, -23, inkD, sheen, ink, inkD), hairEdge, 1.6)
+  clip(cap, () => {
+    for (let s of [-1, 1])
+      for (let j = 0; j < 74; j++) {
+        const w = j * 1.86 - 11
+        const x0 = turn * 0.78 + s * w
+        const a = -80 + Math.pow(w / 125, 3) * 49
+        const x1 = -34 + s * (75 + w * 0.88)
+        const d = `M${x0} ${a} Q${x1} ${-114 - w * 0.45} ${-31 + s * 19} ${-178 - w * 0.25}`
+        L(d, j % 4 ? ink : inkD, 1 + r() * 3)
+        L(d, j % 5 ? inkD : inkL, 0.39 + r() * 0.74)
+        const endx = lerp(x0, x1, 0.4)
+        B(x0, -84 + Math.pow(w / 115, 3) * 48, x0 + s * 11, -95, endx, -145, 0.6 + r(), inkL + 'bf')
+      }
+  })
+  for (const s of [-1, 1]) {
+    c.save()
+    c.scale(s, 1)
+    const len = hair === 0 ? 22 : hair === 1 ? 29 : hair === 2 ? 8 : 69
+    for (let j = 0; j < 15; j++) {
+      const end = len - 46 + r() * 58
+      B(74 + r() * 17, -109, 108 + r() * 13, -51, 78 + r() * 29, end, 3 + r() * 8, j % 3 ? ink : inkD)
+      B(77 + r() * 13, -108, 108 + r() * 12, -55, 92 + r() * 10, end + 14, 1, j % 3 ? inkL : inkD)
+    }
+    for (let i = 0; i < (hair === 7 ? 3 : 8); i++)
+      L(
+        `M${64 + r() * 37} -120 Q${130 + r() * 30} -77 ${107 + r() * 17} -26 T${139 + r() * 25} ${r() * 90 + 5}`,
+        inkD + 'ca',
+        0.48 + r() * 0.86,
+      )
+    c.restore()
+  }
+  if (hair === 2) {
+    P(
+      'M-116 -57L-117 -144L-85 -184L-61 -220Q-12 -240 47 -216L99 -165L114 -60L73 -81L12 -98L-52 -93Z',
+      G(-114, -78, 96, -181, '#1d2323', '#46504b', '#1f2425', '#434948'),
+      dark,
+      2.3,
+    )
+    for (let i = 0; i < 30; i++) B(-110 + i * 7, -89, -74 + i * 4, -158, 44, -220, 1.36, '#12191877')
+    P('M-119 -69Q-8 -151 114 -81L111 -53Q5 -114 -111 -40Z', '#242829', dark, 2)
+    L('M-116 -61Q-1 -136 112 -73', gilt, 1.6)
+    E(turn, -99, 15, 20, gold, 0, dark, 2)
+    E(turn, -100, 9, 14, '#355b54', 0, dark, 1.6)
+  } else if (hair === 0 || hair === 5) {
+    const sash = hair === 5 ? '#963e33' : base
+    const off = hair === 5 ? -4 : -24
+    c.save()
+    c.translate(0, off)
+    P(
+      'M-109 -78 Q-35 -125 111 -91L110 -62Q15 -102 -108 -44Z',
+      G(-102, -70, 105, -44, sash, contrast, sash),
+      dark,
+      2,
+    )
+    B(-99, -68, -32, -111, 106, -80, 2, gilt + 'bb')
+    B(-108, -52, -48, -92, 85, -73, 3, dark + '77')
+    L('M-107 -52Q-11 -104 109 -69', gilt, 1.4)
+    for (let j = 0; j < 11; j++) {
+      let x = j * 18 - 88
+      E(x, -94 + (x - 32) ** 2 * 0.0016, 1.6, 1.6, gilt)
+    }
+    c.restore()
+  } else if ((hair === 1 || hair === 3) && years >= 13) {
+    c.save()
+    c.translate(-85, -146)
+    for (let i = 0; i < 3; i++) {
+      c.save()
+      c.translate(-i * 18, i * 14)
+      c.scale(1 - i * 0.23, 1 - i * 0.23)
+      for (let j = 0; j < 7; j++) {
+        c.rotate(TAU / 7)
+        P('M0 0 Q-22 -11 -8 -27Q0 -34 6 -26Q17 -8 0 0Z', j % 2 ? '#aa473a' : '#cb6956', '#74332b', 0.9)
+        B(0, -1, -4, -11, -5, -24, 1.7, '#f3ae77')
+      }
+      E(0, 0, 6, 6, '#e3ac55', 0, '#63321e')
+      c.restore()
+    }
+    c.restore()
+    for (let j = 0; j < 3; j++) {
+      const x = -109 - j * 9
+      L(`M${x} -127L${x - 3} ${-31 - j * 11}`, '#d9ab5c', 1.4)
+      for (let i = 0; i < 5; i++) E(x - 2, -119 + 8 * i, 2.7, 3.2, '#f2d29b')
+      E(x - 4, -34 - j * 11, 4, 9, '#db9760', 0, dark)
+    }
+  }
+  // 前发依照分缝方向成束，少量游丝掠过鬓角。
+  const n = hair === 7 ? 13 : hair === 6 ? 9 : hair === 3 ? 7 : hair === 2 ? 0 : 3
+  for (let i = 0; i < n; i++) {
+    const s = i % 3 === 2 ? 1 : -1
+    let xx = turn * 0.7 + s * (r() * 28 + 5),
+      end = hair === 6 || hair === 3 || hair === 7 ? -66 + r() * 37 : -53 - r() * 31
+    let tip = s * (63 + r() * 39)
+    if (hair === 7 || hair === 3) {
+      tip = (i - (n - 1) / 2) * (hair === 7 ? 13 : 21)
+      xx = tip * 0.79 - 9
+    }
+
+    const cy = -99 + r() * 28
+    const drift = hair === 7 || hair === 3 ? 7 : s * 34
+    const d = `M${xx} -145 Q${xx + drift} ${cy} ${tip} ${end} Q${xx + drift + s * 23} ${cy - 15} ${xx} -145`
+    P(d, ink, hairEdge, 1)
+    B(xx, -145, xx + drift, cy + 5, tip + 4, end + 9, 1.1, inkD)
+    B(xx, -145, xx + drift + s * 12, cy - 8, tip, end, 0.92, inkL)
+  }
+  c.restore()
+}
+
+// 奇相分为先天与后天。先天按骨龄发育，后天按事件年份出现。
+function oddBack(c, f) {
+  const { W, P, B, L, E, odd, G, age, old, grown, gilt, dark, side } = f
+  if (odd === 1)
+    for (const s of [-1, 1]) {
+      c.save()
+      c.translate(s * W * 0.58, -104)
+      c.scale(s * (0.52 + 0.48 * grown), 0.44 + 0.56 * grown)
+      c.rotate(-0.1 * side * s)
+      const horn =
+        'M-12 11 C6 -19 46 -47 63 -78 Q76 -98 64 -137 Q80 -119 77 -96 Q100 -109 127 -144 Q111 -110 92 -96 Q109 -96 128 -102 Q117 -92 90 -88 L76 -79 Q59 -48 51 -43 Q94 -50 127 -67 Q113 -50 84 -42 L111 -38 Q89 -32 63 -36 Q39 -36 9 6Z'
+      P(horn, G(-10, 5, 75, -124, '#403025', '#956336', '#d7b573', '#f8edd4'), '#65432e', 2.4)
+      B(1, 0, 65, -57, 74, -90, 5, '#6e462b')
+      B(43, -40, 71, -41, 111, -54, 2.1, '#ecd5a3')
+      if (age > 42) P('M79 -96Q91 -137 86 -150Q102 -131 79 -96', '#c09a5b', '#6d4a2d', 1.6)
+      for (let j = 0; j < 7; j++) E(41 + j * 5, -43 - j * 6, 5, 2.7, '#567054', j * 0.8, '#3e5434', 0.6)
+      c.restore()
+    }
+  if (odd === 3)
+    for (const s of [-1, 1]) {
+      c.save()
+      c.translate(s * (W - 10), -3)
+      c.scale(s * (0.85 + 0.2 * grown), 1)
+      P(
+        'M3 -28Q53 -41 85 -85Q57 -37 81 -37Q55 -9 69 -4Q44 10 51 19Q36 22 20 53L4 46Z',
+        G(0, 51, 47, -55, '#143d45', '#489694', '#97bbaa'),
+        '#183d45',
+        1.8,
+      )
+      for (let i = 0; i < 5; i++)
+        B(
+          3,
+          -12 + 14 * i,
+          46,
+          -21 + 9 * i,
+          85 - 6 * i,
+          [-85, -37, -4, 19, 41][i],
+          2.3,
+          i % 2 ? gilt : '#183d45',
+        )
+      for (let j = 0; j < 4; j++) E(54 - j * 4, -37 + 14 * j, 2.8, 4, gilt, 0.8)
+      c.restore()
+    }
+}
+function oddCheek(c, f, mx, my, mw) {
+  const { P, L, B, E, H, W, odd, gilt, G, grown, years, h, clip, age, dark } = f
+  if (odd === 3)
+    for (let s of [1, -1]) {
+      c.save()
+      c.scale(s, 1)
+      c.translate(W * 0.68, 17)
+      c.rotate(0.32)
+      H(5, 13, 37, 44, '#44877d96')
+      for (let i = 0; i < Math.min(6, Math.floor(age / 12) + 2); i++)
+        for (let j = 0; j < 4; j++) {
+          const x = j * 11 + (i % 2) * 6,
+            y = i * 8
+          P(`M${x} ${y}q6 4 12 0q-3 13 -12 0Z`, i % 2 ? '#518982' : '#76a698', '#f5d99d', 0.72)
+        }
+      c.restore()
+    }
+  if (odd === 6) {
+    for (const s of [-1, 1]) {
+      c.save()
+      c.translate(mx + s * mw * 0.65, my - 2)
+      c.scale(s, 1)
+      P('M-4 2Q-4 15 9 21Q5 9 5 -1Z', '#fff1cc', '#73452e', 1.37)
+      c.restore()
+    }
+  }
+  if (odd === 8) {
+    const d =
+      'M-92 -92L-66 -51L-71 -27L-49 0L-62 13L-59 22L-76 40L-61 59L-44 64L-41 93L-13 124M-64 -48L-41 -49L-22 -66M-72 40L-96 49M-45 65L-14 48L-9 29'
+    L(d, '#633b25', 4.4)
+    L(d, '#cb8237', 3.1)
+    L(d, '#ffdd75', 1.9)
+  }
+}
+function oddFront(c, f) {
+  const { W, turn, side, p, odd, P, G, L, E, B, gilt, dark } = f
+  const x = turn * 0.78 - W * 0.43 * p.space
+  if (odd === 2) {
+    L(`M${-W} -15Q${x} -2 ${W} -57`, '#211b18', 12)
+    L(`M${-W} -17Q${x} -7 ${W} -59`, '#8e644a', 2)
+    c.save()
+    c.translate(x, -4)
+    P('M-37 -18L30 -20L34 1Q19 33 -3 31Q-40 24 -37 -18', G(3, -18, 1, 31, '#4f4034', '#201d1d'), dark, 3)
+    L('M-30 -14L26 -16L28 -1Q13 28 -5 25Q-33 15 -30 -14', '#90745a', 1.4)
+    for (let i = 0; i < 4; i++) E(-20 + i * 12, -10, 1.6, 1.6, gilt)
+    c.restore()
+  }
+  if (odd === 5) {
+    for (let s of [1, -1]) {
+      const a = turn * 0.78 + s * W * 0.433 * p.space
+      const w = 30 * (1 - s * side * 0.095)
+      L(`M${a + s * w} 9L${s * W} -6`, dark, 4)
+      E(a, 9, w, 30, G(a - w, 2, a + w, 28, '#4558555c', '#fff6d11d', '#36433e6a'), 0, dark, 5)
+      E(a, 9, w, 30, null, 0, '#c09c51', 2)
+      B(a - 21, 12, a - 19, -4, a - 5, -11, 3, '#fff9eed2')
+    }
+    const a = turn * 0.78,
+      span = W * 0.433 * p.space - 28
+    L(`M${a - span} 3Q${a} -5 ${a + span} 3`, '#684027', 4)
+  }
+}
+
+function garment(c, f) {
+  const {
+    P,
+    B,
+    E,
+    G,
+    H,
+    L,
+    clip,
+    p,
+    neck,
+    h,
+    base,
+    contrast,
+    gilt,
+    old,
+    kid,
+    male,
+    fat,
+    age,
+    years,
+    plain,
+    inkD,
+    dark,
+  } = f
+  const r = random(p.seed + 203)
+  const w = (193 + male * 36 + fat * 32) * (1 - kid * 0.29 - old * 0.05)
+  const lining = mix('#f4e5c4', contrast, 0.18),
+    shade = mix(base, '#111517', 0.64),
+    light = mix(contrast, '#fff2cc', 0.28)
+  c.save()
+  c.translate(0, h - 10 + old * 9)
+  c.scale(w / 232, 1)
+  if (!plain && years >= 16 && p.job === 3) {
+    for (let j = 0; j < 14; j++) {
+      let x = -144 - r() * 65,
+        y = -r() * 170
+      B(-130, 80, x, -12, x, y, 3.2, '#605d37')
+      for (let i = 0; i < 6; i++) {
+        let s = i % 2 ? 1 : -1
+        const t = i / 7,
+          X = lerp(x, -144, t),
+          Y = lerp(y, 56, t)
+        B(X, Y, X + 30 * s, Y - 32, X + 47 * s, Y - 16, 8 + r() * 8, i % 2 ? '#365950' : '#6b7b4b')
+        B(X, Y, X + 22 * s, Y - 22, X + 47 * s, Y - 16, 0.93, '#d3c474')
+      }
+      if (j % 2) E(x, y, 5, 7, '#a34027', 0.6, dark)
+    }
+    P('M-245 -16L-125 3L-102 132L-226 95Z', '#ac7643', dark, 3)
+    for (let j = 0; j < 13; j++) L(`M-240 ${-11 + j * 7}l95 15`, '#654230', 2)
+  }
+  if (!plain && years >= 16 && [5, 9].includes(p.job)) {
+    c.save()
+    c.translate(-147, 78)
+    c.rotate(-0.36)
+    P('M-19 -190L13 -190L19 80H-20Z', '#30282a', dark, 2)
+    for (let i = 0; i < 14; i++) {
+      let y = -171 + 11 * i
+      L(`M-17 ${y - 8}l30 16 M14 ${y - 8}l-30 16`, i % 2 ? base : contrast, 4)
+    }
+    P('M-61 -32Q-18 -19 56 -37L61 -26Q7 -3 -57 -20ZM-21 -191Q0 -219 17 -190L16 -172H-21Z', gilt, dark, 2)
+    c.restore()
+  }
+  const shoulder = `M-51 -4 L-127 38 Q-192 49 -230 98 L-290 269H303L236 102Q196 55 123 37L55 -3L22 100Z`
+  P(shoulder, G(-238, 55, 199, 133, shade, contrast, base, shade, base, contrast), dark, 3.3)
+  clip(shoulder, () => {
+    H(-100, 57, 158, 104, light + '6a')
+    for (let s of [-1, 1]) {
+      c.save()
+      c.scale(s, 1)
+      for (let j = 0; j < 17; j++) {
+        const x = 100 + r() * 119,
+          y = (x - 84) * 0.5 + 9 + r() * 31
+        B(
+          x,
+          y,
+          x - 31 - r() * 21,
+          y + 61,
+          x - 14 + r() * 18,
+          y + 161,
+          2 + r() * 13,
+          j % 4 ? shade + '68' : light + '56',
+        )
+        B(x - 6, y, x - 61, y + 45, x - 39, y + 144, 1 + r() * 1.6, light + '7b')
+      }
+      for (let j = 0; j < 6; j++)
+        B(62 + j * 11, 15 + j * 5, 130, 93, 208 + r() * 46, 106 + j * 9, 6 + r() * 12, shade + '8f')
+      for (let j = 0; j < 19; j++) {
+        const x = 110 + r() * 99,
+          y = 78 + r() * 141
+        if (!plain && p.job % 3 === 1) {
+          P(`M${x} ${y}l9 -10 10 10 -10 11Z`, null, gilt + '5a', 1.4)
+          E(x + 9, y, 3, 3, gilt + '67')
+        } else if (!plain && p.job % 3 === 0) {
+          B(x, y, x + 22, y - 17, x + 35, y - 7, 2.2, gilt + '78')
+          B(x + 8, y + 4, x + 22, y - 9, x + 33, y - 3, 1.6, gilt + '71')
+        }
+      }
+      c.restore()
+    }
+  })
+  // 交领、滚边、织纹
+  P('M-54 -8L55 112L9 187L-112 29Z', lining, dark, 2)
+  P(
+    'M-65 -16Q-156 4 -161 67L40 222L58 141Q-47 32 -65 -16Z',
+    G(-129, 8, 24, 149, shade, contrast, base, shade),
+    dark,
+    2.7,
+  )
+  P('M-81 -10Q-57 42 46 145L23 172Q-79 56 -101 -4Z', shade, '#181817', 2)
+  B(-96, -8, -78, 47, 40, 166, 2.9, gilt)
+  B(-120, 6, -112, 53, 14, 178, 4, light + '72')
+  P('M58 -7L100 20L-54 223L-110 198Q32 65 58 -7Z', lining, dark, 1.9)
+  for (let j = 0; j < 6; j++) B(57 + j * 4, -4, 31, 88, -112 + j * 6, 209, 1, shade + '8b')
+  P(
+    'M68 -18L108 0Q145 11 147 55L122 89L-9 243L-130 249Q53 58 68 -18Z',
+    G(24, -2, 108, 48, contrast, base, shade),
+    dark,
+    2.2,
+  )
+  P('M68 -18Q56 51 -135 247L-84 248Q92 55 97 -7Z', shade, dark, 2.1)
+  L('M76 -15Q57 64 -126 247', gilt, 2.4)
+  L('M91 -7Q78 52 -93 247', gilt + 'ac', 1.24)
+  for (let j = 1; j < 20; j++) {
+    const u = j / 20,
+      x = 84 * (1 - u) ** 2 + 2 * 69 * (1 - u) * u - 111 * u * u,
+      y = -12 * (1 - u) ** 2 + 108 * (1 - u) * u + 247 * u * u
+    c.save()
+    c.translate(x, y)
+    c.rotate(0.43 + u * 0.37)
+    if (!plain && p.job % 2) P('M0 -6L4 0L0 6L-4 0Z', gilt + 'ae')
+    else {
+      B(-5, -5, -6, 1, 0, 4, 2, gilt)
+      B(5, -5, 6, 1, 0, 4, 2, gilt)
+    }
+    c.restore()
+  }
+  B(113, 7, 134, 53, -23, 227, 7, light + '77')
+  B(112, 7, 113, 60, -50, 222, 2, gilt + 'bb')
+  if (!plain && years >= 16) {
+    if (p.job === 0 || p.job === 9) {
+      for (let s of [-1, 1]) {
+        c.save()
+        c.scale(s, 1)
+        for (let k = 0; k < 4; k++) {
+          for (let j = 0; j < 64; j++) {
+            const x = 98 + r() * 97,
+              y = 11 + (x - 98) * 0.41 + k * 12
+            const end = x + 30 + r() * 36
+            B(
+              x,
+              y,
+              x + 36,
+              y + 7,
+              end,
+              y + 46 + r() * 29,
+              7 + r() * 5,
+              ['#806040', '#674e34', '#a98455', '#58472e'][Math.floor(r() * 4)],
+            )
+            B(x, y, x + 34, y + 11, end, y + 49 + r() * 24, 0.77, '#d7b678')
+          }
+        }
+        B(92, 20, 161, 39, 211, 93, 6, '#4e3827')
+        B(95, 19, 161, 39, 211, 93, 2, gilt)
+        c.restore()
+      }
+    } else if ([1, 4, 6, 10].includes(p.job)) {
+      const darkC = mix(shade, '#0f151c', 0.43)
+      for (let sign of [-1, 1]) {
+        c.save()
+        c.scale(sign, 1)
+        P(
+          'M133 18Q174 31 209 54L266 153Q173 114 83 112Q137 68 133 18',
+          G(134, 24, 146, 111, contrast, darkC),
+          dark,
+          2,
+        )
+        L('M91 108Q163 101 253 143', gilt, 2.6)
+        for (let i = 0; i < 13; i++) {
+          const x = i * 9 + 120,
+            y = 93 + i * i * 0.19
+          E(x, y, 2 + (i % 2), 4, gilt, -0.48)
+          B(x, y + 8, x + 9, y + 17, x + 16, y + 51, 2, light + '83')
+        }
+        c.restore()
+      }
+    }
+    if (p.job === 7 || p.job === 8) {
+      for (let i = 0; i < 23; i++) {
+        let a = (i / 22) * Math.PI,
+          x = -123 * Math.cos(a),
+          y = 27 + 115 * Math.sin(a)
+        E(x, y, 11, 12, G(x - 7, y - 10, x + 4, y + 9, '#b07942', '#6c3826', '#261b1a'), 0, dark, 1.5)
+        E(x - 4, y - 5, 3, 2, '#f3c788')
+      }
+    } else if ([0, 4, 9, 2].includes(p.job)) {
+      c.translate(-138, 100)
+      L('M-23 -32Q7 19 1 73 M-17 -38 Q-4 -19 39 -11', dark, 5)
+      L('M-23 -32Q7 19 1 73 M-17 -38 Q-4 -19 39 -11', gilt, 2)
+      P('M1 31L-10 91L14 88Z', '#923926', dark, 1.3)
+      for (let i = 0; i < 10; i++)
+        B(-3 + i * 0.6, 33, -1 + i * 0.5, 57, -10 + i * 2.6, 93 + r() * 9, 0.97, i % 2 ? gilt : dark)
+      const coin = G(-19, -8, 19, 29, gilt, '#a5652f', '#f1c980', '#945c27')
+      E(0, 12, 24, 25, coin, 0, dark, 2)
+      E(0, 12, 19, 20, null, 0, '#614324', 1.3)
+      P('M-6 6H6V18H-6Z', shade, '#513719', 2)
+      for (let i = 0; i < 10; i++) {
+        let a = (i * TAU) / 10
+        E(14 * Math.cos(a), 12 + 15 * Math.sin(a), 1.45, 2.5, '#633c21', a)
+      }
+    }
+  }
+  c.restore()
+}
+// 展示版和下载版共用同一个渲染器。
+function renderArt(p, age, route, w = 600, cut = 'bust', plain = false, target = null) {
+  const thumb = cut === 'face',
+    mini = cut === 'mini'
+  const h = thumb ? w : mini ? Math.round(w * 1.02) : Math.round((w * 640) / 600)
+  const raw = target || canvasNode(w, h)
+  if (target) {
+    raw.width = w
+    if (raw.height !== h) raw.height = h
+  }
+  const c = inkContext(raw)
+  const scale = w / (thumb ? 328 : mini ? 456 : 600)
+  c.scale(scale, scale)
+  if (thumb) c.translate(-136, -88)
+  if (mini) c.translate(-72, -3)
+  paintPortrait(c, p, age, route, { plain })
+  texture(c, w > 510 ? 0.088 : 0.041)
+  if (!thumb && cut !== 'export') {
+    c.save()
+    c.resetTransform()
+    c.globalCompositeOperation = 'destination-in'
+    c.fillStyle = pigment(c).grad(0, h * (mini ? 0.77 : 0.815), 0, h, '#000', '#000c', '#0005', '#0000')
+    c.fillRect(0, 0, w, h)
+    c.restore()
+  }
+  return raw
+}
+
+const $ = (id) => document.getElementById(id)
+const glyphs = {
+  down: 'M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5',
+  shuffle: 'M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3M14 9q2-3 4-3h3l-3-3m3 3-3 3',
+  star: 'M12 2l3.2 6.4 7 1-5.1 5 1.2 7L12 18l-6.3 3.4 1.2-7-5.1-5 7-1Z',
+  play: 'M9 7l7 5-7 5Z M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0',
+  pause: 'M9 8v8m6-8v8M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0',
+  zoom: 'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',
+  tune: 'M2 7h5m5 0h10M2 17h10m5 0h5M12 7a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0m5 10a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0',
+  layers: 'M2 8l10-5 10 5-10 5Zm0 4 10 5 10-5M2 16l10 5 10-5',
+  close: 'M5 5l14 14M5 19 19 5',
+}
+const svg = (id) =>
+  `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="${glyphs[id]}"/></svg>`
+for (const b of document.querySelectorAll('[data-icon]'))
+  b.insertAdjacentHTML('afterbegin', svg(b.dataset.icon))
+landscape($('hills'))
+halo($('disc'))
+const read = (key, def) => {
+  try {
+    return JSON.parse(localStorage.getItem('wanxiang.v1.' + key)) ?? def
+  } catch {
+    return def
+  }
+}
+const write = (key, data) => {
+  try {
+    localStorage.setItem('wanxiang.v1.' + key, JSON.stringify(data))
+  } catch {
+    say('当前更改仅在本次打开期间保留')
+  }
+}
+const stars = new Set(read('stars', [])),
+  edits = read('edits', {})
+let current = 0,
+  age = people[0].age,
+  route = 0,
+  view = 'book',
+  lineup = [0, 1, 2, 3, 4, 5],
+  page = 0,
+  playing = false,
+  timer,
+  frame
+const who = (id = current) => ({ ...people[id], ...edits[id] })
+const $new = (tag, cls = '') => {
+  const el = document.createElement(tag)
+  el.className = cls
+  return el
+}
+const button = (title, fn) => {
+  const el = $new('button')
+  el.textContent = title
+  el.onclick = fn
+  return el
+}
+const cache = new Map()
+function imageOf(p, y, mode, w, kind, plain = false) {
+  const k = [p.id, y, mode, w, kind, plain].join('_')
+  let val = cache.get(k)
+  if (!val) {
+    val = renderArt(p, y, mode, w, kind, plain)
+    if (cache.size >= 60) {
+      const oldest = cache.keys().next().value
+      cache.get(oldest).width = 0
+      cache.delete(oldest)
+    }
+    cache.set(k, val)
+  }
+  const pic = canvasNode(val.width, val.height)
+  inkContext(pic).drawImage(val, 0, 0)
+  pic.setAttribute('role', 'img')
+  pic.setAttribute('aria-label', plain ? '相貌候选' : p.name + '，' + y + '岁')
+  return pic
+}
+function say(str) {
+  $('toast').textContent = str
+  $('toast').className = 'show'
+  clearTimeout(timer)
+  timer = setTimeout(() => ($('toast').className = ''), 1800)
+}
+const rand = () => Math.floor(Math.random() * 1000)
+function others(id) {
+  const set = new Set([id])
+  while (set.size < 6) set.add(rand())
+  return [...set]
+}
+function pickPerson(id, yo) {
+  stop()
+  current = id
+  age = yo ?? who().age
+  route = 0
+  if (!lineup.includes(id)) lineup = others(id)
+  showView('book')
+}
+function showView(t) {
+  stop()
+  view = t
+  for (const b of document.querySelectorAll('[data-tab]')) {
+    b.classList.toggle('active', t === b.dataset.tab)
+    $(b.dataset.tab).hidden = t !== b.dataset.tab
+  }
+  document.querySelector('.actions').style.visibility = t === 'book' ? 'visible' : 'hidden'
+  if (t === 'book') rebuild()
+  if (t === 'crowd') crowd()
+  if (t === 'quiz') question()
+  window.scrollTo(0, 0)
+}
+for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => showView(b.dataset.tab)
+$('more').onclick = () => {
+  lineup = others(rand())
+  pickPerson(lineup[0])
+}
+$('showAll').onclick = () => {
+  page = 0
+  showView('crowd')
+}
+function showStar() {
+  const on = stars.has(current)
+  $('star').innerHTML = svg('star') + (on ? '已收藏' : '收藏')
+  $('star').classList.toggle('on', on)
+}
+$('star').onclick = () => {
+  if (stars.has(current)) stars.delete(current)
+  else stars.add(current)
+  showStar()
+  write('stars', [...stars])
+}
+function changeRoute(k) {
+  stop()
+  route = k
+  age = Math.min(age, endAge(who(), route))
+  rebuild()
+}
+const rules = [
+  '按人间岁月自然老去。',
+  '24 岁筑基，延寿 210 年。寿限前 55 年，驻颜之力渐散。',
+  '31 岁以命燃灯，折寿 24 年。此后十年，容貌加速衰老。',
+]
+function rebuild() {
+  const p = who()
+  showStar()
+  $('nearby').replaceChildren(
+    ...lineup.map((id) => {
+      const a = who(id),
+        el = button('', () => pickPerson(id))
+      el.className = 'neighbor' + (id === current ? ' selected' : '')
+      el.append(imageOf(a, a.age, 0, 145, 'face'))
+      const name = $new('span')
+      name.innerHTML = a.name + '<small>' + trades[a.job][0] + '</small>'
+      el.append(name)
+      el.title = '查看' + a.name + '的一生'
+      return el
+    }),
+  )
+  $('record').textContent = '卷中第 ' + toCode(p) + ' 位'
+  $('person').textContent = p.name
+  $('job').textContent = trades[p.job][0]
+  $('site').textContent = settlements[p.job]
+  $('paths').replaceChildren(
+    ...routes.map(([label, k]) => {
+      const b = button(label, () => changeRoute(k))
+      b.classList.toggle('active', route === k)
+      b.setAttribute('aria-pressed', route === k)
+      return b
+    }),
+  )
+  $('ruleText').textContent =
+    route === 0 ? '寿限 ' + p.life + ' 岁。' + rules[0] + '拖动下方年尺，回看此生。' : rules[route]
+
+  $('strip').replaceChildren(
+    ...milestones(p, route).map((y) => {
+      const el = button('', () => {
+        stop()
+        draw(y)
+      })
+      el.dataset.y = y
+      const t = $new('span')
+      t.textContent = y + ' 岁'
+      el.append(imageOf(p, y, route, 256, 'mini'), t)
+      return el
+    }),
+  )
+  $('ticks').replaceChildren(...Array.from({ length: 31 }, () => $new('b')))
+  draw(age)
+}
+// 年尺的每个区间对应相邻的两幅留影，长生者的百年也可在同一页查看。
+function atYear(v, years) {
+  let i = clamp(Math.floor(v / 1000), 0, 5)
+  return Math.round(lerp(years[i], years[i + 1], (v - i * 1000) / 1000))
+}
+function onTrack(y, years) {
+  const i = clamp(years.findIndex((a) => a >= y) - 1, 0, 5)
+  return 1000 * (i + (y - years[i]) / (years[i + 1] - years[i]))
+}
+function draw(y) {
+  age = y
+  const p = who(),
+    max = endAge(p, route)
+  $('age').textContent = age
+  $('look').textContent = Math.round(faceAge(p, age, route))
+  $('remain').textContent = max - y
+  const position = onTrack(y, milestones(p, route))
+  $('year').value = position
+  $('year').setAttribute('aria-valuetext', age + ' 岁')
+  $('year').style.setProperty('--at', position / 60 + '%')
+  $('spanText').textContent = age + ' 岁 / ' + max + ' 岁　·　' + routes[route][0]
+  const hero = $('hero')
+  const w = Math.min(1320, Math.max(800, Math.floor(hero.clientHeight * (playing ? 1.29 : 1.63))))
+  const art = renderArt(p, age, route, w, 'bust', false, hero.querySelector('canvas'))
+  if (!art.parentNode) hero.replaceChildren(art)
+  const e = notes(p, age, route)[0]
+  $('event').textContent = e[0] + ' 岁 · ' + e[1]
+  $('story').textContent = e[2]
+  $('tags').innerHTML = tags(p, y)
+    .map((t) => '<span>' + t + '</span>')
+    .join('')
+  for (const b of $('strip').children) b.classList.toggle('now', Number(b.dataset.y) === y)
+}
+$('year').oninput = () => {
+  stop()
+  const v = atYear(Number($('year').value), milestones(who(), route))
+  cancelAnimationFrame(frame)
+  frame = requestAnimationFrame(() => draw(v))
+}
+$('year').onkeydown = (e) => {
+  if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return
+  e.preventDefault()
+  stop()
+  draw(clamp(age + (['ArrowUp', 'ArrowRight'].includes(e.key) ? 1 : -1), 5, endAge(who(), route)))
+}
+function stop() {
+  delete $('play').dataset.paused
+  cancelAnimationFrame(frame)
+  playing = false
+  $('play').innerHTML = svg('play') + '演一生'
+}
+$('play').onclick = () => {
+  if (playing) {
+    stop()
+    $('play').dataset.paused = 1
+    $('play').innerHTML = svg('play') + '接着演'
+    return
+  }
+  playing = true
+  $('play').innerHTML = svg('pause') + '暂停'
+  const max = endAge(who(), route)
+  let last = performance.now(),
+    value = age === max ? 5 : age
+  if (value === age && value > 5 && !$('play').dataset.paused) value = 5
+  delete $('play').dataset.paused
+  draw(value)
+  function tick(now) {
+    if (!playing) return
+    value = Math.min(max, value + (Math.min(130, now - last) * (max - 5)) / 12200)
+    last = now
+    if (age !== Math.floor(value)) draw(Math.floor(value))
+    if (value === max) return stop()
+    frame = requestAnimationFrame(tick)
+  }
+  frame = requestAnimationFrame(tick)
+}
+
+function crowd() {
+  const q = $('find').value.trim(),
+    grp = $('group').selectedIndex,
+    same = +$('same').value
+  const ids = people.filter((a) => {
+    const n = a.age
+    return (
+      [true, stars.has(a.id), n < 16, n >= 16 && n < 40, n >= 40 && n < 61, n >= 61, who(a.id).odd > 0][
+        grp
+      ] &&
+      (!q ||
+        [a.name, trades[a.job][0], settlements[a.job], toCode(a), ...tags(who(a.id), same || n)].some((s) =>
+          s.includes(q),
+        ))
+    )
+  })
+  const count = 20,
+    last = Math.max(0, Math.ceil(ids.length / count) - 1)
+  page = clamp(page, 0, last)
+  $('page').textContent = page + 1 + ' / ' + (last + 1)
+  $('next').disabled = page >= last
+  $('back').disabled = page === 0
+  $('total').textContent = '共 ' + ids.length + ' 人'
+  $('grid').replaceChildren(
+    ...ids.slice(page * count, (page + 1) * count).map(({ id }) => {
+      const a = who(id),
+        y = same || a.age
+      const el = button('', () => pickPerson(id, y))
+      const title = $new('div')
+      title.innerHTML = `<b>${stars.has(id) ? '✦ ' : a.odd ? '✧ ' : ''}${a.name}</b><small>${trades[a.job][0]}　${y}岁</small>`
+      el.append(imageOf(a, y, 0, 300, 'mini', $('plain').checked), title)
+      return el
+    }),
+  )
+  if (!ids.length)
+    $('grid').textContent = grp === 1 ? '这卷还没有收藏。请在「观一生」点星收藏。' : '未找到相符的人物。'
+}
+for (const id of ['find', 'group', 'same', 'plain'])
+  $(id).oninput = () => {
+    page = 0
+    crowd()
+  }
+$('back').onclick = () => {
+  page--
+  crowd()
+  window.scrollTo(0, 0)
+}
+$('next').onclick = () => {
+  page++
+  crowd()
+  window.scrollTo(0, 0)
+}
+let correct = 0,
+  rounds = 0,
+  chosen
+function question() {
+  const n = rand(),
+    ids = new Set([n])
+  while (ids.size < 4) {
+    const x = rand()
+    if (who(x).sex === who(n).sex) ids.add(x)
+  }
+  chosen = n
+  let done = false
+  const order = [...ids]
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[order[i], order[j]] = [order[j], order[i]]
+  }
+  $('review').hidden = true
+  $('result').textContent = '统一衣冠，保留骨相。点选一位六十七岁的老人。'
+  $('score').textContent = '已认出 ' + correct + ' / ' + rounds + ' 人'
+  $('child').replaceChildren(imageOf(who(n), 7, 0, 510, 'mini', true), '七岁那年')
+  $('elders').replaceChildren(
+    ...order.map((id, i) => {
+      const el = button('', () => {
+        if (done) return
+        done = true
+        rounds++
+        if (n === id) correct++
+        $('result').textContent =
+          (id === n ? '正是故人。' : '再仔细看看。') +
+          who(n).name +
+          '的特征是' +
+          tags(who(n), 67).slice(0, 2).join('、') +
+          '。'
+        $('score').textContent = '已认出 ' + correct + ' / ' + rounds + ' 人'
+        $('review').hidden = false
+        ;[...$('elders').children].forEach((b, j) => {
+          b.lastChild.textContent = who(order[j]).name
+          b.className = n === order[j] ? 'right' : id === order[j] ? 'wrong' : ''
+        })
+      })
+      const t = $new('b')
+      t.textContent = '甲乙丙丁'[i]
+      el.append(imageOf(who(id), 67, 0, 430, 'mini', true), t)
+      return el
+    }),
+  )
+}
+$('again').onclick = question
+$('review').onclick = () => pickPerson(chosen, 7)
+for (let i = 0; i < 24; i++) {
+  const petal = $new('i'),
+    r = random(21371 * i + 70)
+  petal.style.cssText = `left:${12 + 94 * r()}%;top:${r() * 92}%;width:${2 + 6 * r()}px;height:${1 + 2 * r()}px;animation-delay:-${16 * r()}s;animation-duration:${10 + 6 * r()}s`
+  $('dust').append(petal)
+}
+
+// 把同一人物的七次留影排进一张可传阅的长卷。
+function lifeRoll(p, route) {
+  const out = canvasNode(2800, 712),
+    c = inkContext(out)
+  const { grad, ellipse, brush, line, haze } = pigment(c)
+  c.fillStyle = grad(0, 0, 0, 712, '#eee4cb', '#faf2df', '#eee6ce')
+  c.fillRect(0, 0, 2800, 712)
+  for (let x = 200; x < 2800; x += 400) {
+    ellipse(x, 322, 144, 144, '#bf914211', 0, '#af925134', 1.4)
+    haze(x, 422, 222, 210, '#b7ba9b45')
+  }
+  const ink = '#233d39',
+    seal = '#9e3b27'
+  function put(s, x, y, size, color = ink, font = 'STKaiti,KaiTi,serif', align = 'center') {
+    c.textAlign = align
+    c.fillStyle = color
+    c.font = size + 'px ' + font
+    c.fillText(s, x, y)
+  }
+  put('万相录', 65, 91, 58, ink, 'STXingkai,KaiTi,serif', 'left')
+  put(p.name + '   ·   ' + trades[p.job][0] + '   /   ' + settlements[p.job], 1400, 89, 42)
+  put(
+    routes[route][0] + '一生   ·   寿限 ' + endAge(p, route) + ' 岁',
+    2735,
+    87,
+    33,
+    seal,
+    undefined,
+    'right',
+  )
+  brush(50, 126, 1400, 122, 2750, 126, 3.2, '#91764d')
+  const years = milestones(p, route)
+  years.forEach((y, i) => {
+    const x = 200 + 400 * i
+    c.drawImage(renderArt(p, y, route, 760), x - 190, 136, 380, 405)
+    if (i) brush(x - 200, 175, x - 202, 439, x - 200, 654, 1.3, '#ab915399')
+    put(y + ' 岁', x, 578, 41, seal)
+    const e = notes(p, y, route)[0]
+    put(e[1] + '  ·  貌约 ' + Math.round(faceAge(p, y, route)) + ' 岁', x, 636, 25)
+  })
+  texture(c, 0.079)
+  c.strokeStyle = '#94784eb0'
+  c.lineWidth = 2
+  for (let i of [14, 21]) c.strokeRect(i, i, 2800 - 2 * i, 712 - 2 * i)
+  return out
+}
+
+function popup(title, cls) {
+  stop()
+  const box = $('contents')
+  box.className = cls
+  box.innerHTML = title ? '<h2>' + title + '</h2>' : ''
+  if (!$('modal').open) $('modal').showModal()
+  return box
+}
+const dismiss = () => $('modal').close()
+$('dismiss').onclick = dismiss
+$('modal').onclick = (e) => {
+  if (e.target === $('modal')) dismiss()
+}
+$('expand').onclick = () => {
+  const box = popup('', 'large')
+  box.append(renderArt(who(), age, route, 1340))
+  const a = $new('p')
+  a.textContent = who().name + '　·　' + age + ' 岁'
+  box.append(a)
+}
+$('past').onclick = () => {
+  const p = who(),
+    box = popup(p.name + ' · ' + routes[route][0] + '年谱', 'chronicle')
+  const label = $new('p')
+  label.textContent = '点选年份，查看那时的面貌。'
+  box.append(label)
+  for (const [y, title, text] of notes(p, endAge(p, route), route).reverse()) {
+    const el = button('', () => {
+      dismiss()
+      draw(y)
+    })
+    el.innerHTML = `<b>${y} 岁</b><div><strong>${title}</strong><p>${text}</p></div>`
+    el.classList.toggle('future', y > age)
+    box.append(el)
+  }
+}
+$('compare').onclick = () => {
+  const p = who(),
+    box = popup('同一张脸 · 三条命途', 'threeWays')
+  const caption = $new('p'),
+    range = $new('input'),
+    pics = $new('div', 'triptych')
+  range.type = 'range'
+  range.min = 5
+  range.max = endAge(p, 1)
+  range.value = age < 31 ? Math.min(53, endAge(p, 2) - 2) : age
+  range.setAttribute('aria-label', '同龄对照')
+  function refresh() {
+    const y = Number(range.value)
+    caption.textContent = '同看 ' + y + ' 岁的' + p.name + '，选择一幅回到命簿。'
+    pics.replaceChildren(
+      ...routes.map(([label, k]) => {
+        const max = endAge(p, k),
+          gone = y > max,
+          yy = Math.min(y, max)
+        const a = button('', () => {
+          dismiss()
+          age = yy
+          changeRoute(k)
+        })
+        const words = $new('div')
+        words.innerHTML = `<h3>${label}</h3><p>${gone ? '寿止 ' + max + ' 岁 · 末年留影' : '容貌约 ' + Math.round(faceAge(p, yy, k)) + ' 岁 · 余寿 ' + (max - y) + ' 年'}</p>`
+        a.append(renderArt(p, yy, k, 495), words)
+        a.classList.toggle('gone', gone)
+        return a
+      }),
+    )
+  }
+  range.oninput = refresh
+  box.append(caption, pics, range)
+  refresh()
+}
+function download(blob, filename) {
+  const a = $new('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = filename
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000)
+}
+$('save').onclick = () => {
+  const p = who(),
+    box = popup('导出 · ' + p.name, 'export')
+  const text = $new('p')
+  text.textContent = routes[route][0] + '　' + age + ' 岁　·　透明背景，1800 × 1920 像素'
+  const prefix = p.name + '-' + routes[route][0] + '-' + age + '岁'
+  const go = button('保存透明 PNG', () => {
+    const pic = renderArt(p, age, route, 1800, 'export')
+    pic.toBlob((b) => {
+      if (b) download(b, prefix + '.png')
+    })
+    dismiss()
+  })
+  go.className = 'solid'
+  box.append(
+    renderArt(p, age, route, 560),
+    text,
+    go,
+    button('保存七龄长卷', () => {
+      lifeRoll(p, route).toBlob((b) => {
+        if (b) download(b, prefix + '-长卷.png')
+      })
+      dismiss()
+    }),
+    button('导出人物 JSON', () => {
+      const data = {
+        version: 1,
+        person: p,
+        actualAge: age,
+        route,
+        faceAge: faceAge(p, age, route),
+        ageLimit: endAge(p, route),
+        story: notes(p, age, route),
+      }
+      download(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), prefix + '.json')
+      dismiss()
+    }),
+  )
+}
+const knobs = [
+  ['wide', '面宽', 0.83, 1.17],
+  ['tall', '面长', 0.88, 1.1],
+  ['jaw', '下颌', 0.77, 1.25],
+  ['fat', '丰颊', 0, 1],
+  ['space', '眼距', 0.86, 1.12],
+  ['eye', '眼形', 0.55, 1.25],
+  ['slant', '眼角', -1, 1],
+  ['brow', '眉浓', 0.55, 1.65],
+  ['nose', '鼻翼', 0.75, 1.4],
+  ['bridge', '鼻长', 0.83, 1.18],
+  ['smile', '嘴角', -1, 1],
+  ['gray', '早白', 0, 1],
+]
+$('edit').onclick = () => {
+  const box = popup('调骨相 · ' + who().name, 'editor')
+  const stage = $new('div', 'editstage'),
+    left = $new('div'),
+    right = $new('div', 'knobs')
+  const sliders = []
+  let draft = { ...edits[current] }
+  function refresh() {
+    const p = { ...people[current], ...draft }
+    left.replaceChildren(renderArt(p, age, route, 654))
+    sliders.forEach(([k, el]) => (el.value = p[k]))
+  }
+  for (const [k, title, min, max] of knobs) {
+    const label = $new('label'),
+      input = $new('input')
+    input.type = 'range'
+    input.min = min
+    input.max = max
+    input.step = 0.01
+    input.oninput = () => {
+      draft[k] = +input.value
+      refresh()
+    }
+    sliders.push([k, input])
+    label.append(title, input)
+    right.append(label)
+  }
+  for (const [k, title, opts] of [
+    ['skin', '肤色', ['象牙', '麦芽', '蜜色', '赤陶', '古铜']],
+    ['mark', '印记', marks],
+    ['odd', '异相', oddities.map((v) => (v ? v[1] : '无'))],
+    ['cloth', '衣色', ['松绿', '绛红', '黛紫', '琥珀', '靛青', '藕荷', '竹青', '石褐']],
+  ]) {
+    const label = $new('label'),
+      input = $new('select')
+    opts.forEach((o, i) => input.add(new Option(o, i)))
+    input.onchange = () => {
+      draft[k] = Number(input.value)
+      refresh()
+    }
+    label.append(title, input)
+    right.append(label)
+    sliders.push([k, input])
+  }
+  const help = $new('p')
+  help.textContent = '调整会贯穿此人一生。后天异相按年谱出现，旧伤始于 22 岁。'
+  const save = button('保存到此人', () => {
+    edits[current] = draft
+    write('edits', edits)
+    cache.clear()
+    dismiss()
+    rebuild()
+  })
+  save.className = 'solid'
+  stage.append(left, right)
+  box.append(
+    stage,
+    help,
+    button('恢复初始', () => {
+      draft = {}
+      refresh()
+    }),
+    save,
+  )
+  refresh()
+}
+document.addEventListener('keydown', (e) => {
+  if ($('modal').open || e.target.matches('input,select,textarea') || view !== 'book') return
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    stop()
+    draw(clamp(age + (e.key === 'ArrowLeft' ? -1 : 1), 5, endAge(who(), route)))
+    e.preventDefault()
+  }
+})
+rebuild()
+
+</script>
+  </body>
+</html>

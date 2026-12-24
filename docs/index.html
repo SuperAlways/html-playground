@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f6ee">
+<meta name="description" content="五款浏览器游戏，一个立绘实验。手机和电脑都能直接打开，也可以下载单文件离线试玩。">
+<title>试玩小集 · HTML Playground</title>
+<link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;color:#1d3835;background:#f8f6ee;--red:#b84129;--serif:"Songti SC","STSong","SimSun",serif}
+body,h1,h2,p{margin:0}
+body{padding:max(22px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+button,a{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{border:0;background:transparent;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #c96843;outline-offset:2px}
+main{max-width:1120px;margin:auto}
+header,.wordmark,header button,nav,.actions,footer,.art b,.tool{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{padding:4px 0 19px;border-bottom:1px solid #cdd1c6}
+.wordmark{gap:14px}
+.wordmark div div{font:600 10px system-ui;letter-spacing:2px;margin-top:5px;color:#61716a}
+h1,h2{font:700 30px/1.15 var(--serif);letter-spacing:2px}
+header button{gap:8px;font-size:14px;font-weight:600;border:1px solid #c1c8bc;border-radius:24px;min-height:44px;padding:0 16px}
+nav{gap:6px;margin:20px 0}
+nav button{padding:8px 18px;border-radius:25px;white-space:nowrap;min-height:42px;font-size:15px}
+nav button[aria-pressed=true]{background:#193e3b;color:white}
+nav small{margin-left:auto;color:#65716a}
+#shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+article{position:relative;background:#fffef9;border-radius:15px;box-shadow:0 2px 10px #342f1910,0 0 0 1px #15271b15;overflow:hidden}
+article:not([hidden]){display:flex;flex-direction:column}
+.start{display:block;flex:1}
+.art{aspect-ratio:16/9;position:relative;overflow:hidden;background:#d5d5c9}
+.art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.art span{position:absolute;top:12px;left:13px;font-size:12px;letter-spacing:.06em;background:#0a2022cb;color:white;padding:3px 10px;border-radius:5px}
+.art b{position:absolute;bottom:13px;right:13px;width:39px;height:39px;color:white;border-radius:50%;background:#0a2022bb;border:1px solid #fff9;justify-content:center}
+h2{font-size:23px;line-height:1.4;margin:13px 17px 4px;display:flex;align-items:center;gap:10px}
+h2 small{font:400 13px "Microsoft YaHei",sans-serif;color:#765745;letter-spacing:1px}
+p{margin:0 17px;color:#596866;font-size:14px;line-height:1.7}
+.actions{margin:10px 7px 0 17px;border-top:1px solid #e9e7dd;color:#64746e;font-size:12px}
+.actions span{margin-right:auto}
+.tool{width:45px;min-height:46px;justify-content:center}
+.tool svg{width:18px}
+@media(hover:hover){.start:hover .art img{transform:scale(1.04)}.tool:hover,nav button:hover,header button:hover,.start:hover h2{color:var(--red)}nav button[aria-pressed=true]:hover{color:white}.start:hover .art b{background:var(--red)}}
+footer{gap:12px;margin-top:26px;border-top:1px solid #dcded4;padding:15px 0;font-size:13px;color:#596864}
+footer a{font-weight:bold;white-space:nowrap}
+dialog{border:0;border-radius:18px;width:min(340px,92vw);color:inherit;background:#fffef9;text-align:center;padding:24px;max-height:94dvh}
+dialog::backdrop{background:#0d2728a6}
+dialog form button{position:absolute;right:5px;top:4px;width:46px;height:46px;font-size:24px}
+dialog h2{justify-content:center;margin:5px 0}
+dialog img{width:min(225px,49vh);height:auto}
+dialog input,#copy{width:100%;padding:12px;border-radius:7px;border:1px solid #c7d1c8;margin-top:12px;text-align:center}
+#copy{background:#173b38;color:white}
+@media(max-width:940px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:690px){
+body{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));padding-top:max(14px,env(safe-area-inset-top))}
+header{padding-bottom:14px}
+nav{justify-content:space-between;gap:0;margin:10px 0 14px}
+nav small{display:none}
+nav button{padding:5px clamp(7px,2.4vw,15px);font-size:14px}
+.wordmark{gap:9px}.wordmark svg{width:38px;height:38px}.wordmark div div{font-size:8px;letter-spacing:1.4px;margin-top:3px}
+header button{font-size:13px;padding:0 11px;gap:6px}
+h1{font-size:25px}
+h2{font-size:20px;margin-top:10px}
+footer{font-size:11px}
+}
+@media(max-width:580px){
+#shelf{grid-template-columns:1fr;gap:14px}
+.art{aspect-ratio:2.13}
+h2{margin:11px 14px 4px;font-size:22px}
+p{font-size:14px;margin:0 14px}
+.actions{margin:8px 6px 0 14px}
+}
+@media(max-width:355px){nav button{font-size:13px;padding:5px 7px}}
+
+</style></head>
+<body>
+<main>
+<header><div class="wordmark"><svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46"><rect width="46" height="46" rx="13" fill="#b84129"/><g fill="none" stroke="#fffbe9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14h16c6 0 7 16 5 18-3 3-6-4-8-4H18c-2 0-5 7-8 4-2-2-1-18 5-18Z"/><path d="M14 21h6m-3-3v6m10-1h.1m3-4h.1"/></g></svg><div><h1>试玩小集</h1><div>HTML PLAYGROUND</div></div></div>
+<button data-qr="home"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm11-1h3v3h-3zM21 13v3m-8 5h3m4-2v2h1"/></svg><span>手机打开</span></button></header>
+<nav aria-label="分类"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="adventure" aria-pressed="false">冒险</button><button data-filter="action" aria-pressed="false">动作</button><button data-filter="art" aria-pressed="false">立绘</button><button data-filter="portrait" aria-pressed="false">适合竖屏</button><small>点封面试玩 · 右下角可下载</small></nav>
+<div id="shelf">
+<article data-tags="game adventure" data-game="shanhai">
+<a class="start" href="./shanhai/" title="打开山海散修">
+<div class="art"><img src="img/shanhai.webp" alt="" width="720" height="405"><span>海湾冒险</span><b><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke-width="1.3" d="M7 4.5 20 12 7 19.5Z"/></svg></b></div>
+<h2>山海散修<small>潮来之前</small></h2>
+<p>一根索，一只蓝筐。出海讨生活，牵动一整座村子。</p>
+</a>
+<div class="actions"><span>横屏更佳　·　6.5 MB</span>
+<a class="tool" href="./shanhai/index.html" download="山海散修.html" title="下载离线版" aria-label="下载山海散修离线版"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<button class="tool" data-qr="shanhai" title="扫码或复制链接" aria-label="分享山海散修"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm11-1h3v3h-3zM21 13v3m-8 5h3m4-2v2h1"/></svg></button>
+</div>
+</article>
+<article data-tags="game action" data-game="maoshan">
+<a class="start" href="./maoshan/" title="打开茅山夜话">
+<div class="art"><img src="img/maoshan.webp" alt="" width="720" height="405"><span>横版动作</span><b><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke-width="1.3" d="M7 4.5 20 12 7 19.5Z"/></svg></b></div>
+<h2>茅山夜话<small>雾津六夜</small></h2>
+<p>七位街坊回来付茶钱，却要了八只杯子。提灯入夜，画符收煞。</p>
+</a>
+<div class="actions"><span>建议横屏　·　7.4 MB</span>
+<a class="tool" href="./maoshan/index.html" download="茅山夜话.html" title="下载离线版" aria-label="下载茅山夜话离线版"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<button class="tool" data-qr="maoshan" title="扫码或复制链接" aria-label="分享茅山夜话"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm11-1h3v3h-3zM21 13v3m-8 5h3m4-2v2h1"/></svg></button>
+</div>
+</article>
+<article data-tags="game action portrait" data-game="baiqi">
+<a class="start" href="./baiqi/" title="打开百器争仙">
+<div class="art"><img src="img/baiqi.webp" alt="" width="720" height="405"><span>法宝斗法</span><b><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke-width="1.3" d="M7 4.5 20 12 7 19.5Z"/></svg></b></div>
+<h2>百器争仙<small>一剑还山</small></h2>
+<p>修剑匠的剑穿门而去。追剑、夺宝，把各路法器配成自己的招式。</p>
+</a>
+<div class="actions"><span>横竖屏　·　6.7 MB</span>
+<a class="tool" href="./baiqi/index.html" download="百器争仙.html" title="下载离线版" aria-label="下载百器争仙离线版"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<button class="tool" data-qr="baiqi" title="扫码或复制链接" aria-label="分享百器争仙"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm11-1h3v3h-3zM21 13v3m-8 5h3m4-2v2h1"/></svg></button>
+</div>
+</article>
+<article data-tags="game adventure" data-game="tayun">
+<a class="start" href="./tayun/" title="打开踏云问道">
+<div class="art"><img src="img/tayun.webp" alt="" width="720" height="405"><span>3D 御剑</span><b><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke-width="1.3" d="M7 4.5 20 12 7 19.5Z"/></svg></b></div>
+<h2>踏云问道<small>照骨桥</small></h2>
+<p>背药下谷，御剑过桥，再逆风救人。需要浏览器支持 WebGL 2。</p>
+</a>
+<div class="actions"><span>建议横屏　·　1.9 MB</span>
+<a class="tool" href="./tayun/index.html" download="踏云问道.html" title="下载离线版" aria-label="下载踏云问道离线版"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<button class="tool" data-qr="tayun" title="扫码或复制链接" aria-label="分享踏云问道"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm11-1h3v3h-3zM21 13v3m-8 5h3m4-2v2h1"/></svg></button>
+</div>
+</article>
+<article data-tags="game action portrait" data-game="sanjing">
+<a class="start" href="./sanjing/" title="打开三境斗法">
+<div class="art"><img src="img/sanjing.webp" alt="" width="720" height="405"><span>即时战斗</span><b><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke-width="1.3" d="M7 4.5 20 12 7 19.5Z"/></svg></b></div>
+<h2>三境斗法<small>云阙行</small></h2>
+<p>从炼气走到金丹，御剑穿过三洲，找准时机避开应龙的攻势。</p>
+</a>
+<div class="actions"><span>横竖屏　·　88 KB</span>
+<a class="tool" href="./sanjing/index.html" download="三境斗法.html" title="下载离线版" aria-label="下载三境斗法离线版"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<button class="tool" data-qr="sanjing" title="扫码或复制链接" aria-label="分享三境斗法"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm11-1h3v3h-3zM21 13v3m-8 5h3m4-2v2h1"/></svg></button>
+</div>
+</article>
+<article data-tags="art portrait" data-game="wanxiang">
+<a class="start" href="./wanxiang/" title="打开万相录">
+<div class="art"><img src="img/wanxiang.webp" alt="" width="720" height="405"><span>立绘实验</span><b><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke-width="1.3" d="M7 4.5 20 12 7 19.5Z"/></svg></b></div>
+<h2>万相录<small>一城千面</small></h2>
+<p>选一个人，拉动年尺。看看同一张脸从孩提到白头的变化。</p>
+</a>
+<div class="actions"><span>竖屏可用　·　107 KB</span>
+<a class="tool" href="./wanxiang/index.html" download="万相录.html" title="下载离线版" aria-label="下载万相录离线版"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<button class="tool" data-qr="wanxiang" title="扫码或复制链接" aria-label="分享万相录"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm11-1h3v3h-3zM21 13v3m-8 5h3m4-2v2h1"/></svg></button>
+</div>
+</article></div>
+<footer><span>实验作品　·　进度保存在当前浏览器</span><a href="https://github.com/SuperAlways/html-playground">GitHub ↗</a></footer>
+</main>
+<dialog aria-label="扫码打开"><form method="dialog"><button aria-label="关闭">×</button></form>
+<h2></h2><img width="232" height="232" alt="用手机扫码打开"><p>用手机浏览器扫一扫</p>
+<input readonly aria-label="网页地址"><button id="copy">复制链接</button></dialog>
+<script>
+const dlg=document.querySelector('dialog'),input=dlg.querySelector('input'),copy=document.querySelector('#copy')
+const panels=[...document.querySelectorAll('article')],tabs=[...document.querySelectorAll('[data-filter]')]
+function select(k){
+ if(!tabs.find(e=>e.dataset.filter===k))k='all'
+ for(const e of tabs)e.setAttribute('aria-pressed',String(e.dataset.filter===k))
+ for(const e of panels)e.hidden=k!=='all'&&!e.dataset.tags.split(' ').includes(k)
+}
+for(const b of tabs)b.onclick=()=>{select(b.dataset.filter);history.replaceState(null,'','#'+b.dataset.filter)}
+select(location.hash.slice(1))
+for(const b of document.querySelectorAll('[data-qr]'))b.onclick=()=>{
+ const slug=b.dataset.qr
+ dlg.querySelector('h2').textContent=b.closest('article')?.querySelector('h2')?.firstChild.textContent||'试玩小集'
+ dlg.querySelector('img').src='img/qr-'+slug+'.png'
+ input.value='https://superalways.github.io/html-playground/'+(slug==='home'?'':slug+'/')
+ copy.textContent='复制链接';dlg.showModal()
+}
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(input.value);copy.textContent='已复制'}catch{input.select();copy.textContent='长按地址复制'}}
+input.onclick=()=>input.select()
+dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}})
+</script>
+</body></html>
