@@ -6,6 +6,7 @@
 
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
+| [青溪斗场](https://superalways.github.io/html-playground/qingxi/) | 三英雄切换 · 野怪营地 | 固定横屏 | 3.5 MB |
 | [听雷渡](https://superalways.github.io/html-playground/tinglei/) | 雷修 · 法宝与器灵 | 固定横屏 | 1.9 MB |
 | [风过千篁](https://superalways.github.io/html-playground/qianhuang/) | 秘境闯关 | 横屏更佳 | 1.2 MB |
 | [四境试锋](https://superalways.github.io/html-playground/sijing/) | 首领挑战 | 横竖屏 | 2.2 MB |
@@ -20,3 +21,5 @@
 《茅山夜话》静态版支持单人及电脑同键盘双人。跨设备联机需要单独的房间服务，本页不提供。《踏云问道》需要 WebGL 2，包含 [Three.js 许可](docs/tayun/Three-LICENSE.txt)。
 
 代码许可见 [LICENSE](LICENSE)。
+
+《青溪斗场》优先使用 WebGL 2，无法开启时使用预渲染动画。见 [Three.js 许可](docs/qingxi/Three-LICENSE.txt)。
