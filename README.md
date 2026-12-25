@@ -6,6 +6,7 @@
 
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
+| [山河斗法](https://superalways.github.io/html-playground/shanhe/) | 采芝 · 御器 · 自创法诀 | 固定横屏 | 4.3 MB |
 | [青溪斗场](https://superalways.github.io/html-playground/qingxi/) | 三英雄切换 · 野怪营地 | 固定横屏 | 3.5 MB |
 | [听雷渡](https://superalways.github.io/html-playground/tinglei/) | 雷修 · 法宝与器灵 | 固定横屏 | 1.9 MB |
 | [风过千篁](https://superalways.github.io/html-playground/qianhuang/) | 秘境闯关 | 横屏更佳 | 1.2 MB |
@@ -23,3 +24,5 @@
 代码许可见 [LICENSE](LICENSE)。
 
 《青溪斗场》优先使用 WebGL 2，无法开启时使用预渲染动画。见 [Three.js 许可](docs/qingxi/Three-LICENSE.txt)。
+
+《山河斗法》保留 [Three.js 许可](docs/shanhe/Three-LICENSE.txt)。
