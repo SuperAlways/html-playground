@@ -6,7 +6,7 @@
 
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
-| [听雷渡](https://superalways.github.io/html-playground/tinglei/) | 金丹雷修 · 四关连战 | 固定横屏 | 1.8 MB |
+| [听雷渡](https://superalways.github.io/html-playground/tinglei/) | 雷修 · 法宝与器灵 | 固定横屏 | 1.9 MB |
 | [风过千篁](https://superalways.github.io/html-playground/qianhuang/) | 秘境闯关 | 横屏更佳 | 1.2 MB |
 | [四境试锋](https://superalways.github.io/html-playground/sijing/) | 首领挑战 | 横竖屏 | 2.2 MB |
 | [断岳行](https://superalways.github.io/html-playground/duanyue/) | 山野斗法 | 固定横屏 | 2.4 MB |
