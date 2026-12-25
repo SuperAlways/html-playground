@@ -6,6 +6,7 @@
 
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
+| [山河斗法 · 绘卷](https://superalways.github.io/html-playground/shanhe-ink/) | 立绘斗法 · 三灵挑战 · 观战接手 | 固定横屏 | 1.3 MB |
 | [山河斗法](https://superalways.github.io/html-playground/shanhe/) | 三灵问剑 · 近斩与御剑 · 自造法宝 | 固定横屏 | 5.9 MB |
 | [青溪斗场](https://superalways.github.io/html-playground/qingxi/) | 三英雄切换 · 野怪营地 | 固定横屏 | 3.5 MB |
 | [听雷渡](https://superalways.github.io/html-playground/tinglei/) | 雷修 · 法宝与器灵 | 固定横屏 | 1.9 MB |
