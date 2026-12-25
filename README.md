@@ -7,6 +7,7 @@
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
 | [四境试锋](https://superalways.github.io/html-playground/sijing/) | 首领挑战 | 横竖屏 | 2.2 MB |
+| [断岳行](https://superalways.github.io/html-playground/duanyue/) | 山野斗法 | 横竖屏 | 2.4 MB |
 | [山海散修](https://superalways.github.io/html-playground/shanhai/) | 海湾冒险 | 横屏更佳 | 6.5 MB |
 | [茅山夜话](https://superalways.github.io/html-playground/maoshan/) | 横版动作 | 建议横屏 | 7.4 MB |
 | [百器争仙](https://superalways.github.io/html-playground/baiqi/) | 法宝斗法 | 横竖屏 | 6.7 MB |
