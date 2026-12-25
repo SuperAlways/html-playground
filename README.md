@@ -9,7 +9,7 @@
 | [听雷渡](https://superalways.github.io/html-playground/tinglei/) | 雷修 · 法宝与器灵 | 固定横屏 | 1.9 MB |
 | [风过千篁](https://superalways.github.io/html-playground/qianhuang/) | 秘境闯关 | 横屏更佳 | 1.2 MB |
 | [四境试锋](https://superalways.github.io/html-playground/sijing/) | 首领挑战 | 横竖屏 | 2.2 MB |
-| [断岳行](https://superalways.github.io/html-playground/duanyue/) | 山野斗法 | 固定横屏 | 2.4 MB |
+| [断岳行](https://superalways.github.io/html-playground/duanyue/) | 山野斗法 | 固定横屏 | 2.6 MB |
 | [山海散修](https://superalways.github.io/html-playground/shanhai/) | 海湾冒险 | 横屏更佳 | 6.5 MB |
 | [茅山夜话](https://superalways.github.io/html-playground/maoshan/) | 横版动作 | 建议横屏 | 7.4 MB |
 | [百器争仙](https://superalways.github.io/html-playground/baiqi/) | 法宝斗法 | 横竖屏 | 6.7 MB |
