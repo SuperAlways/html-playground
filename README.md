@@ -6,6 +6,7 @@
 
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
+| [一念千山](https://superalways.github.io/html-playground/yi-nian/) | 雨江斗法 · 三剑镇江 | 固定横屏 | 2.1 MB |
 | [照骨问剑](https://superalways.github.io/html-playground/zhaogu/) | 剑修 · 四境斗法 · 逐帧判定 | 固定横屏 | 2.5 MB |
 | [山河斗法 · 绘卷](https://superalways.github.io/html-playground/shanhe-ink/) | 持剑弹幕 · 自由配招 · 自定键位 | 固定横屏 | 1.3 MB |
 | [山河斗法](https://superalways.github.io/html-playground/shanhe/) | 三灵问剑 · 近斩与御剑 · 自造法宝 | 固定横屏 | 5.9 MB |
