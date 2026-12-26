@@ -4,7 +4,8 @@ const host=window.OpenGame
 const key='qinglan-solo-1'
 const init=host?await host.ready:JSON.parse(localStorage.getItem(key)||'{}')
 const $=s=>document.querySelector(s)
-let state=init.state||initial(),boost=init.boost||0,busy=false,currentUrl
+let state=init.state||initial(),boost=init.boost||0,busy=false
+const images=new Map()
 const read=async path=>{
   const response=await fetch(window.offlineAssets?.[path]||path)
   if(!response.ok)throw Error(path)
@@ -20,6 +21,8 @@ let rules
 async function step(act){
   if(busy)return
   busy=true
+  host?.loading?.(true)
+  const pending=setTimeout(()=>{$('#notice').textContent='正在读取场景…'},250)
   $('#fail').textContent=''
   try{
     rules??=await (await read('maps/gate.json')).json()
@@ -27,14 +30,16 @@ async function step(act){
     const {place,month,count,training,likes,round,hp}=next
     const scene=place==='lantern'?'lantern':['town','cave'].includes(place)?'harbor':'fight'
     const cave=place==='cave'?await (await read('maps/cave.json')).json():null
-    const image=await (await read(`art/${scene}.png`)).blob()
+    if(!images.has(scene)){
+      const image=await (await read(`art/${scene}.png`)).blob()
+      images.set(scene,URL.createObjectURL(image))
+    }
     const power=place==='gate'?boost:0
     if(host)await host.save(next,power)
     else localStorage.setItem(key,JSON.stringify({state:next,boost:power}))
     state=next
     boost=power
-    if(currentUrl)URL.revokeObjectURL(currentUrl)
-    currentUrl=URL.createObjectURL(image)
+    const currentUrl=images.get(scene)
     $('main').style.setProperty('--bg',`url("${currentUrl}")`)
     $('#time').textContent=`${month} 月 · 第 ${count} 步 · ${init.version||'1.0'}`
     $('#stats').textContent=`攻击 ${boost||20+5*training}${boost?'（本场辅助）':''}　沈青禾 ${likes.qinghe}　林舟 ${likes.lin}`
@@ -66,9 +71,10 @@ async function step(act){
     if(next.passed&&['town','summit'].includes(place))button('探索幽篁洞','cave')
     if(!['town','lantern'].includes(place))button('回村','town')
   }catch(e){
+    $('#notice').textContent=state.notice||''
     $('#fail').textContent=`未能继续，已保留进度。${e.message}`
     if(!$('nav button'))button('重新加载',null)
-  }finally{busy=false}
+  }finally{clearTimeout(pending);busy=false;host?.loading?.(false)}
 }
 document.addEventListener('keydown',e=>{if(e.key==='j'&&!e.repeat)$('nav button')?.click()})
 await step()

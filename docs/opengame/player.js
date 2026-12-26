@@ -32,7 +32,7 @@ function bridge(base,storage64){
     removeItem(k){storage.delete(String(k));sync()},
     clear(){storage.clear();sync()}
   }})
-  window.OpenGame={ready:call('init'),save:(state,boost=0)=>call('save',{state,boost}),pause:()=>call('pause')}
+  window.OpenGame={ready:call('init'),save:(state,boost=0)=>call('save',{state,boost}),pause:()=>call('pause'),loading:value=>call('loading',value)}
   const nativeFetch=window.fetch
   window.fetch=async (input,opts)=>{
     const u=new URL(input.url||input,base)
@@ -106,7 +106,9 @@ async function mount(container,pkg,load,session,commit,pause,report){
           value=blob.slice(0,blob.size,mime(payload))
         }else if(type==='save')await commit({state:JSON.parse(JSON.stringify(payload.state)),boost:payload.boost})
         else if(type==='storage')await commit({storage:JSON.parse(JSON.stringify(payload))})
-        else if(type==='pause')pause()
+        else if(type==='loading'){
+          for(const b of document.querySelectorAll('#bar button:not([data-a=exit]):not([data-a=full])'))b.disabled=!!payload
+        }else if(type==='pause')pause()
         else throw Error('未知请求')
         if(active)port.postMessage({id,value})
       }catch(e){

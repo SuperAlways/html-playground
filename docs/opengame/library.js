@@ -76,8 +76,8 @@ function resume(pkg){
 }
 async function pause(pkg){
   pkg.paused=true
-  jobs.get(pkg.id)?.abort()
   await save()
+  jobs.get(pkg.id)?.abort()
 }
 async function urlPackage(address){
   const url=locate(address)
