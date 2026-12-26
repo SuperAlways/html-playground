@@ -6,7 +6,7 @@
 
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
-| [御器录](https://superalways.github.io/html-playground/yuqi/) | 六境试法 · 御器与换防 | 横竖屏 | 2.0 MB |
+| [御器录](https://superalways.github.io/html-playground/yuqi/) | 伞下惊雷 · 御器与换防 | 横竖屏 | 3.2 MB |
 | [一念千山](https://superalways.github.io/html-playground/yi-nian/) | 山海试锋 · 六式演武 | 固定横屏 | 4.3 MB |
 | [照骨问剑](https://superalways.github.io/html-playground/zhaogu/) | 剑修 · 四境斗法 · 逐帧判定 | 固定横屏 | 2.5 MB |
 | [山河斗法 · 绘卷](https://superalways.github.io/html-playground/shanhe-ink/) | 持剑弹幕 · 自由配招 · 自定键位 | 固定横屏 | 1.3 MB |
