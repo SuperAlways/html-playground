@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>青岚剑录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102134;color:#fff;font:16px/1.65 system-ui,sans-serif}
+main{min-height:100dvh;background:linear-gradient(#0a1b2d98,transparent 31%,#07172850 51%,#041325 100%),var(--bg,none) center/cover;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,4vw,64px);gap:8vh}
+header,nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;font-size:14px}
+strong,h1{font-family:STKaiti,KaiTi,serif;letter-spacing:.11em}strong{font-size:23px}h1{font-size:clamp(32px,5vw,55px);margin:0}section{max-width:840px;text-shadow:0 2px 12px #041325}
+p{margin:.4em 0}#stats,#notice{color:#ffe6a5}#notice{min-height:1.65em}progress{display:block;accent-color:#f8bd58;max-width:100%;width:320px}
+button{border:1px solid #fff6;color:white;background:#14263ad9;font:inherit;font-weight:600;min-height:46px;border-radius:10px;padding:8px 18px;cursor:pointer}button:first-child{color:#31220c;background:#f9d996}button:hover{filter:brightness(1.15)}
+nav{margin:18px 0 8px}#fail{color:#ffe4cf;background:#532515b8}#fail:empty{display:none}
+</style>
+<main><header><strong>青岚剑录</strong><span id="time"></span></header>
+<section><p id="stats"></p><h1>正在渡江…</h1><progress hidden max="100"></progress>
+<p id="story"></p><p id="notice" role="status"></p><div id="fail" role="alert"></div><nav></nav></section></main>
+<script type="module" src="game.js"></script></html>

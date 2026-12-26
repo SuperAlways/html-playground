@@ -1,0 +1,65 @@
+{
+  "id": "qinglan",
+  "title": "青岚剑录",
+  "entry": "index.html",
+  "version": "1.0",
+  "cover": "art/harbor.png",
+  "rules": "maps/gate.json",
+  "story": "story.json",
+  "files": [
+    {
+      "path": "art/fight.png",
+      "sha256": "c080d67d051597f143aaa58a0793a60b6ec979f151ec010e46a20ea09ff8f359",
+      "size": 3174634,
+      "phase": "next"
+    },
+    {
+      "path": "art/harbor.png",
+      "sha256": "dcc3b67240c88d403ef371c6d9c2ca36faf4ac46a1021fc1f917246134dfa967",
+      "size": 2662804,
+      "phase": "start"
+    },
+    {
+      "path": "art/lantern.png",
+      "sha256": "1030451e1c365774eb9c5073724f05baf2f656eded53db899c896c5d704ef179",
+      "size": 2666923,
+      "phase": "later"
+    },
+    {
+      "path": "core.js",
+      "sha256": "cbb00d880b21de71386e213175ab81704c1b448eddd128f27b5a1e705e02de6d",
+      "size": 3316,
+      "phase": "start"
+    },
+    {
+      "path": "game.js",
+      "sha256": "ff94a2dc2190e1c51744ef482cbfdac85624e9406a113035bc378b3c97e27ce8",
+      "size": 3370,
+      "phase": "start"
+    },
+    {
+      "path": "index.html",
+      "sha256": "c6cc1e6f41df4a8ebec29ff800d3dc60430d6b741b42dde8e24202b6a03dc716",
+      "size": 1649,
+      "phase": "start"
+    },
+    {
+      "path": "maps/cave.json",
+      "sha256": "b03e35f65f0b9b4494d4101c1dea8ee1deda6bc5f86466bff610393c13348949",
+      "size": 164,
+      "phase": "later"
+    },
+    {
+      "path": "maps/gate.json",
+      "sha256": "b459e261ddc34cff97865b21b0083d029d0527af46c99ab6dfe66632ae89cc0a",
+      "size": 46,
+      "phase": "start"
+    },
+    {
+      "path": "story.json",
+      "sha256": "c77b27ede8d77ac7ef49ff79dbe1fb07306c692ceb72778ea2160617d184edd1",
+      "size": 2660,
+      "phase": "start"
+    }
+  ]
+}

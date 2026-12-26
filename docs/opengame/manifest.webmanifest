@@ -1,0 +1,22 @@
+{
+  "name": "OpenGame 游戏与创作",
+  "short_name": "OpenGame",
+  "lang": "zh-CN",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#f7f9ff",
+  "background_color": "#fff",
+  "icons": [
+    {
+      "src": "art/icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "art/icon512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
