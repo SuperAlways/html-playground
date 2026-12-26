@@ -7,7 +7,7 @@ const asUrl=blob=>new Promise((ok,fail)=>{
   reader.readAsDataURL(blob)
 })
 // Runs inside the opaque origin. A private port belongs to one launch only.
-function bridge(base,storage64){
+function bridge(base,storage64,auditing){
   const ch=new MessageChannel()
   const requests=new Map()
   let n=0
@@ -23,6 +23,39 @@ function bridge(base,storage64){
     requests.set(++n,{resolve,reject})
     ch.port1.postMessage({type,payload,id:n})
   })
+  const reportSize=()=>call('viewport',{width:innerWidth,height:innerHeight})
+  addEventListener('resize',reportSize)
+  addEventListener('load',reportSize)
+  reportSize()
+  if(auditing){
+    let timer
+    function measure(){
+      const buttons=[...document.querySelectorAll('button, [role="button"], select, input:not([type="hidden"]), a[href]')].slice(0,250)
+      let visible=0,small=0,blocked=0
+      const samples=[]
+      for(const el of buttons){
+        const {left,top,width,height}=el.getBoundingClientRect()
+        if(!width||!height||getComputedStyle(el).visibility==='hidden'||el.disabled)continue
+        const x=left+width/2,y=top+height/2
+        if(x<0||y<0||x>=innerWidth||y>=innerHeight)continue
+        visible++
+        const hit=el.contains(document.elementFromPoint(x,y))
+        const tiny=width<40||height<40
+        if(tiny)small++
+        if(!hit)blocked++
+        if((tiny||!hit)&&samples.length<3)samples.push((el.getAttribute('aria-label')||el.innerText||el.tagName).trim().slice(0,14))
+      }
+      call('metrics',{visible,small,blocked,samples,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),width:innerWidth,height:innerHeight})
+    }
+    function schedule(){clearTimeout(timer);timer=setTimeout(measure,160)}
+    addEventListener('load',()=>{
+      schedule()
+      new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true})
+    })
+    addEventListener('resize',schedule)
+    addEventListener('scroll',schedule,true)
+    addEventListener('pointerup',schedule,true)
+  }
   const storage=new Map(Object.entries(JSON.parse(decodeURIComponent(storage64))))
   const sync=()=>call('storage',Object.fromEntries(storage))
   Object.defineProperty(window,'localStorage',{value:{
@@ -44,7 +77,7 @@ function bridge(base,storage64){
   }
   addEventListener('keydown',e=>{if(e.key==='Escape')window.OpenGame.pause()})
 }
-async function page(pkg,load,storage){
+async function page(pkg,load,storage,auditing){
   const template=document.createElement('template')
   template.innerHTML=await (await load(pkg.entry)).text()
   const origin='https://game.invalid/'
@@ -83,11 +116,11 @@ async function page(pkg,load,storage){
     }
   }
   const policy="default-src 'none'; script-src 'unsafe-inline' data: blob:; style-src 'unsafe-inline' data: blob:; img-src data: blob:; media-src data: blob:; font-src data: blob:; connect-src blob: data:; worker-src blob:; base-uri 'none'; form-action 'none'"
-  const code=`(${bridge.toString()})(${JSON.stringify(base)},${JSON.stringify(encodeURIComponent(JSON.stringify(storage)))})`
+  const code=`(${bridge.toString()})(${JSON.stringify(base)},${JSON.stringify(encodeURIComponent(JSON.stringify(storage)))},${!!auditing})`
   return `<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="${policy}"><script>${code.replaceAll('</','<\\/')}</script>`+template.innerHTML
 }
-async function mount(container,pkg,load,session,commit,pause,report){
-  const html=await page(pkg,load,session.storage)
+async function mount(container,pkg,load,session,commit,pause,report,audit){
+  const html=await page(pkg,load,session.storage,audit)
   const iframe=document.createElement('iframe')
   iframe.title=pkg.title
   iframe.sandbox='allow-scripts allow-pointer-lock'
@@ -101,14 +134,27 @@ async function mount(container,pkg,load,session,commit,pause,report){
       try{
         let value
         if(type==='init')value={state:session.state,boost:session.boost,version:pkg.version}
-        else if(type==='read'){
+        else if(type==='viewport'){
+          // Certain isolated Chrome frames report a viewport divided by DPR.
+          // Resize only when both axes match that discrepancy. Never scale healthy frames.
+          const ratio=window.devicePixelRatio
+          const matches=k=>Math.abs(iframe.clientWidth-k*payload.width)<=Math.max(2,k)
+            && Math.abs(iframe.clientHeight-k*payload.height)<=Math.max(2,k)
+          if(ratio>1.05&&ratio<=5&&payload.width>50&&payload.height>50&&matches(ratio)){
+            iframe.style.width=iframe.style.height=ratio*100+'%'
+          }else if(iframe.style.width&&matches(1)){
+            iframe.style.width=iframe.style.height=''
+          }
+        }else if(type==='read'){
           const blob=await load(payload)
           value=blob.slice(0,blob.size,mime(payload))
         }else if(type==='save')await commit({state:JSON.parse(JSON.stringify(payload.state)),boost:payload.boost})
         else if(type==='storage')await commit({storage:JSON.parse(JSON.stringify(payload))})
-        else if(type==='loading'){
+        else if(type==='metrics')audit?.(payload)
+        else if(type==='loading'&&!audit){
           for(const b of document.querySelectorAll('#bar button:not([data-a=exit]):not([data-a=full])'))b.disabled=!!payload
-        }else if(type==='pause')pause()
+        }else if(type==='loading'&&audit)value=null
+        else if(type==='pause')pause()
         else throw Error('未知请求')
         if(active)port.postMessage({id,value})
       }catch(e){

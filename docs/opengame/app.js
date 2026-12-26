@@ -4,6 +4,7 @@ import {mount,asUrl,mime} from './player.js'
 import {initial,applyAction,proposal,verifyRules} from './qinglan/core.js'
 import {I} from './icons.js'
 import {identify} from './installer.js'
+import {inspectLayout,adaptLayout} from './mobile.js'
 
 
 const $=sel=>document.querySelector(sel)
@@ -162,6 +163,7 @@ function importBox(){
     <label class="file">选择文件夹<input type="file" id="folder" multiple webkitdirectory></label></div>
     <small>请只导入可信作品。资源清单需要允许跨域读取。没有清单的链接只保存网址。</small>
     ${btn('体验青岚剑录','example','soft','game')}`)
+  if(document.querySelector('meta[name="og-native"]'))$('#folder').parentElement.hidden=true
   for(const el of ['#file','#folder'])$(el).onchange=guard(async e=>{
     const list=[...e.target.files]
     if(!list.length)return
@@ -197,7 +199,13 @@ function saves(g){
     <div class="row">${btn('保存检查点','mark','primary','plus',g.id)}${btn('从头开始','restart','soft','reload',g.id)}</div>
     ${s.history.slice().reverse().map(x=>`<div class="line"><div class="grow"><b>${esc(x.label)}</b><small>${date(x.at)}</small></div>${btn('读档','restore','soft','',g.id+'|'+x.id)}</div>`).join('')}`)
 }
-function download(blob,name){
+async function download(blob,name){
+  const native=document.querySelector('meta[name="og-native"]')?.content
+  if(native){
+    const r=await fetch('/native/save',{method:'POST',headers:{'X-OpenGame':native,'X-Name':encodeURIComponent(name)},body:blob})
+    if(!r.ok)throw Error('导出已取消或不可用')
+    return
+  }
   const a=document.createElement('a')
   a.href=URL.createObjectURL(blob)
   a.download=name
@@ -283,7 +291,71 @@ function edit(g,wish=''){
     <div class="panel stack"><h3>新增山门过关路线</h3><label>选项<input id="label" maxlength="16" value="收剑取灯"></label>
     <label>过关结果<textarea id="result" maxlength="240">你收剑拾起纸灯。赤霄让开石阶，山门缓缓开启。</textarea></label>
     ${btn('生成试玩副本','branch','primary','layers')}</div>`:'<small>此作品可通过文件编辑器二创。请确认你有权修改。</small>'}
-    ${btn('编辑工程文件','code','soft','code',g.id)}`)
+    ${btn('手机适配','mobileEdit','soft','phone',g.id)}${btn('编辑工程文件','code','soft','code',g.id)}`)
+}
+async function mobileEdit(g){
+  const raw=await (await loader(g).need(g.entry)).text()
+  const stats=inspectLayout(raw)
+  const wish=$('#prompt')?.value||'把游戏调整到手机上容易点击，旋转后也能继续操作。'
+  context={g,kind:'mobile',raw,stats,token:ticket(session(g))}
+  show('手机适配',`<div class="panel"><b>${esc(g.title)} · ${esc(g.entry)}</b>
+    <p>${({device:'已使用设备宽度',fixed:'检测到固定视口',missing:'缺少视口声明'})[stats.viewport]} · ${stats.buttons} 个按钮${stats.canvas?' · 包含画布':''}</p>
+    <small>只在副本调整入口布局。自绘按钮和坐标换算需要在试玩中手动核对。</small></div>
+    <label>页面类型<select id="layout"><option value="flow">内容重排 · 菜单和文字冒险</option><option value="fit">画布适配 · 实时战斗</option></select></label>
+    <label>最小触控边长<select id="target"><option value="40">40 px · 紧凑</option><option value="44" selected>44 px · 标准</option><option value="48">48 px · 宽松</option></select></label>
+    ${btn('生成手机副本','adapt','primary','phone')}
+    ${onlineAgent?`<small>DSH 只接收你的描述与布局特征。</small>${modelInput(wish)}`:''}`)
+  $('#layout').value=stats.canvas?'fit':'flow'
+}
+async function mobileCopy(plan,wish){
+  const {g,raw,token}=context
+  if(ticket(session(g))!==token)throw Error('进度已改变，请重新打开手机适配')
+  const title=wish||'手机适配 · '+(plan.mode==='fit'?'画布适配':'内容重排')
+  return createCopy(g,g.entry,adaptLayout(raw,plan),title,`触控目标 ${plan.target} px。请切换横竖屏，试点按钮和弹窗。`)
+}
+let closeAudit,serial=0
+function endAudit(){
+  serial++
+  closeAudit?.()
+  closeAudit=null
+}
+modal.addEventListener('close',endAudit)
+async function checkScreen(){
+  const d=db.draft
+  const original=game(d.base)
+  const formats=[[320,568],[390,844],[844,390],[568,254]]
+  let active=1
+  show('手机试屏',`<div class="row"><select class="grow" aria-label="对比版本" id="variant"><option value="trial">副本</option><option value="base">原版</option></select><select class="grow" aria-label="屏幕尺寸" id="size">${formats.map(([x,y],i)=>`<option value="${i}" ${i===active?'selected':''}>${x} × ${y}</option>`).join('')}</select></div>
+    <div id="sandbox"><div id="device"></div></div><div id="metrics" role="status"></div>
+    <small>可在上方直接操作。仅检测可见网页控件的中心点与尺寸。自绘、刘海和输入延迟需真机复核。试屏不会写入游戏存档。</small>
+    ${btn('返回副本','backPreview','soft','arrow')}`,true)
+  const stage=$('#sandbox'),device=$('#device'),info=$('#metrics')
+  const resize=()=>{
+    const [w,h]=formats[active]
+    const scale=Math.min(1,stage.clientWidth/w,Math.max(180,innerHeight*.51)/h)
+    stage.style.height=h*scale+'px'
+    device.style.cssText=`width:${w}px;height:${h}px;transform:translateX(-50%) scale(${scale})`
+  }
+  $('#size').onchange=e=>{active=+e.target.value;resize()}
+  const launch=async()=>{
+    endAudit()
+    const id=serial
+    const g=$('#variant').value==='base'?original:d.pkg
+    resize()
+    info.textContent='正在读取场景…'
+    const local=newSession(structuredClone(d.seed))
+    const stop=await mount(device,g,path=>loader(g).need(path),local,
+      async patch=>update(local,ticket(local),patch),()=>actions.backPreview(),notify,m=>{
+        if(!m||id!==serial||!Array.isArray(m.samples))return
+        info.textContent=`${+m.width} × ${+m.height} · 可见 ${+m.visible} · 小于 40 px 的控件 ${+m.small} · 中心被挡 ${+m.blocked} · 横向溢出 ${+m.overflow} px`+
+          (m.samples.length?' · 请检查 '+m.samples.slice(0,3).join('、').slice(0,60):'')
+      })
+    if(id!==serial){stop();return}
+    window.addEventListener('resize',resize)
+    closeAudit=()=>{stop();window.removeEventListener('resize',resize)}
+  }
+  $('#variant').onchange=guard(launch)
+  await launch()
 }
 async function editor(g){
   const files=g.files.filter(f=>/\.(html?|m?js|json|css|txt|md)$/i.test(f.path)&&f.size<=1024*1024)
@@ -319,7 +391,7 @@ function preview(){
   show('试玩副本',`<p>${esc(d.title)} · ${esc(d.path)}</p><div class="panel">${esc(d.report)}</div>
     <details><summary>查看原文与改动（各前 3000 字）</summary><h3>原文</h3><pre>${esc(d.old)}</pre><h3>副本</h3><pre>${esc(d.text)}</pre></details>
     <small>每次试玩都从创建副本时的进度开始。保留后新版本沿用最后一次试玩进度。</small>
-    <div class="row">${btn('开始试玩','trial','primary','play')}${d.tried?btn('保留新版本','keep','soft','layers'):''}${btn('放弃副本','discard','danger')}</div>`)
+    <div class="row">${btn('手机试屏','checkScreen','soft','phone')}${btn('开始试玩','trial','primary','play')}${d.tried?btn('保留新版本','keep','soft','layers'):''}${btn('放弃副本','discard','danger')}</div>`)
 }
 function world(g,wish=''){
   if(!adapted(g)&&g.modifiers?.length){
@@ -375,11 +447,12 @@ async function ask(){
   if(!wish)throw Error('先说说你的愿望')
   const s=session(g),v=s.state||initial()
   notify('DSH 正在检索，完成后会请你确认…')
-  const body={wish,kind,game:kind==='edit'?{rules:await rules(g)}:{month:v.month,likes:v.likes,invite:v.invite,place:v.place}}
+  const body={wish,kind,game:kind==='mobile'?{stats:original.stats}:kind==='edit'?{rules:await rules(g)}:{month:v.month,likes:v.likes,invite:v.invite,place:v.place}}
   const r=await fetch('./api/wish',{method:'POST',headers:{'Content-Type':'application/json','X-OpenGame':'1'},body:JSON.stringify(body)})
   const result=await r.json()
   if(!r.ok)throw Error(result.error)
   if(context!==original||!modal.open||ticket(s)!==token||!$('#prompt')||$('#prompt').value.trim()!==wish)throw Error('场景已切换，未应用迟到的操作')
+  if(kind==='mobile')return mobileCopy(result.candidate,wish)
   if(kind==='edit')return branch(g,result.candidate,wish)
   original.action=result.candidate
   original.summary=result.summary
@@ -427,8 +500,8 @@ score()
   read:async id=>media(await selected(id),'chapters'),
   watch:async id=>media(await selected(id),'episodes'),
   media:id=>{const [k,t,i]=id.split('|');return media(game(k),t,+i)},
-  export:async id=>{const g=game(id);notify('正在补齐文件并打包…');download(await bundle(g),g.title+'.zip');notify('已生成 ZIP')},
-  backup:id=>{const g=game(id);download(new Blob([JSON.stringify({id,save:newSession(session(g))})],{type:'application/json'}),g.title+'-存档.json')},
+  export:async id=>{const g=game(id);notify('正在补齐文件并打包…');await download(await bundle(g),g.title+'.zip');notify('已生成 ZIP')},
+  backup:async id=>{const g=game(id);await download(new Blob([JSON.stringify({id,save:newSession(session(g))})],{type:'application/json'}),g.title+'-存档.json')},
   remove:async id=>{
     const g=game(id)
     if(db.draft?.base===id)throw Error('请先处理该作品的副本')
@@ -464,6 +537,9 @@ score()
     $('#worldWish').onclick=()=>world(g,wish)
   },
   code:id=>editor(game(id)),
+  mobileEdit:id=>mobileEdit(game(id)),
+  adapt:()=>mobileCopy({target:+$('#target').value,mode:$('#layout').value}),
+  checkScreen,backPreview:()=>{endAudit();preview()},
   copy:id=>createCopy(game(id),$('#path').value,$('#content').value,'编辑 '+$('#path').value,'手动编辑，请在试玩中核对效果'),
   branch:()=>branch(context.g,{id:'route_'+uid().slice(0,8),label:$('#label').value.trim(),result:$('#result').value.trim()},'新增支线 · '+$('#label').value.trim()),
   preview,trial:async()=>{
@@ -546,11 +622,17 @@ document.addEventListener('visibilitychange',()=>{
     background=false
   }
 })
+window.openGameBack=()=>{
+  if(modal.open){modal.close();return true}
+  if(playing){actions.exit();return true}
+  if(view!=='home'){go('home');return true}
+  return false
+}
 const init=async()=>{
   await Promise.all(db.games.map(prepare))
   render()
   for(const g of db.games)if(!g.paused)resume(g)
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>notify('离线启动尚未就绪'))
+  if(!document.querySelector('meta[name="og-native"]')&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>notify('离线启动尚未就绪'))
   if(['127.0.0.1','localhost'].includes(location.hostname)){
     try{onlineAgent=(await (await fetch('./api/status')).json()).enabled}catch{}
   }

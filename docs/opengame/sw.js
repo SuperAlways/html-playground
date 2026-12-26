@@ -1,6 +1,6 @@
-const version='opengame-shell-2'
+const version='opengame-shell-4'
 const path=s=>new URL(s,self.registration.scope).href
-const shell=['./','index.html','app.js','library.js','icons.js','installer.js','player.js','session.js','qinglan/core.js','style.css','manifest.webmanifest','vendor/fflate.js','art/icon.png','art/icon512.png','art/harbor.jpg','art/fight.jpg','art/lantern.jpg'].map(path)
+const shell=['./','index.html','app.js','mobile.js','library.js','icons.js','installer.js','player.js','session.js','qinglan/core.js','style.css','manifest.webmanifest','vendor/fflate.js','art/icon.png','art/icon512.png','art/harbor.jpg','art/fight.jpg','art/lantern.jpg'].map(path)
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(cache=>cache.addAll(shell))))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   for(const k of await caches.keys())if(k.startsWith('opengame-shell-')&&k!==version)await caches.delete(k)
