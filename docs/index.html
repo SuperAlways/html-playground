@@ -104,14 +104,14 @@ p{font-size:14px;margin:0 14px}
 </div>
 </article>
 <article data-tags="game action adventure" data-game="zhuting">
-<a class="start" href="./zhuting/" title="打开风过竹汀">
-<div class="art"><img src="img/zhuting.webp" alt="" width="720" height="405"><span>水墨御剑</span><b><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke-width="1.3" d="M7 4.5 20 12 7 19.5Z"/></svg></b></div>
-<h2>风过竹汀<small>青岚行</small></h2>
-<p>踏竹梢、断竹阵，御剑穿峡。点「观演」看一场斗法，随时接手。需支持 WebGL 2。</p>
+<a class="start" href="./zhuting/?v=shanhui#boss" title="打开风过竹汀">
+<div class="art"><img src="img/zhuting.webp?v=boss" alt="" width="720" height="405"><span>水墨御剑</span><b><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke-width="1.3" d="M7 4.5 20 12 7 19.5Z"/></svg></b></div>
+<h2>风过竹汀<small>竹海斗山挥</small></h2>
+<p>踏梢避石，护体截冲。引山挥撞断竹竿，再以十二剑破势。菜单可回渡口、御剑穿峡。</p>
 </a>
-<div class="actions"><span>固定横屏　·　1.9 MB</span>
+<div class="actions"><span>固定横屏　·　2.9 MB</span>
 <a class="tool" href="./zhuting/index.html" download="风过竹汀.html" title="下载离线版" aria-label="下载风过竹汀离线版"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-<button class="tool" data-qr="zhuting" title="扫码或复制链接" aria-label="分享风过竹汀"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm11-1h3v3h-3zM21 13v3m-8 5h3m4-2v2h1"/></svg></button>
+<button class="tool" data-qr="zhuting" data-route="?v=shanhui#boss" title="扫码或复制链接" aria-label="分享风过竹汀"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm11-1h3v3h-3zM21 13v3m-8 5h3m4-2v2h1"/></svg></button>
 </div>
 </article>
 <article data-tags="game action portrait" data-game="yuqi">
@@ -308,8 +308,8 @@ select(location.hash.slice(1))
 for(const b of document.querySelectorAll('[data-qr]'))b.onclick=()=>{
  const slug=b.dataset.qr
  dlg.querySelector('h2').textContent=b.closest('article')?.querySelector('h2')?.firstChild.textContent||'试玩小集'
- dlg.querySelector('img').src='img/qr-'+slug+'.png'
- input.value='https://superalways.github.io/html-playground/'+(slug==='home'?'':slug+'/')
+ dlg.querySelector('img').src='img/qr-'+slug+'.png'+(b.dataset.route?'?v=boss':'')
+ input.value='https://superalways.github.io/html-playground/'+(slug==='home'?'':slug+'/')+(b.dataset.route||'')
  copy.textContent='复制链接';dlg.showModal()
 }
 copy.onclick=async()=>{try{await navigator.clipboard.writeText(input.value);copy.textContent='已复制'}catch{input.select();copy.textContent='长按地址复制'}}
