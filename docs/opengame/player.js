@@ -115,6 +115,19 @@ async function page(pkg,load,storage,auditing){
       if(src&&!/^(data:|blob:|#)/.test(src))el.setAttribute(attr,await resource(local(src)))
     }
   }
+  for(const el of root.querySelectorAll('style,[style],script[type=module]:not([src])')){
+    const style=el.localName!=='script'
+    const attr=el.hasAttribute('style')&&el.localName!=='style'
+    let content=attr?el.getAttribute('style'):el.textContent
+    const pattern=style?/url\(\s*["']?([^"')\s]+)["']?\s*\)/g:/(?:\bfrom\s*|\bimport\s*(?:\(\s*)?)['"](\.{1,2}\/[^'"]+)['"]/g
+    for(const [match,src] of [...content.matchAll(pattern)]){
+      if(/^(?:data:|blob:|#)/.test(src))continue
+      const href=await resource(local(src))
+      content=content.replace(match,()=>match.replace(src,()=>href))
+    }
+    if(attr)el.setAttribute('style',content)
+    else el.textContent=content
+  }
   const policy="default-src 'none'; script-src 'unsafe-inline' data: blob:; style-src 'unsafe-inline' data: blob:; img-src data: blob:; media-src data: blob:; font-src data: blob:; connect-src blob: data:; worker-src blob:; base-uri 'none'; form-action 'none'"
   const code=`(${bridge.toString()})(${JSON.stringify(base)},${JSON.stringify(encodeURIComponent(JSON.stringify(storage)))},${!!auditing})`
   return `<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="${policy}"><script>${code.replaceAll('</','<\\/')}</script>`+template.innerHTML

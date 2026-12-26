@@ -1,9 +1,12 @@
-import {library as db, save, bytes, missing, ready, loader, resume, pause, jobs, issues, urlPackage, unpack, session, add, fork, bundle, clean} from './library.js'
+import {activateGame,library as db, save, bytes, missing, ready, loader, resume, pause, jobs, issues, urlPackage, unpack, session, add, fork, bundle, clean} from './library.js'
 import {uid,record,restore,ticket,newSession,update} from './session.js'
 import {mount,asUrl,mime} from './player.js'
 import {initial,applyAction,proposal,verifyRules} from './qinglan/core.js'
 import {I} from './icons.js'
-import {identify} from './installer.js'
+import {versionUI,listGames} from './versions.js'
+import {digest} from './installer.js'
+import {manifest} from './protocol.js'
+import {studioUI} from './studio-ui.js'
 import {inspectLayout,adaptLayout} from './mobile.js'
 
 
@@ -18,11 +21,12 @@ const current=()=>game(db.current)||db.games.find(g=>ready(g))
 const demo=new URL('qinglan/opengame.json',location.href).href
 const adapted=g=>g?.key==='qinglan'&&g.rules==='maps/gate.json'
 const place=s=>({town:'青石镇',gate:'山门试剑',lost:'试剑未成',summit:'云开见山',cave:'幽篁洞',lantern:'灯河之约'}[s?.place]||'渡口春深')
-const subtitle=g=>`${esc(g.version)} · ${g.id.slice(0,6)}`
+const subtitle=g=>`${g.edition&&!g.protocolVersion&&!g.base?'第 '+g.edition+' 版 · ':''}${esc(g.version)} · ${g.id.slice(0,6)}`
 const meta=g=>adapted(g)?`${place(session(g).state)} · ${esc(session(g).state?.month||3)} 月`:'本机游戏'
-const status=g=>g.link||missing(g).length?'<span class="badge partial">未下载完全</span>':'<span class="badge">已下载完全</span>'
+const status=g=>g.format==='html'?'<span class="badge">已缓存静态文件</span>':g.link||missing(g).length?'<span class="badge partial">未下载完全</span>':'<span class="badge">已下载完全</span>'
 const modal=$('dialog')
 const covers=new Map(),stories=new Map()
+const contentId=g=>digest(JSON.stringify(manifest(g)))
 const source=g=>g.source.startsWith('local/')?'本机导入':new URL(g.source).hostname
 const cover=g=>covers.get(g?.id)||(g?.source===demo||!g?'art/harbor.jpg':'art/icon.png')
 const story=g=>stories.get(g?.id)
@@ -54,6 +58,9 @@ function show(title,content,wide=false){
 const brand=`<div class="brand"><img src="art/icon.png" alt=""><div>OpenGame<small class="desktop">基于 DSH 构建</small><small class="mobile">基于 DSH Go 和 DSH 构建</small></div></div>`
 const tabs=[['home','首页','game'],['library','游戏库','book'],['studio','创作台','code'],['downloads','下载管理','download'],['history','修改记录','clock'],['settings','设置','settings']]
 const nav=(i,phone=false)=>btn(phone&&i===3?'下载':tabs[i][1],tabs[i][0],tabs[i][0]===view?'on':'',tabs[i][2])
+const agent=()=>onlineAgent
+const studio=studioUI({$,btn,esc,show,guard,agent,call,notify,install,editor,game,detail,createCopy,remember,log,refresh})
+const versions=versionUI({start,agent,call,$,show,btn,esc,game,size,date,detail,notify,install,subtitle,render,log})
 const unique=()=>[...new Map(db.games.filter(g=>!g.link).map(g=>[g.family,g])).values()]
 function projects(){
   const chats=db.chats.filter(t=>game(t.game))
@@ -67,7 +74,7 @@ function grid(games,addMore=true){
   return `<div class="grid">${games.map(g=>{
     const {n,f}=counts(g)
     return `<button class="tile" data-a="detail" data-id="${g.id}"><div><img src="${cover(g)}" alt="">${status(g)}</div>
-      <span><b>${esc(g.title)}</b><small>${subtitle(g)}${n||f?`　小说 ${n} 章 · 影视 ${f} 集`:''}</small></span></button>`
+      <span><b>${esc(g.title)}${db.watch?.[g.family]?.found?' · 有变化':''}</b><small>${subtitle(g)}${n||f?`　小说 ${n} 章 · 影视 ${f} 集`:''}</small></span></button>`
   }).join('')}${addMore?btn('导入游戏','import','add','plus'):''}</div>`
 }
 const heading=(title,extra='')=>`<div class="heading"><h2>${esc(title)}</h2>${extra}</div>`
@@ -86,7 +93,7 @@ function home(){
     <button class="choice" data-a="edit"><b>${I('layers')}游戏二创</b><small class="desktop">新增玩法、改写主线、设计支线</small><small class="mobile">加玩法、写剧情</small></button>
     <button class="choice world" data-a="world"><b>${I('settings')}游玩辅助</b><small>数值修改器 · 剧情导演</small></button>
     <form class="wish">${I('chat',17)}<input id="wish" maxlength="600" placeholder="想在《${esc(g?.title||'青岚剑录')}》里做什么？" required>${btn('','wish','primary','upArrow')}</form></section></div>
-    ${heading(`我的游戏　${db.games.length}`,btn('全部','library','muted','right'))}${grid(db.games.slice(0,4))}
+    ${heading(`我的游戏　${listGames().length}`,btn('全部','library','muted','right'))}${grid(listGames().slice(0,4))}
     ${heading('继续创作',btn('新建游戏','new','soft','plus'))}${work()}`
 }
 function work(){
@@ -111,7 +118,7 @@ function render(){
     ${btn('项目','projects','mobile project-label soft','folder')}${btn('','search','mobile','search')}${btn('','import','mobile primary','plus')}
     <button class="desktop search" data-a="search">${I('search')}搜索游戏<small>Ctrl K</small></button>${btn('导入游戏','import','desktop primary','plus')}</div></div>
     ${view==='home'?home():heading(tabs.find(t=>t[0]===view)[1])+({
-      library:()=>grid(db.games),downloads:()=>`<div class="stack">${downloads()}</div>`,history:changes,
+      library:()=>grid(listGames()),downloads:()=>`<div class="stack">${downloads()}</div>`,history:changes,
       studio:()=>work()+heading('项目',btn('新建游戏','new','soft','plus'))+`<div class="stack">${projects()}</div>`,
       settings:()=>`<div class="stack"><div class="panel"><h3>OpenGame · 本机存储</h3><p>游戏包、项目与存档保存在当前浏览器和站点。清除站点数据会移除这些内容。请先导出重要版本与存档。</p><div class="row">${btn('申请持久存储','persist','soft')}${btn('清理未引用文件','clean','soft')}${btn('体验青岚剑录','example','soft')}</div></div>
         <div class="panel"><h3>DSH · ${onlineAgent?'本机接入已开启':'未连接'}</h3><p>${onlineAgent?'仅点选 DSH 后发送愿望、相关游戏规则或人物状态。模型调用可能计费。':'可使用本机编辑器和辅助工具。在 PC 启用 DSH 接入后，可让模型检索并提交方案。'}</p></div>
@@ -132,13 +139,12 @@ async function prepare(g){
     }catch{issues.set(g.id,'故事目录无法读取')}
   }
 }
-async function install(pkg){
-  const g=await add(pkg)
+async function install(pkg,activate=true){
+  if(pkg.remote)await loader(pkg).load('start')
+  const g=await add(pkg,activate)
   if(g.remote){
-    await loader(g).load('start')
     if(!g.paused)resume(g)
   }
-  if(!g.link)db.current=g.id
   await save()
   await prepare(g)
   render()
@@ -161,7 +167,7 @@ function importBox(){
   show('导入游戏',`<label>粘贴作者的游戏链接<input id="url" type="url" placeholder="https://…/index.html"></label>${btn('读取链接','url','primary','download')}
     <div class="row"><label class="file">选择 HTML 或 ZIP<input id="file" type="file" accept=".htm,.html,.zip"></label>
     <label class="file">选择文件夹<input type="file" id="folder" multiple webkitdirectory></label></div>
-    <small>请只导入可信作品。资源清单需要允许跨域读取。没有清单的链接只保存网址。</small>
+    <small>支持公开的 HTML、ZIP 和 OpenGame 清单。只导入可信作品。无法跨域读取时可选择本机文件。</small>
     ${btn('体验青岚剑录','example','soft','game')}`)
   if(document.querySelector('meta[name="og-native"]'))$('#folder').parentElement.hidden=true
   for(const el of ['#file','#folder'])$(el).onchange=guard(async e=>{
@@ -181,13 +187,14 @@ function detail(g){
     <div class="panel"><b>${meta(g)}</b><small>自动保存 · ${date(s.updated)}</small><div class="row">${btn('存档与回退','saves','soft','clock',g.id)}${btn('设为首页','select','','',g.id)}</div></div>`:''}
     <div class="row">${btn('导出 ZIP','export','soft','download',g.id)}${btn('导出存档','backup','','',g.id)}
     <label class="file">恢复存档<input type="file" id="backup" accept=".json"></label></div>`}
-    <div class="row">${btn('下载管理','downloads','','download')}${g.remote?btn('检查新版','check','','reload',g.id):''}${btn('移出游戏库','remove','danger','',g.id)}</div>`)
+    ${versions.info(g)}
+    <div class="row">${btn('下载管理','downloads','','download')}${btn('移出游戏库','remove','danger','',g.id)}</div>`)
   if($('#backup'))$('#backup').onchange=guard(async e=>{
     const file=e.target.files[0]
     if(!file||file.size>1000000)throw Error('存档过大')
     const data=JSON.parse(await file.text())
-    if(data.id!==g.id||!data.save||typeof data.save.storage!=='object')throw Error('请导入此版本的存档')
-    restore(s,data.save)
+    if((data.id!==g.id&&data.contentId!==await contentId(g))||!data.save||!data.save.storage||typeof data.save.storage!=='object')throw Error('请导入此版本的存档')
+    restore(s,newSession(data.save))
     log(g,'从文件恢复存档','world')
     await save()
     detail(g)
@@ -220,14 +227,14 @@ function leave(){
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
   render()
 }
-async function start(g,trial=false){
+async function start(g,trial=false,reading=null){
   modal.close()
   dispose?.()
-  if(!trial){db.current=g.id;await save()}
-  const s=session(g)
+  const previous=db.current,preferred=db.preferred[g.family]
+  const s=reading?.copy||session(g)
   const identity=uid()
-  playing={g,trial,identity}
-  $('#bar').innerHTML=`${btn('退出','exit','','arrow')}<b>${trial?'试玩副本':esc(g.title)}</b>${trial?btn('重试','retry','soft','reload'):`${btn('二创','edit','','layers',g.id)}${btn('辅助','world','','bolt',g.id)}${btn('存档','saves','','clock',g.id)}`}${document.fullscreenEnabled?btn('全屏','full','','full'):''}`
+  playing={g,trial,identity,reading}
+  $('#bar').innerHTML=`${btn('退出','exit','','arrow')}<b>${reading?'试读旧档 · ':''}${trial?'试玩副本':esc(g.title)}</b>${reading?'':trial?btn('重试','retry','soft','reload'):`${btn('二创','edit','','layers',g.id)}${btn('辅助','world','','bolt',g.id)}${btn('存档','saves','','clock',g.id)}`}${document.fullscreenEnabled?btn('全屏','full','','full'):''}`
   $('#screen').hidden=false
   $('#frame').textContent='正在打开本机文件…'
   let token=ticket(s)
@@ -236,11 +243,18 @@ async function start(g,trial=false){
       if(playing?.identity!==identity)throw Error('本次游玩已结束')
       update(s,token,patch)
       token=ticket(s)
-      await save()
+      if(!reading)await save()
     },()=>actions.exit(),notify)
     if(playing?.identity!==identity)stop()
-    else dispose=stop
-  }catch(e){leave();throw e}
+    else {dispose=stop;if(!trial&&!reading){activateGame(g);await save()}}
+  }catch(e){
+    if(playing?.identity===identity){
+      if(!trial&&!reading){db.current=previous;db.preferred[g.family]=preferred}
+      leave()
+      if(reading)versions.actions.compare(reading.a.id+'|'+g.id)
+    }
+    throw e
+  }
 }
 async function refresh(g){
   await save()
@@ -285,13 +299,13 @@ const modelInput=wish=>`<textarea id="prompt" placeholder="描述你想要的变
 let context
 function edit(g,wish=''){
   if(db.draft)return preview()
-  context={g,kind:'edit',token:ticket(session(g))}
+  context={g,kind:'edit',wish,token:ticket(session(g))}
   show('游戏二创',`<p>${esc(g.title)} · ${subtitle(g)}　修改副本，试玩后再决定是否保留。</p>
     ${openChat(g)}${adapted(g)?`${modelInput(wish)}
     <div class="panel stack"><h3>新增山门过关路线</h3><label>选项<input id="label" maxlength="16" value="收剑取灯"></label>
     <label>过关结果<textarea id="result" maxlength="240">你收剑拾起纸灯。赤霄让开石阶，山门缓缓开启。</textarea></label>
     ${btn('生成试玩副本','branch','primary','layers')}</div>`:'<small>此作品可通过文件编辑器二创。请确认你有权修改。</small>'}
-    ${btn('手机适配','mobileEdit','soft','phone',g.id)}${btn('编辑工程文件','code','soft','code',g.id)}`)
+    ${studio.controls(g)}${btn('手机适配','mobileEdit','soft','phone',g.id)}${btn('编辑工程文件','code','soft','code',g.id)}`)
 }
 async function mobileEdit(g){
   const raw=await (await loader(g).need(g.entry)).text()
@@ -357,18 +371,30 @@ async function checkScreen(){
   $('#variant').onchange=guard(launch)
   await launch()
 }
-async function editor(g){
+async function editor(g,wish=''){
   const files=g.files.filter(f=>/\.(html?|m?js|json|css|txt|md)$/i.test(f.path)&&f.size<=1024*1024)
-  const file=async()=>{$('#content').value=await (await loader(g).need($('#path').value)).text()}
+  const file=async()=>{
+    const path=$('#path').value,area=$('#content')
+    area.value=''
+    area.disabled=true
+    const text=await (await loader(g).need(path)).text()
+    if(area.isConnected&&$('#path').value===path){area.value=text;area.disabled=false}
+  }
   show('工程文件',`<select id="path" aria-label="选择文件">${files.map(f=>`<option>${esc(f.path)}</option>`).join('')}</select>
-    <textarea class="code" spellcheck="false" id="content"></textarea><small>单次编辑一个文本文件，最大 1 MB。切换文件前请先生成副本。</small>${btn('生成试玩副本','copy','primary','play',g.id)}`,true)
+    <textarea class="code" spellcheck="false" id="content"></textarea><small>单次编辑一个文本文件，最大 1 MB。切换文件前请先生成副本。</small>${btn('生成试玩副本','copy','primary','play',g.id)}${studio.controls(g)}${studio.assistant(g,wish)}`,true)
   $('#path').onchange=guard(file)
-  if(files.length)await file()
+  if(files.length){
+    if(files.some(f=>f.path===g.entry))$('#path').value=g.entry
+    await file()
+    studio.listen(g)
+  }
 }
 async function createCopy(g,path,text,title,report){
   if(db.draft)throw Error('请先处理已有副本')
   const old=await (await loader(g).need(path)).text()
+  if(old.includes('\r\n')&&!text.includes('\r'))text=text.replaceAll('\n','\r\n')
   if(old===text)throw Error('内容没有变化')
+  if(new Blob([text]).size>1024*1024)throw Error('单个文本文件不能超过 1 MiB')
   if(path.endsWith('.json'))JSON.parse(text)
   if(adapted(g)&&path===g.rules)report=verifyRules(JSON.parse(text))
   const pkg=await fork(g,path,text)
@@ -394,10 +420,11 @@ function preview(){
     <div class="row">${btn('手机试屏','checkScreen','soft','phone')}${btn('开始试玩','trial','primary','play')}${d.tried?btn('保留新版本','keep','soft','layers'):''}${btn('放弃副本','discard','danger')}</div>`)
 }
 function world(g,wish=''){
-  if(!adapted(g)&&g.modifiers?.length){
+  if(!adapted(g)&&(g.modifiers?.length||g.director?.events.length)){
     const s=session(g)
     context={g,kind:'world',token:ticket(s)}
-    show('数值修改器',g.modifiers.map(({label,key,min,max},i)=>`<label>${esc(label)} · ${min} 至 ${max}<input type="number" id="value${i}" min="${min}" max="${max}" value="${esc(s.state?.[key]??min)}"></label>${btn('应用 '+label,'modifier','soft','',i)}`).join('')+'<small>此游戏只开放数值调整。每次修改前自动保存。</small>'+btn('存档与回退','saves','soft','clock',g.id))
+    show('游玩辅助',studio.events(g,wish)+g.modifiers.map(({label,key,min,max},i)=>`<label>${esc(label)} · ${min} 至 ${max}<input type="number" id="value${i}" min="${min}" max="${max}" value="${esc(s.state?.[key]??min)}"></label>${btn('应用 '+label,'modifier','soft','',i)}`).join('')+'<small>每次修改前自动保存。</small>'+btn('存档与回退','saves','soft','clock',g.id))
+    studio.direct(g,context.token)
     return
   }
   if(!adapted(g))return show('游玩辅助','<p>这款游戏没有开放可调整的数值或剧情事件。你可以通过游戏二创编辑自己的副本。</p>'+btn('游戏二创','edit','soft','layers',g.id))
@@ -432,14 +459,22 @@ async function adjust(action,title){
 
 
 function confirmImport(g){
+  if(versions.reimport(g))return
   show('确认导入',`<h3>${esc(g.title)}</h3><small>${esc(source(g))} · ${subtitle(g)}</small>
-    <p>${g.link?'无法读取同目录的 opengame.json。可以仅保存网址。':`${g.files.length} 个文件，共 ${size(bytes(g))}。启动文件就绪后可立即游玩，剩余内容在后台下载。`}</p>
+    ${g.format==='html'?'<small>将保存已识别的静态资源。运行时动态请求和在线服务可能无法使用。</small>':''}
+    <p>${g.link?'仅可保存网址 · '+esc(g.reason||'无法读取游戏文件'):`${g.files.length} 个文件，共 ${size(bytes(g))}。启动文件就绪后可立即游玩，剩余内容在后台下载。`}</p>
     <button id="add" class="primary">${g.link?'保存链接':'导入到本机'}</button>`)
   $('#add').onclick=guard(async()=>{
     notify('正在导入…')
     try{detail(await install(g))}
     catch(e){issues.set(g.id,e.message);render();throw e}
   })
+}
+async function call(body){
+  const r=await fetch('./api/wish',{method:'POST',headers:{'Content-Type':'application/json','X-OpenGame':'1'},body:JSON.stringify(body)})
+  const result=await r.json()
+  if(!r.ok)throw Error(result.error)
+  return result
 }
 async function ask(){
   const {g,kind,token}=context,original=context
@@ -448,9 +483,7 @@ async function ask(){
   const s=session(g),v=s.state||initial()
   notify('DSH 正在检索，完成后会请你确认…')
   const body={wish,kind,game:kind==='mobile'?{stats:original.stats}:kind==='edit'?{rules:await rules(g)}:{month:v.month,likes:v.likes,invite:v.invite,place:v.place}}
-  const r=await fetch('./api/wish',{method:'POST',headers:{'Content-Type':'application/json','X-OpenGame':'1'},body:JSON.stringify(body)})
-  const result=await r.json()
-  if(!r.ok)throw Error(result.error)
+  const result=await call(body)
   if(context!==original||!modal.open||ticket(s)!==token||!$('#prompt')||$('#prompt').value.trim()!==wish)throw Error('场景已切换，未应用迟到的操作')
   if(kind==='mobile')return mobileCopy(result.candidate,wish)
   if(kind==='edit')return branch(g,result.candidate,wish)
@@ -464,44 +497,30 @@ const actions={
   close:()=>modal.close(),
   import:importBox,
   url:async()=>{const u=$('#url').value.trim();notify('读取清单中…');confirmImport(await urlPackage(u))},
-  check:async id=>confirmImport(await urlPackage(game(id).source)),
+  ...versions.actions,
   example:async()=>{notify('准备启动文件…');await start(await install(await urlPackage(demo)))},
   search:()=>{
     show('搜索游戏',`<input id="query" placeholder="输入游戏名称或版本"><div id="matches">${grid(db.games,false)}</div>`)
     $('#query').oninput=e=>{$('#matches').innerHTML=grid(db.games.filter(g=>(g.title+g.version).toLowerCase().includes(e.target.value.toLowerCase())),false)}
     $('#query').focus()
   },
-  new:async()=>{
-    const title='新游戏 '+(db.games.length+1)
-    const file=new File([`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>${title}</title>
-<style>body{background:#142441;color:white;text-align:center;padding-top:22vh}button{padding:20px;border-radius:14px;font-size:20px}</style>
-<h1>星光收集者</h1><button>点亮星星</button><p></p>
-<script>
-let n=Number(localStorage.getItem('score')||0)
-window.OpenGame?.ready.then(({state})=>{n=state?.score??n;score()})
-const score=()=>document.querySelector('p').textContent='已收集 '+n+' 颗星'
-document.querySelector('button').onclick=()=>{localStorage.setItem('score',++n);window.OpenGame?.save({score:n});score()}
-score()
-</script>`],title+'.html')
-    const original=await unpack([file])
-    const g=await install(await identify({...original,id:'stars',modifiers:[{key:'score',label:'星星',min:0,max:1000}]},original.source))
-    return editor(g)
-  },
+  ...studio.actions,
+  event:id=>studio.applyEvent(context,id),
   detail:id=>detail(game(id)),projects:()=>show('项目与对话',projects()),
   project:id=>{
     const g=game(id)
     show(g.title,grid(db.games.filter(x=>x.family===g.family),false)+btn('新建对话','edit','primary','chat',g.id)+db.chats.filter(t=>t.family===g.family).map(t=>btn(t.title,'thread','soft','chat',t.id)).join(''))
   },
   thread:id=>{thread=id;edit(game(db.chats.find(t=>t.id===id).game))},
-  select:async id=>{db.current=id;await save();go('home')},
+  select:async id=>{activateGame(game(id));await save();go('home')},
   play:async id=>start(await selected(id)),
-  exit:()=>{const t=playing?.trial;leave();if(t)preview()},
+  exit:()=>{const old=playing;leave();if(old?.trial)preview();if(old?.reading)versions.finishRead(old.reading)},
   full:()=>document.fullscreenElement?document.exitFullscreen():$('#screen').requestFullscreen(),
   read:async id=>media(await selected(id),'chapters'),
   watch:async id=>media(await selected(id),'episodes'),
   media:id=>{const [k,t,i]=id.split('|');return media(game(k),t,+i)},
   export:async id=>{const g=game(id);notify('正在补齐文件并打包…');await download(await bundle(g),g.title+'.zip');notify('已生成 ZIP')},
-  backup:async id=>{const g=game(id);await download(new Blob([JSON.stringify({id,save:newSession(session(g))})],{type:'application/json'}),g.title+'-存档.json')},
+  backup:async id=>{const g=game(id);await download(new Blob([JSON.stringify({id,contentId:await contentId(g),save:newSession(session(g))})],{type:'application/json'}),g.title+'-存档.json')},
   remove:async id=>{
     const g=game(id)
     if(db.draft?.base===id)throw Error('请先处理该作品的副本')
@@ -536,7 +555,7 @@ score()
     $('#editWish').onclick=()=>edit(g,wish)
     $('#worldWish').onclick=()=>world(g,wish)
   },
-  code:id=>editor(game(id)),
+  code:id=>editor(game(id),context?.wish),
   mobileEdit:id=>mobileEdit(game(id)),
   adapt:()=>mobileCopy({target:+$('#target').value,mode:$('#layout').value}),
   checkScreen,backPreview:()=>{endAudit();preview()},
@@ -614,11 +633,12 @@ document.addEventListener('keydown',e=>{
 })
 document.addEventListener('asset',()=>{if(view==='downloads'||(view==='home'&&!$('#wish')?.value&&document.activeElement!==$('#wish')))render()})
 document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)guard(versions.daily)()
   if(document.hidden&&playing&&adapted(playing.g)){
     background=playing
     dispose?.()
   }else if(!document.hidden&&background){
-    if(background===playing)guard(start)(playing.g,playing.trial)
+    if(background===playing)guard(start)(playing.g,playing.trial,playing.reading)
     background=false
   }
 })
@@ -632,6 +652,7 @@ const init=async()=>{
   await Promise.all(db.games.map(prepare))
   render()
   for(const g of db.games)if(!g.paused)resume(g)
+  guard(versions.daily)()
   if(!document.querySelector('meta[name="og-native"]')&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>notify('离线启动尚未就绪'))
   if(['127.0.0.1','localhost'].includes(location.hostname)){
     try{onlineAgent=(await (await fetch('./api/status')).json()).enabled}catch{}

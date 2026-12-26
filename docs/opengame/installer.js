@@ -1,3 +1,5 @@
+import {extensions} from './protocol.js'
+
 const LIMIT = 256 * 1024 * 1024
 const encoder = new TextEncoder()
 async function digest(value) {
@@ -30,7 +32,7 @@ function validate(input) {
     !field||typeof field.key!=='string'||!/^[A-Za-z][A-Za-z0-9_]{0,40}$/.test(field.key)||
     ['constructor','prototype'].includes(field.key)||typeof field.label!=='string'||field.label.length>32||
     !Number.isSafeInteger(field.min)||!Number.isSafeInteger(field.max)||field.min>field.max))throw Error('数值修改范围无效')
-  return {entry, modifiers:modifiers.map(({key,label,min,max})=>({key,label,min,max})), title:str('title',entry),version:str('version','1.0'),key:str('id',entry),cover:input.cover||'',story:input.story||'',rules:input.rules||'',files:[...byPath.values()].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0)}
+  return {...extensions(input,byPath),entry, modifiers:modifiers.map(({key,label,min,max})=>({key,label,min,max})), title:str('title',entry),version:str('version','1.0'),key:str('id',entry),cover:input.cover||'',story:input.story||'',rules:input.rules||'',files:[...byPath.values()].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0)}
 }
 async function identify(input,source) {
   const meta=validate(input)
@@ -96,4 +98,4 @@ class Download {
   }
 }
 
-export { digest, pathOf, indexPackage, identify, locate, fileUrl, checkBlob, Download, LIMIT }
+export { validate, digest, pathOf, indexPackage, identify, locate, fileUrl, checkBlob, Download, LIMIT }
