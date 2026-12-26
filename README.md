@@ -6,6 +6,7 @@
 
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
+| [照骨问剑](https://superalways.github.io/html-playground/zhaogu/) | 剑修 · 四境斗法 · 逐帧判定 | 固定横屏 | 2.5 MB |
 | [山河斗法 · 绘卷](https://superalways.github.io/html-playground/shanhe-ink/) | 持剑弹幕 · 大庚剑阵 · 三灵挑战 | 固定横屏 | 1.3 MB |
 | [山河斗法](https://superalways.github.io/html-playground/shanhe/) | 三灵问剑 · 近斩与御剑 · 自造法宝 | 固定横屏 | 5.9 MB |
 | [青溪斗场](https://superalways.github.io/html-playground/qingxi/) | 三英雄切换 · 野怪营地 | 固定横屏 | 3.5 MB |
