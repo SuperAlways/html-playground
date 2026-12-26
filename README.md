@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | [风起岳法](https://superalways.github.io/html-playground/yuefa/) | 剑修战山挥 · 三维斗法 | 固定横屏 | 2.9 MB |
 | [危山行](https://superalways.github.io/html-playground/weishan/) | 飞剑斗大妖 · 撞柱破绽 | 固定横屏 | 81 KB |
-| [风过竹汀](https://superalways.github.io/html-playground/zhuting/?v=storm#boss) | 竹海斗山挥 · 登高避险与地形破坏 | 固定横屏 | 2.9 MB |
+| [风过竹汀](https://superalways.github.io/html-playground/zhuting/?v=air#skyhunt) | 踏剑凌空 · 御空斗法与困阵追猎 | 固定横屏 | 2.9 MB |
 | [御器录](https://superalways.github.io/html-playground/yuqi/) | 伞下惊雷 · 御器与换防 | 横竖屏 | 3.2 MB |
 | [一念千山](https://superalways.github.io/html-playground/yi-nian/) | 山海试锋 · 六式演武 | 固定横屏 | 4.3 MB |
 | [照骨问剑](https://superalways.github.io/html-playground/zhaogu/) | 剑修 · 四境斗法 · 逐帧判定 | 固定横屏 | 2.5 MB |
