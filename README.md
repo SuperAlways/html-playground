@@ -6,6 +6,7 @@
 
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
+| [雾海突围](https://superalways.github.io/html-playground/wuhai/) | 乘舟破围 · [定格环视](https://superalways.github.io/html-playground/wuhai/#orbit) · [亲自突围](https://superalways.github.io/html-playground/wuhai/#play) | 固定横屏 | 1.5 MB |
 | [风起岳法](https://superalways.github.io/html-playground/yuefa/) | 剑修战山挥 · 三维斗法 | 固定横屏 | 2.9 MB |
 | [危山行](https://superalways.github.io/html-playground/weishan/) | 飞剑斗大妖 · 撞柱破绽 | 固定横屏 | 81 KB |
 | [风过竹汀](https://superalways.github.io/html-playground/zhuting/?v=pursuit#reed) | 夺芝追逃 · [竹海逃生](https://superalways.github.io/html-playground/zhuting/?v=pursuit#reed) · [云海夺宝](https://superalways.github.io/html-playground/zhuting/?v=pursuit#gale) · [绝境反杀](https://superalways.github.io/html-playground/zhuting/?v=pursuit#snare) | 固定横屏 | 3.0 MB |
