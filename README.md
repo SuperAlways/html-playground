@@ -6,7 +6,7 @@
 
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
-| [云岫行](https://superalways.github.io/html-playground/yunxiu/) | 御剑山河 · 三处造景与断桥 | 横竖屏 | 0.9 MB |
+| [云岫行](https://superalways.github.io/html-playground/yunxiu/) | 仙门人物志 · 换装与御剑 | 横竖屏 | 1.0 MB |
 | [雾海突围](https://superalways.github.io/html-playground/wuhai/) | 乘舟破围 · [定格环视](https://superalways.github.io/html-playground/wuhai/#orbit) · [亲自突围](https://superalways.github.io/html-playground/wuhai/#play) | 固定横屏 | 1.5 MB |
 | [风起岳法](https://superalways.github.io/html-playground/yuefa/) | 剑修战山挥 · 三维斗法 | 固定横屏 | 2.9 MB |
 | [危山行](https://superalways.github.io/html-playground/weishan/) | 飞剑斗大妖 · 撞柱破绽 | 固定横屏 | 81 KB |
