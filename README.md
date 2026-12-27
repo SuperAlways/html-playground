@@ -7,7 +7,7 @@
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
 | [云岫行](https://superalways.github.io/html-playground/yunxiu/) | 云上游历 · 三档视距与御剑演武 | 横竖屏 | 1.1 MB |
-| [竹海试剑](https://superalways.github.io/html-playground/zhujian/) | [男修斗山挥](https://superalways.github.io/html-playground/zhujian/#man) · [女修斗山挥](https://superalways.github.io/html-playground/zhujian/#woman) · [御剑空战](https://superalways.github.io/html-playground/zhujian/#woman-air) | 固定横屏 | 3.0 MB |
+| [竹海试剑](https://superalways.github.io/html-playground/zhujian/?v=24) | [二十四修士](https://superalways.github.io/html-playground/zhujian/?v=24&pick) · [同境斗法](https://superalways.github.io/html-playground/zhujian/?v=24&hero=20&rival=21&stage=0) · [男修斗山挥](https://superalways.github.io/html-playground/zhujian/?v=24#man) · [女修斗山挥](https://superalways.github.io/html-playground/zhujian/?v=24#woman) · [御剑空战](https://superalways.github.io/html-playground/zhujian/?v=24#woman-air) | 固定横屏 | 3.1 MB |
 | [雾海突围](https://superalways.github.io/html-playground/wuhai/) | [双人御剑](https://superalways.github.io/html-playground/wuhai/#duo) · [九头身试衣](https://superalways.github.io/html-playground/wuhai/#fit) · [近看修士](https://superalways.github.io/html-playground/wuhai/#model) · [定格环视](https://superalways.github.io/html-playground/wuhai/#orbit) · [亲自突围](https://superalways.github.io/html-playground/wuhai/#play) | 固定横屏 | 1.5 MB |
 | [风起岳法](https://superalways.github.io/html-playground/yuefa/) | 剑修战山挥 · 三维斗法 | 固定横屏 | 2.9 MB |
 | [危山行](https://superalways.github.io/html-playground/weishan/) | 飞剑斗大妖 · 撞柱破绽 | 固定横屏 | 81 KB |
