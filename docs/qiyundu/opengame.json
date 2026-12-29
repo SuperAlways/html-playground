@@ -1,0 +1,66 @@
+{
+  "id": "superalways.qiyundu",
+  "title": "七云渡",
+  "version": "0.1.0",
+  "entry": "index.html",
+  "story": "",
+  "rules": "",
+  "cover": "",
+  "modifiers": [],
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "f1da816aa90e9230638b3342979897f3a4a0eb08280298aa4dec4e195693bf03",
+      "size": 1068,
+      "phase": "start"
+    },
+    {
+      "path": "OFL.txt",
+      "sha256": "54107539e415cc21d97752b7b1738c3d152451863f65e2c4e51556d3ceab1ab9",
+      "size": 4396,
+      "phase": "start"
+    },
+    {
+      "path": "guide.md",
+      "sha256": "07fe7ed72ba79dc4bf703db3bd836b0f2ca315d0cfeb65506f7f7825102eecf6",
+      "size": 2435,
+      "phase": "start"
+    },
+    {
+      "path": "index.html",
+      "sha256": "3382011555b01a61ef4190f4cba79d035ffbc11847cd8b88f0891205cbf8d4e9",
+      "size": 3238533,
+      "phase": "start"
+    }
+  ],
+  "protocolVersion": "0.1",
+  "release": {
+    "id": "qiyundu-001",
+    "notes": "青岚一镇，临江七云。改写功法，御剑重游。"
+  },
+  "save": {
+    "mode": "managed",
+    "schemaVersion": 1
+  },
+  "creation": {
+    "guide": "guide.md"
+  },
+  "director": {
+    "events": [
+      {
+        "id": "paperbird",
+        "key": "letterQueued",
+        "label": "捎来师父七年前寄出的旧印",
+        "value": true,
+        "when": {
+          "inTown": true,
+          "letterOpen": true
+        }
+      }
+    ],
+    "guide": "guide.md"
+  },
+  "world": {
+    "index": "guide.md"
+  }
+}
