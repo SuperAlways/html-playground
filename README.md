@@ -6,6 +6,7 @@
 
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
+| [霜渡问剑](https://superalways.github.io/html-playground/shuangdu/) | 近斩与御剑 · 格挡弹反 · 自创剑法 | 横屏更佳 | 3.97 MB |
 | [问骨](https://superalways.github.io/html-playground/wengu/) | 修士捏脸 · 年龄变化 · [动作混合连演](https://superalways.github.io/html-playground/wengu/#demo) | 横竖屏 | 3.10 MB |
 | [清河镇](https://superalways.github.io/html-playground/qinghe/) | [青蘅或斗笠剑修迎战山挥](https://superalways.github.io/html-playground/qinghe/#duel) · 五处战场 · 全镇战损与火势 | 横竖屏 | 2.58 MB |
 | [重返松涧](https://superalways.github.io/html-playground/songjian/) | 四境伏妖与采芝 · 三套剑诀 · 振刀返锋 | 固定横屏 | 2.96 MB |
@@ -41,3 +42,5 @@
 《青溪斗场》优先使用 WebGL 2，无法开启时使用预渲染动画。见 [Three.js 许可](docs/qingxi/Three-LICENSE.txt)。
 
 《山河斗法》保留 [Three.js 许可](docs/shanhe/Three-LICENSE.txt)。
+
+《霜渡问剑》需要 WebGL 2。见 [Three.js 许可](docs/shuangdu/Three-LICENSE.txt)。
