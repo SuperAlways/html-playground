@@ -7,7 +7,7 @@
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
 | [清河镇](https://superalways.github.io/html-playground/qinghe/) | [青蘅或斗笠剑修迎战山挥](https://superalways.github.io/html-playground/qinghe/#duel) · 拆楼断桥 · 御剑布景 | 横竖屏 | 2.54 MB |
-| [重返松涧](https://superalways.github.io/html-playground/songjian/) | 四境采药 · 三档视角 · 自动演练 | 固定横屏 | 2.92 MB |
+| [重返松涧](https://superalways.github.io/html-playground/songjian/) | 四境伏妖与采芝 · 三套剑诀 · 振刀返锋 | 固定横屏 | 2.96 MB |
 | [七云渡](https://superalways.github.io/html-playground/qiyundu/) | 改写功法 · 护人夺药 · 御剑归来 | 固定横屏 | 3.24 MB |
 | [潮生渡](https://superalways.github.io/html-playground/chaosheng/) | 五式试剑 · 血盾试炼 · 四式切换 | 固定横屏 | 0.58 MB |
 | [云岫行](https://superalways.github.io/html-playground/yunxiu/) | 云上游历 · 三档视距与御剑演武 | 横竖屏 | 1.1 MB |
