@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | [霜渡问剑](https://superalways.github.io/html-playground/shuangdu/) | 近斩与御剑 · 格挡弹反 · 自创剑法 | 横屏更佳 | 3.97 MB |
 | [问骨](https://superalways.github.io/html-playground/wengu/) | 修士捏脸 · 年龄变化 · [动作混合连演](https://superalways.github.io/html-playground/wengu/#demo) | 横竖屏 | 3.10 MB |
-| [清河镇](https://superalways.github.io/html-playground/qinghe/) | [青蘅或斗笠剑修迎战山挥](https://superalways.github.io/html-playground/qinghe/#duel) · 五处战场 · 全镇战损与火势 | 横屏 | 2.58 MB |
+| [清河镇](https://superalways.github.io/html-playground/qinghe/) | [青蘅或斗笠剑修迎战山挥](https://superalways.github.io/html-playground/qinghe/#duel) · 五处战场 · 断柱塌楼与引火灭火 | 横屏 | 2.58 MB |
 | [重返松涧](https://superalways.github.io/html-playground/songjian/) | 四境伏妖与采芝 · 三套剑诀 · 振刀返锋 | 固定横屏 | 2.96 MB |
 | [七云渡](https://superalways.github.io/html-playground/qiyundu/) | 改写功法 · 护人夺药 · 御剑归来 | 固定横屏 | 3.24 MB |
 | [潮生渡](https://superalways.github.io/html-playground/chaosheng/) | 五式试剑 · 血盾试炼 · 四式切换 | 固定横屏 | 0.58 MB |
