@@ -6,6 +6,7 @@
 
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
+| [仙途四境](https://superalways.github.io/html-playground/xiantu-atlas/) | 四境巡游 · 二十九处地标 · 同景伏妖 | 固定横屏 | 4.87 MB |
 | [暮渡云津](https://superalways.github.io/html-playground/yunjin/) | 过桥护卷 · 青蘅与山挥 · 同景战损与改道 | 固定横屏 | 5.73 MB |
 | [四境探艺](https://superalways.github.io/html-playground/four-realms/) | [水关](https://superalways.github.io/html-playground/four-realms/?art=valley) · [古观](https://superalways.github.io/html-playground/four-realms/?art=monastery) · [潮生](https://superalways.github.io/html-playground/four-realms/?art=tide) · [清河镇](https://superalways.github.io/html-playground/four-realms/?art=river) | 固定横屏 | 808 KB |
 | [落云宗](https://superalways.github.io/html-playground/luoyun/) | [晨间巡山](https://superalways.github.io/html-playground/luoyun/?tour) · [暮色](https://superalways.github.io/html-playground/luoyun/?dusk) · 试剑与断桥 | 固定横屏 | 728 KB |
