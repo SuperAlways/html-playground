@@ -6,6 +6,7 @@
 
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
+| [四境探艺](https://superalways.github.io/html-playground/four-realms/) | [水关](https://superalways.github.io/html-playground/four-realms/?art=valley) · [古观](https://superalways.github.io/html-playground/four-realms/?art=monastery) · [潮生](https://superalways.github.io/html-playground/four-realms/?art=tide) · [清河镇](https://superalways.github.io/html-playground/four-realms/?art=river) | 固定横屏 | 808 KB |
 | [落云宗](https://superalways.github.io/html-playground/luoyun/) | [晨间巡山](https://superalways.github.io/html-playground/luoyun/?tour) · [暮色](https://superalways.github.io/html-playground/luoyun/?dusk) · 试剑与断桥 | 固定横屏 | 728 KB |
 | [霜渡问剑](https://superalways.github.io/html-playground/shuangdu/) | 近斩与御剑 · 格挡弹反 · 自创剑法 | 横屏更佳 | 3.97 MB |
 | [问骨](https://superalways.github.io/html-playground/wengu/) | 修士捏脸 · 年龄变化 · [动作混合连演](https://superalways.github.io/html-playground/wengu/#demo) | 横竖屏 | 3.10 MB |
