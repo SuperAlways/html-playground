@@ -6,6 +6,7 @@
 
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
+| [山河险途](https://superalways.github.io/html-playground/wild-passes/) | 三处险地 · 断桥改道 · 伏击与追逃 | 默认横屏 · 首次触摸请求全屏 | 4.92 MB |
 | [仙途四境](https://superalways.github.io/html-playground/xiantu-atlas/) | 四境巡游 · 二十九处地标 · 同景伏妖 | 默认横屏 · 首次触摸请求全屏 | 4.87 MB |
 | [暮渡云津](https://superalways.github.io/html-playground/yunjin/) | 过桥护卷 · 青蘅与山挥 · 同景战损与改道 | 固定横屏 | 5.73 MB |
 | [四境探艺](https://superalways.github.io/html-playground/four-realms/) | [水关](https://superalways.github.io/html-playground/four-realms/?art=valley) · [古观](https://superalways.github.io/html-playground/four-realms/?art=monastery) · [潮生](https://superalways.github.io/html-playground/four-realms/?art=tide) · [清河镇](https://superalways.github.io/html-playground/four-realms/?art=river) | 固定横屏 | 808 KB |
