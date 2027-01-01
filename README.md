@@ -6,6 +6,7 @@
 
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
+| [落云宗](https://superalways.github.io/html-playground/luoyun/) | [晨间巡山](https://superalways.github.io/html-playground/luoyun/?tour) · [暮色](https://superalways.github.io/html-playground/luoyun/?dusk) · 试剑与断桥 | 固定横屏 | 728 KB |
 | [霜渡问剑](https://superalways.github.io/html-playground/shuangdu/) | 近斩与御剑 · 格挡弹反 · 自创剑法 | 横屏更佳 | 3.97 MB |
 | [问骨](https://superalways.github.io/html-playground/wengu/) | 修士捏脸 · 年龄变化 · [动作混合连演](https://superalways.github.io/html-playground/wengu/#demo) | 横竖屏 | 3.10 MB |
 | [清河镇](https://superalways.github.io/html-playground/qinghe/) | [水乡](https://superalways.github.io/html-playground/qinghe/?scroll=A) · [依山](https://superalways.github.io/html-playground/qinghe/?scroll=B) · [松风驿](https://superalways.github.io/html-playground/qinghe/?town=songfeng#walk) · [枫林驿](https://superalways.github.io/html-playground/qinghe/?town=fenglin#walk) · [迎战山挥](https://superalways.github.io/html-playground/qinghe/#duel) · 三镇漫游与驿报 | 横屏 | 3.05 MB |
