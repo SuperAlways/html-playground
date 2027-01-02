@@ -7,6 +7,7 @@
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
 | [云势录·清河枪阵](https://superalways.github.io/html-playground/qinghe-qiang/) | 赤帜使对决 · 弹反还击 · [三阵群战](https://superalways.github.io/html-playground/qinghe-qiang/?mode=army) | 默认横屏 · 首次触摸请求全屏 | 1.22 MB |
+| [岚渡·听松台](https://superalways.github.io/html-playground/ting-song/) | 雪林御剑 · 弹反破势 · [首领直练](https://superalways.github.io/html-playground/ting-song/?boss=1) | 默认横屏 · 首次触摸请求全屏 | 0.93 MB |
 | [云势录](https://superalways.github.io/html-playground/yunshi/) | 试剑 · 三连斩与弹反 · 五人剑阵 | 默认横屏 · 首次触摸请求全屏 | 1.58 MB |
 | [七玄门](https://superalways.github.io/html-playground/qixuan/) | [洞天四境](https://superalways.github.io/html-playground/qixuan/?realm=cave) · 赤水行云 · [山挥旧版](https://superalways.github.io/html-playground/qixuan/?beast=1) · [旧战局](https://superalways.github.io/html-playground/qixuan/?war=1) | 默认横屏 · 首次触摸请求全屏 | 6.52 MB |
 | [山河险途](https://superalways.github.io/html-playground/wild-passes/) | 三处险地 · 断桥改道 · 伏击与追逃 | 默认横屏 · 首次触摸请求全屏 | 4.92 MB |
