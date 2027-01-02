@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | [云势录·清河枪阵](https://superalways.github.io/html-playground/qinghe-qiang/) | 三阵破围 · 长枪连击 · 随时接手 | 默认横屏 · 首次触摸请求全屏 | 1.19 MB |
 | [云势录](https://superalways.github.io/html-playground/yunshi/) | 试剑 · 三连斩与弹反 · 五人剑阵 | 默认横屏 · 首次触摸请求全屏 | 1.58 MB |
-| [七玄门](https://superalways.github.io/html-playground/qixuan/) | 山挥撼岳 · 四式破地 · 五处攻防 · [旧战局](https://superalways.github.io/html-playground/qixuan/?war=1) | 默认横屏 · 首次触摸请求全屏 | 3.44 MB |
+| [七玄门](https://superalways.github.io/html-playground/qixuan/) | 赤水行云 · 越岭追击 · [山挥旧版](https://superalways.github.io/html-playground/qixuan/?beast=1) · [旧战局](https://superalways.github.io/html-playground/qixuan/?war=1) | 默认横屏 · 首次触摸请求全屏 | 3.52 MB |
 | [山河险途](https://superalways.github.io/html-playground/wild-passes/) | 三处险地 · 断桥改道 · 伏击与追逃 | 默认横屏 · 首次触摸请求全屏 | 4.92 MB |
 | [仙途四境](https://superalways.github.io/html-playground/xiantu-atlas/) | 四境巡游 · 二十九处地标 · 同景伏妖 | 默认横屏 · 首次触摸请求全屏 | 4.87 MB |
 | [暮渡云津](https://superalways.github.io/html-playground/yunjin/) | 过桥护卷 · 青蘅与山挥 · 同景战损与改道 | 固定横屏 | 5.73 MB |
