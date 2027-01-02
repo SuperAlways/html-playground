@@ -6,6 +6,7 @@
 
 | 作品 | 玩法 | 屏幕 | 单文件 |
 | --- | --- | --- | --- |
+| [云势录](https://superalways.github.io/html-playground/yunshi/) | 试剑 · 三连斩与弹反 · 五人剑阵 | 默认横屏 · 首次触摸请求全屏 | 1.58 MB |
 | [七玄门](https://superalways.github.io/html-playground/qixuan/) | 山门烽火 · 御剑追击 · 五处攻防 | 默认横屏 · 首次触摸请求全屏 | 3.32 MB |
 | [山河险途](https://superalways.github.io/html-playground/wild-passes/) | 三处险地 · 断桥改道 · 伏击与追逃 | 默认横屏 · 首次触摸请求全屏 | 4.92 MB |
 | [仙途四境](https://superalways.github.io/html-playground/xiantu-atlas/) | 四境巡游 · 二十九处地标 · 同景伏妖 | 默认横屏 · 首次触摸请求全屏 | 4.87 MB |
